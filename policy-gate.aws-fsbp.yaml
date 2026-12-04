@@ -89,6 +89,50 @@ policies:
     file: policies/aws/fsbp/ecs_9.rego
     query: data.gate.aws.fsbp.ecs_9.check
     severity: high
+  DMS.1:
+    file: policies/aws/fsbp/dms_1.rego
+    query: data.gate.aws.fsbp.dms_1.check
+    severity: critical
+  MSK.4:
+    file: policies/aws/fsbp/msk_4.rego
+    query: data.gate.aws.fsbp.msk_4.check
+    severity: critical
+  Opensearch.2:
+    file: policies/aws/fsbp/opensearch_2.rego
+    query: data.gate.aws.fsbp.opensearch_2.check
+    severity: critical
+  Opensearch.7:
+    file: policies/aws/fsbp/opensearch_7.rego
+    query: data.gate.aws.fsbp.opensearch_7.check
+    severity: high
+  RedshiftServerless.1:
+    file: policies/aws/fsbp/redshiftserverless_1.rego
+    query: data.gate.aws.fsbp.redshiftserverless_1.check
+    severity: high
+  RedshiftServerless.3:
+    file: policies/aws/fsbp/redshiftserverless_3.rego
+    query: data.gate.aws.fsbp.redshiftserverless_3.check
+    severity: high
+  SageMaker.1:
+    file: policies/aws/fsbp/sagemaker_1.rego
+    query: data.gate.aws.fsbp.sagemaker_1.check
+    severity: high
+  SageMaker.2:
+    file: policies/aws/fsbp/sagemaker_2.rego
+    query: data.gate.aws.fsbp.sagemaker_2.check
+    severity: high
+  SageMaker.3:
+    file: policies/aws/fsbp/sagemaker_3.rego
+    query: data.gate.aws.fsbp.sagemaker_3.check
+    severity: high
+  SageMaker.20:
+    file: policies/aws/fsbp/sagemaker_20.rego
+    query: data.gate.aws.fsbp.sagemaker_20.check
+    severity: high
+  SageMaker.25:
+    file: policies/aws/fsbp/sagemaker_25.rego
+    query: data.gate.aws.fsbp.sagemaker_25.check
+    severity: high
 modules:
   aws.vpc: [EC2.2, EC2.23]
   aws.ec2: [EC2.8, EC2.9, EC2.25, EC2.182]
@@ -99,10 +143,15 @@ modules:
   aws.ecs: [ECS.2, ECS.3, ECS.4, ECS.5, ECS.8, ECS.9]
   aws.rds: [RDS.2, RDS.13]
   aws.redshift: [Redshift.1]
+  aws.dms: [DMS.1]
+  aws.msk: [MSK.4]
+  aws.opensearch: [Opensearch.2, Opensearch.7]
+  aws.redshift-serverless: [RedshiftServerless.1, RedshiftServerless.3]
+  aws.sagemaker: [SageMaker.1, SageMaker.2, SageMaker.3, SageMaker.20, SageMaker.25]
 profiles:
   fsbp-critical-high:
-    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3, aws.ecs, aws.rds, aws.redshift]
+    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3, aws.ecs, aws.rds, aws.redshift, aws.dms, aws.msk, aws.opensearch, aws.redshift-serverless, aws.sagemaker]
   fsbp-critical:
-    include_rules: [EC2.19, Lambda.1, S3.19, RDS.2, Redshift.1]
+    include_rules: [EC2.19, Lambda.1, S3.19, RDS.2, Redshift.1, DMS.1, MSK.4, Opensearch.2]
   fsbp-eks:
     include_rules: [EKS.1]

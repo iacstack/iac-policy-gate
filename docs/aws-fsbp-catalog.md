@@ -2,9 +2,15 @@
 
 This is the set of selectable controls shipped by IaC Policy Gate for Terraform and OpenTofu plans. It maps to [AWS Security Hub FSBP v1.0.0](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html#fsbp-controls) and uses the [AWS control severities](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html). IDs open the official control reference. This is not a claim of live Security Hub coverage.
 
-**22 checks:** 5 Critical and 17 High. 4 checks report partial plan evidence. Missing inputs do not count as a pass.
+**33 checks:** 8 Critical and 25 High. Four checks report partial plan evidence. Missing inputs do not count as a pass.
 
 The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile configuration](../policy-gate.aws-fsbp.yaml) use the same control IDs.
+
+## DMS
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [DMS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/dms-controls.html#dms-1) | critical | Planned setting |
 
 ## EC2
 
@@ -42,6 +48,19 @@ The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile con
 | --- | --- | --- |
 | [Lambda.1](https://docs.aws.amazon.com/securityhub/latest/userguide/lambda-controls.html#lambda-1) | critical | Partial |
 
+## MSK
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [MSK.4](https://docs.aws.amazon.com/securityhub/latest/userguide/msk-controls.html#msk-4) | critical | Planned setting |
+
+## Opensearch
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [Opensearch.2](https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-2) | critical | Planned setting |
+| [Opensearch.7](https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-7) | high | Planned setting |
+
 ## RDS
 
 | AWS ID | Severity | Plan coverage |
@@ -55,6 +74,13 @@ The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile con
 | --- | --- | --- |
 | [Redshift.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1) | critical | Planned setting |
 
+## RedshiftServerless
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [RedshiftServerless.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-1) | high | Planned setting |
+| [RedshiftServerless.3](https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-3) | high | Planned setting |
+
 ## S3
 
 | AWS ID | Severity | Plan coverage |
@@ -62,3 +88,13 @@ The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile con
 | [S3.8](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8) | high | Planned setting |
 | [S3.19](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-19) | critical | Planned setting |
 | [S3.24](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24) | high | Planned setting |
+
+## SageMaker
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [SageMaker.1](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-1) | high | Planned setting |
+| [SageMaker.2](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-2) | high | Planned setting |
+| [SageMaker.3](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-3) | high | Planned setting |
+| [SageMaker.20](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-20) | high | Planned setting |
+| [SageMaker.25](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-25) | high | Planned setting |

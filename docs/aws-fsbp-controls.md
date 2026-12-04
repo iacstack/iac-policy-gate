@@ -4,6 +4,7 @@ Run these checks before applying a Terraform or OpenTofu plan. The evaluation lo
 
 | AWS ID | Scope in the plan |
 | --- | --- |
+| [DMS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/dms-controls.html#dms-1) | Checks the declared public accessibility of the replication instance. |
 | [EC2.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2) | Plan evidence depends on finding the default group and all applicable ingress and egress definitions. |
 | [EC2.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-8) | Check the planned metadata settings; inherited or unknown inputs need special handling. |
 | [EC2.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-9) | Effective addresses can depend on network interfaces, Elastic IP associations and subnet defaults. |
@@ -20,11 +21,21 @@ Run these checks before applying a Terraform or OpenTofu plan. The evaluation lo
 | [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | Checks the container logging configuration. |
 | [EKS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1) | Check the planned endpoint mode. A public endpoint remains public even if its CIDR allowlist is narrow. |
 | [Lambda.1](https://docs.aws.amazon.com/securityhub/latest/userguide/lambda-controls.html#lambda-1) | Full evaluation needs the effective resource policy and conditions; one permission only provides partial evidence. |
+| [MSK.4](https://docs.aws.amazon.com/securityhub/latest/userguide/msk-controls.html#msk-4) | Checks the declared public access type in the broker connectivity settings. |
+| [Opensearch.2](https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-2) | Checks whether the plan configures the domain for VPC access, not live routing. |
+| [Opensearch.7](https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-7) | Checks the planned fine-grained access setting. |
 | [RDS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2) | Checks the planned public accessibility setting of the DB instance. |
 | [RDS.13](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13) | Checks the automatic minor version upgrade setting. |
 | [Redshift.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1) | Checks the planned public accessibility setting of the cluster. |
+| [RedshiftServerless.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-1) | Checks the workgroup enhanced VPC routing setting. |
+| [RedshiftServerless.3](https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-3) | Checks whether workgroup public access is disabled. |
 | [S3.8](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8) | Report evidence of the explicitly planned bucket-level settings; account-level state is outside the plan. |
 | [S3.19](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-19) | Check explicit access point settings; do not treat unknown values as enabled. |
 | [S3.24](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24) | Check the access point block, without inferring live bucket policy effectiveness. |
+| [SageMaker.1](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-1) | Checks the notebook's direct internet access setting. |
+| [SageMaker.2](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-2) | Checks the planned notebook VPC subnet. |
+| [SageMaker.3](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-3) | Checks the notebook's root-access setting. |
+| [SageMaker.20](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-20) | Checks network isolation in AWS Cloud Control explainability jobs. |
+| [SageMaker.25](https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-25) | Checks network isolation in AWS Cloud Control model quality jobs. |
 
 See [the shipped control catalog](aws-fsbp-catalog.md) for coverage and severity, and [community references](aws-fsbp-sources.md) for implementation background.

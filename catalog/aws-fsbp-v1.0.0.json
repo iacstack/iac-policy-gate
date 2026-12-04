@@ -6,11 +6,18 @@
   "membership_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html#fsbp-controls",
   "severity_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html",
   "severity_totals": {
-    "high": 17,
-    "critical": 5
+    "critical": 8,
+    "high": 25
   },
-  "total": 22,
+  "total": 33,
   "controls": [
+    {
+      "id": "DMS.1",
+      "service": "DMS",
+      "severity": "critical",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/dms-controls.html#dms-1",
+      "coverage": "plan_check"
+    },
     {
       "id": "EC2.2",
       "service": "EC2",
@@ -72,42 +79,42 @@
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-2",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "ECS.3",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-3",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "ECS.4",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-4",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "ECS.5",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "ECS.8",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "ECS.9",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "EKS.1",
@@ -124,24 +131,59 @@
       "coverage": "partial"
     },
     {
+      "id": "MSK.4",
+      "service": "MSK",
+      "severity": "critical",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/msk-controls.html#msk-4",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "Opensearch.2",
+      "service": "Opensearch",
+      "severity": "critical",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "Opensearch.7",
+      "service": "Opensearch",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-7",
+      "coverage": "plan_check"
+    },
+    {
       "id": "RDS.2",
       "service": "RDS",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "RDS.13",
       "service": "RDS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13",
-      "coverage": "plan_check"
+      "coverage": "not_implemented"
     },
     {
       "id": "Redshift.1",
       "service": "Redshift",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1",
+      "coverage": "not_implemented"
+    },
+    {
+      "id": "RedshiftServerless.1",
+      "service": "RedshiftServerless",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-1",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "RedshiftServerless.3",
+      "service": "RedshiftServerless",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/redshiftserverless-controls.html#redshiftserverless-3",
       "coverage": "plan_check"
     },
     {
@@ -163,6 +205,41 @@
       "service": "S3",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.1",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-1",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.2",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.3",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-3",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.20",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-20",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.25",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-25",
       "coverage": "plan_check"
     }
   ],

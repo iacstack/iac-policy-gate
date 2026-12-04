@@ -2,14 +2,25 @@ package gate.aws.fsbp.common
 
 import rego.v1
 
-managed(types) := [rc |
+managed(types) := managed_resources(types, {"registry.terraform.io/hashicorp/aws", "registry.opentofu.org/hashicorp/aws"})
+
+# AWS Cloud Control uses different resource shapes from the standard AWS
+# provider. Only rules that explicitly select that schema call this helper.
+managed_awscc(types) := managed_resources(types, {"registry.terraform.io/hashicorp/awscc", "registry.opentofu.org/hashicorp/awscc"})
+
+managed_resources(types, providers) := [rc |
 	some rc in object.get(input, "resource_changes", [])
 	rc.mode == "managed"
-	object.get(rc, "provider_name", "") in {"registry.terraform.io/hashicorp/aws", "registry.opentofu.org/hashicorp/aws"}
+	object.get(rc, "provider_name", "") in providers
 	rc.type in types
 	rc.change.actions != ["delete"]
 	not "forget" in rc.change.actions
 ]
+
+subnet_id(value) if {
+	is_string(value)
+	regex.match("^(subnet-)([0-9a-f]{8}|[0-9a-f]{17})$", value)
+}
 
 # Terraform/OpenTofu mark unknown leaves or whole collections in after_unknown.
 # Do not trust values under a true ancestor, even if after still contains one.
