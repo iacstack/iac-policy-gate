@@ -20,6 +20,12 @@ The workflow wraps these layers: **plan → evaluate → report → a pipeline-o
 
 Profiles and policy modules can live together in a versioned repository: use an official public pack when published, extend a fork or copy, or use a team-owned public or private repository. Teams are not required to use the official pack. The MVP can read a local Git checkout that CI authenticates and prepares; direct Git source resolution is a later option. For reproducible results, pin the resolved policy revision. Do not put credentials in profiles or CLI flags, or send plans to a hosted evaluator. Treat plans and detailed findings as sensitive CI artifacts.
 
+## Policy versions and gradual rollout
+
+Pin the policy pack independently for each pipeline. For example, keep production on `v1.2.0`, try `v1.3.0` in a pilot pipeline, then promote that same revision after comparing the reports. To roll back, revert the pin without rebuilding the CLI. The official default should resolve to a known release, not a moving branch. For a team-owned checkout, CI can pin the commit.
+
+Record the policy source, requested release or ref when known, and resolved commit for each pack in the report. Policy pack, CLI, and report schema versions are separate. The resolved commit makes evaluations reproducible even if a branch or tag changes.
+
 ## Proposed CLI and profiles
 
 ```sh
