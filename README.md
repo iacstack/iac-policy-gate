@@ -6,6 +6,8 @@
 
 IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It reports what passed, what failed, and the severity of the findings. It does **not** approve a deployment, block an apply because a finding exists, or open an approval gate. The pipeline owns those decisions. No IaC Stack Controller dependency is required.
 
+![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings for the pipeline to act on.](docs/diagrams/evaluation-flow.svg)
+
 ## Three layers
 
 | Layer | Responsibility |

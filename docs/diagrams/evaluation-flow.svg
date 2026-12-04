@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="586" viewBox="0 0 880 586" role="img" aria-labelledby="title desc">
+  <title id="title">IaC Policy Gate evaluation flow</title>
+  <desc id="desc">A Terraform or OpenTofu plan, a profile and a versioned policy pack feed a Go CLI using OPA. It returns findings and severity counts in text or JSON. The pipeline alone decides whether to continue, review or stop. Production and a pilot pipeline can pin different pack versions.</desc>
+  <defs>
+    <linearGradient id="engine" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#173354"/>
+      <stop offset="1" stop-color="#254E77"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2l6 3-6 3" fill="none" stroke="#50799F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="584" rx="20" fill="#F4F8FD" stroke="#C9DBED"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#173354">
+    <text x="32" y="30" font-size="12" font-weight="700" letter-spacing="1.8" fill="#426587">POLICY AS CODE</text>
+    <text x="32" y="61" font-size="28" font-weight="700">IaC Policy Gate</text>
+    <text x="32" y="83" font-size="16" fill="#426587">Evaluate the plan. Let the pipeline decide.</text>
+
+    <g fill="#FFFFFF" stroke="#C9DBED">
+      <rect x="32" y="106" width="254" height="76" rx="12"/>
+      <rect x="313" y="106" width="254" height="76" rx="12"/>
+      <rect x="594" y="106" width="254" height="76" rx="12"/>
+    </g>
+    <g fill="#E6F0FB">
+      <rect x="45" y="122" width="36" height="36" rx="9"/>
+      <rect x="326" y="122" width="36" height="36" rx="9"/>
+      <rect x="607" y="122" width="36" height="36" rx="9"/>
+    </g>
+    <g stroke="#315F89" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M57 131h9l4 4v13H57z M66 131v5h4 M60 141h7 M60 145h7"/>
+      <path d="M336 134h16 M336 140h16 M336 146h16 M341 132v4 M347 138v4 M340 144v4"/>
+      <path d="m625 130 10 5-10 5-10-5z m-10 10 10 5 10-5 m-20 5 10 5 10-5"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="92" y="138">Plan JSON</text>
+      <text x="373" y="138">Policy profile</text>
+      <text x="654" y="138">Pinned policy pack</text>
+    </g>
+    <g font-size="14" fill="#426587">
+      <text x="92" y="159">Terraform / OpenTofu</text>
+      <text x="373" y="159">Combine selected checks</text>
+      <text x="654" y="159">Official pack or your repo</text>
+    </g>
+    <g fill="none" stroke="#50799F" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M159 182v16h562v-16"/>
+      <path d="M440 182v35" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="32" y="220" width="816" height="60" rx="12" fill="url(#engine)"/>
+    <text x="440" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">Go CLI + OPA</text>
+    <text x="440" y="266" text-anchor="middle" font-size="15" fill="#E6F0FB">Load the selected rules and evaluate the plan locally</text>
+
+    <path d="M440 280v18" fill="none" stroke="#50799F" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="32" y="301" width="816" height="65" rx="12" fill="#E6F0FB" stroke="#C9DBED"/>
+    <text x="50" y="327" font-size="18" font-weight="700">Evaluation report</text>
+    <text x="50" y="349" font-size="15" fill="#426587">Checks passed or failed, findings by severity, and the resolved policy revision</text>
+    <rect x="716" y="314" width="114" height="29" rx="8" fill="#FFFFFF"/>
+    <text x="773" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#315F89">TERMINAL / JSON</text>
+
+    <path d="M440 366v19" fill="none" stroke="#50799F" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="32" y="388" width="816" height="104" rx="12" fill="#FFFFFF" stroke="#C9DBED"/>
+    <text x="50" y="415" font-size="18" font-weight="700">Pipeline decides</text>
+    <text x="230" y="415" font-size="14" fill="#426587">The CLI reports findings. It does not approve or stop a deployment.</text>
+    <rect x="50" y="434" width="247" height="39" rx="8" fill="#E8F6F2"/>
+    <rect x="316" y="434" width="247" height="39" rx="8" fill="#FFF2D9"/>
+    <rect x="582" y="434" width="248" height="39" rx="8" fill="#FDEEF0"/>
+    <text x="173" y="459" text-anchor="middle" font-size="15" font-weight="700" fill="#0B6C60">Continue or alert</text>
+    <text x="439" y="459" text-anchor="middle" font-size="15" font-weight="700" fill="#805609">Request manual approval</text>
+    <text x="706" y="459" text-anchor="middle" font-size="15" font-weight="700" fill="#9B3445">Block before apply</text>
+
+    <rect x="32" y="513" width="816" height="49" rx="11" fill="#E6F0FB"/>
+    <text x="50" y="543" font-size="15" font-weight="700">Roll out by pipeline</text>
+    <rect x="224" y="522" width="170" height="31" rx="8" fill="#FFFFFF"/>
+    <text x="309" y="542" font-size="14" text-anchor="middle">Production · v1.2.0</text>
+    <rect x="407" y="522" width="151" height="31" rx="8" fill="#FFFFFF"/>
+    <text x="482" y="542" font-size="14" text-anchor="middle">Pilot · v1.3.0</text>
+    <text x="578" y="542" font-size="14" fill="#426587">Promote the revision after review</text>
+  </g>
+</svg>
