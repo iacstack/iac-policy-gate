@@ -85,6 +85,11 @@ A human-readable summary should make failures easy to scan, like a Terraform pla
 
 Rule totals and finding totals are separate: one rule can flag several resources. For traceability, include the plan digest, resolved policy revisions and benchmark control IDs where applicable. Errors loading packs, compiling Rego or parsing a plan must be distinguishable from a completed run with findings. A completed run should not fail the job just because it found violations; reserve CLI execution errors for failures that prevent a reliable evaluation. The precise schema and exit codes are still open.
 
+## Design guides
+
+- [Architecture and responsibilities](docs/architecture.md): how the resolver, evaluator and reporter fit in one binary.
+- [Pipeline walkthrough](docs/pipeline-integration.md): prerequisites, sample commands, and examples for monitor-only or blocking use.
+
 ## First milestone
 
 1. Build a Go CLI that evaluates a local JSON plan with a named profile and OPA modules.
