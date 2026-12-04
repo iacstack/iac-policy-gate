@@ -1,6 +1,6 @@
 # MVP and policy-pack roadmap
 
-> **MVP progress.** The local evaluator, examples and fixture tests are available on the MVP branch. The broader policy packs below are planning, not coverage or compliance claims.
+> **Status.** The local MVP and the AWS Foundations plan pack are on `main`. AWS IAM Policy and Common are planned, not implemented.
 
 ## Milestone 0 · Prove the five-minute experience
 
@@ -15,7 +15,7 @@ Start with **one end-to-end AWS rule**, two example profiles, and two ways to co
 | Versioned packs | Record the revision used and demonstrate moving a pilot pipeline to a newer demo-pack revision while leaving another pinned. |
 | First-time test | A reader who did not work on the tool can follow the local quickstart and identify the first failed rule, its resource, and the reason without help. |
 
-## Milestone 1 · Ship two small, independently versioned packs
+## Milestone 1 · Build independently versioned policy packs
 
 ### AWS Foundations
 
@@ -26,18 +26,28 @@ Start where an IaC plan can provide solid evidence: S3 Block Public Access setti
 
 Use those references to **map**, not duplicate, rules. One check can map to multiple standards, and a mapping can be partial. For example, a planned S3 bucket setting is not evidence of account-wide controls or the effective exposure of a live bucket. We do not reproduce benchmark text, claim certification, or count unsupported controls as passes.
 
-### IaC Governance
+### AWS IAM Policy (planned)
 
-Start with recurring problems that aren't tied to a security benchmark:
+A separate Rego pack for pre-apply checks on AWS policy JSON, not just IAM roles. Start with identity policies attached to roles (inline and managed), then cover role trust policies and resource-based policies as distinct document types. Evaluate rendered documents visible in the Terraform/OpenTofu plan; support evaluating standalone AWS policy JSON as an input to design and validate.
 
-- **Approved modules:** allowlist module sources or registries supplied by the consuming team. Decide separately whether to require a particular revision. A plan or configuration may not prove the exact provenance required; cases without evidence are indeterminate or use explicit supplemental metadata. See the [Terraform JSON format](https://developer.hashicorp.com/terraform/internals/json-format).
+- **Action wildcards:** flag broad grants such as `*`, `iam:*`, `dynamodb:*`, or `ec2:*` for services selected by the organization. Keep action wildcards distinct from resource wildcards and account for policy statements where a resource wildcard is required.
+- **Organization-defined restrictions:** allow teams to configure disallowed actions or service patterns, for example actions under `organizations:`. Consider rule-specific constraints on conditions in trust or permission policies; do not ban all `Condition` clauses or treat them all as equivalent.
+- **Evidence and scope:** test allow versus deny, wildcard and case handling, `NotAction`, trust principals, and JSON that is malformed, unknown, or only partly available. Missing evidence must not pass. Report the rule, policy or resource, statement (where available), and the matching action or condition without printing the full policy. This is a preventive check, not an effective-permissions analysis or a substitute for permission boundaries or SCPs.
+
+Start with reusable checks and team-owned configuration rather than copying a rule per service. Choose the configuration format when designing the pack; profiles continue to select checks. The report and optional decision policy use the existing pipeline contract.
+
+### Common (planned, provider-agnostic)
+
+Start with recurring IaC governance problems outside any specific cloud provider or benchmark:
+
+- **Approved modules:** allowlist approved Git organizations, repositories or registries supplied by the consuming team. Compare normalized host and organization boundaries, not substring matches. Decide separately whether to require a particular revision. A plan or configuration may not prove the exact provenance required; cases without evidence are indeterminate or use explicit supplemental metadata. See the [Terraform JSON format](https://developer.hashicorp.com/terraform/internals/json-format).
 - **Required ownership tags:** validate configurable keys on selected resource types; do not assume every resource is taggable or every value is known before apply.
 - **Naming and sanctioned inputs:** allow the team to set prefixes, required variables or approved sources without editing the shared rule. Define what is checked before extending to broader organization conventions.
 
-Ship rule configuration and fixtures alongside each pack. A team can consume either official pack, combine services in a profile, or add a private pack. Rules describe findings; optional decision policies remain a separate, team-owned choice.
+Ship rule configuration and fixtures alongside each pack. A team can consume any official pack, combine services in a profile, or add a private pack. Rules describe findings; optional decision policies remain a separate, team-owned choice.
 
 ## Catalog quality bar and expansion
 
 Each rule needs a stable ID, scope, default severity, structured output, evidence limits, relevant framework mappings with reference version and control ID, and reproducible fixtures. Track different levels of evidence explicitly: **plan-observable**, **needs additional metadata**, or **runtime-only**. For mapped controls, record full versus partial mapping and avoid adding the same underlying check twice.
 
-Expand only after the first two packs demonstrate coverage quality and a clean upgrade experience. Evaluate other frameworks and cloud providers by user demand, data available in plans, and how much of a real control we can verify. Do not turn the first catalog into a runtime compliance scanner.
+Expand incrementally after validating each pack's coverage quality and upgrade experience. Evaluate other frameworks and cloud providers by user demand, data available in plans, and how much of a real control we can verify. Do not turn the first catalog into a runtime compliance scanner.
