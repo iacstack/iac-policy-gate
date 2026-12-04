@@ -1,0 +1,69 @@
+schema_version: "1"
+support_files: [policies/aws/fsbp/common.rego]
+policies:
+  EC2.2:
+    file: policies/aws/fsbp/ec2_2.rego
+    query: data.gate.aws.fsbp.ec2_2.check
+    severity: high
+  EC2.8:
+    file: policies/aws/fsbp/ec2_8.rego
+    query: data.gate.aws.fsbp.ec2_8.check
+    severity: high
+  EC2.9:
+    file: policies/aws/fsbp/ec2_9.rego
+    query: data.gate.aws.fsbp.ec2_9.check
+    severity: high
+  EC2.18:
+    file: policies/aws/fsbp/ec2_18.rego
+    query: data.gate.aws.fsbp.ec2_18.check
+    severity: high
+  EC2.19:
+    file: policies/aws/fsbp/ec2_19.rego
+    query: data.gate.aws.fsbp.ec2_19.check
+    severity: critical
+  EC2.23:
+    file: policies/aws/fsbp/ec2_23.rego
+    query: data.gate.aws.fsbp.ec2_23.check
+    severity: high
+  EC2.25:
+    file: policies/aws/fsbp/ec2_25.rego
+    query: data.gate.aws.fsbp.ec2_25.check
+    severity: high
+  EC2.182:
+    file: policies/aws/fsbp/ec2_182.rego
+    query: data.gate.aws.fsbp.ec2_182.check
+    severity: high
+  EKS.1:
+    file: policies/aws/fsbp/eks_1.rego
+    query: data.gate.aws.fsbp.eks_1.check
+    severity: high
+  Lambda.1:
+    file: policies/aws/fsbp/lambda_1.rego
+    query: data.gate.aws.fsbp.lambda_1.check
+    severity: critical
+  S3.8:
+    file: policies/aws/fsbp/s3_8.rego
+    query: data.gate.aws.fsbp.s3_8.check
+    severity: high
+  S3.19:
+    file: policies/aws/fsbp/s3_19.rego
+    query: data.gate.aws.fsbp.s3_19.check
+    severity: critical
+  S3.24:
+    file: policies/aws/fsbp/s3_24.rego
+    query: data.gate.aws.fsbp.s3_24.check
+    severity: high
+modules:
+  aws.vpc: [EC2.2, EC2.23]
+  aws.ec2: [EC2.8, EC2.9, EC2.25, EC2.182]
+  aws.security-group: [EC2.18, EC2.19]
+  aws.eks: [EKS.1]
+  aws.lambda: [Lambda.1]
+  aws.s3: [S3.8, S3.19, S3.24]
+profiles:
+  fsbp-critical-high:
+    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3]
+  fsbp-critical:
+    include_rules: [EC2.19, Lambda.1, S3.19]
+  fsbp-eks:
+    include_rules: [EKS.1]

@@ -1,0 +1,61 @@
+package gate.aws.fsbp.common
+
+import rego.v1
+
+managed(types) := [rc |
+	some rc in object.get(input, "resource_changes", [])
+	rc.mode == "managed"
+	object.get(rc, "provider_name", "") in {"registry.terraform.io/hashicorp/aws", "registry.opentofu.org/hashicorp/aws"}
+	rc.type in types
+	rc.change.actions != ["delete"]
+	not "forget" in rc.change.actions
+]
+
+# Terraform/OpenTofu mark unknown leaves or whole collections in after_unknown.
+# Do not trust values under a true ancestor, even if after still contains one.
+value(rc, path) := null if {
+	unresolved(rc, path)
+} else := object.get(after, path, null) if {
+	after := object.get(rc.change, "after", null)
+	is_object(after)
+} else := null
+
+unresolved(rc, path) if {
+	object.get(rc.change, "after_unknown", {}) == true
+}
+
+unresolved(rc, path) if {
+	mask := object.get(rc.change, "after_unknown", {})
+	is_object(mask)
+	some depth in numbers.range(1, count(path))
+	seg := array.slice(path, 0, depth)
+	object.get(mask, seg, false) == true
+}
+
+obs(rc, status, reason) := {"resource_address": rc.address, "status": status, "message": reason}
+
+singleton(rc, path) if {
+	values := value(rc, path)
+	is_array(values)
+	count(values) == 1
+	is_object(values[0])
+}
+
+block_status(rc, path, keys) := "fail" if {
+	singleton(rc, path)
+	some key in keys
+	value(rc, array.concat(path, [0, key])) == false
+} else := "pass" if {
+	singleton(rc, path)
+	every key in keys {
+		value(rc, array.concat(path, [0, key])) == true
+	}
+} else := "indeterminate"
+
+public_block_keys := {"block_public_acls", "block_public_policy", "ignore_public_acls", "restrict_public_buckets"}
+
+public_block(rc, path) := obs(rc, "fail", "One or more public-access blocking settings are disabled; this does not establish effective public access.") if {
+	block_status(rc, path, public_block_keys) == "fail"
+} else := obs(rc, "pass", "All four public-access blocking settings are enabled in the plan.") if {
+	block_status(rc, path, public_block_keys) == "pass"
+} else := obs(rc, "indeterminate", "The plan does not establish all four public-access blocking settings.")
