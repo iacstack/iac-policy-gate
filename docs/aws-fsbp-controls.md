@@ -1,6 +1,6 @@
 # AWS FSBP High and Critical control inventory
 
-Reference: [AWS Foundational Security Best Practices v1.0.0](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) in AWS Security Hub CSPM. Inventory reviewed 2026-12-04 against the [Security Hub control reference](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html). This is not the CIS benchmark or an assertion of compliance. Follow each ID for the official title, control definition and remediation. The short summaries below describe what to evaluate, not an assertion that a particular plan exposes a live resource.
+Reference: [AWS Foundational Security Best Practices v1.0.0](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) in AWS Security Hub CSPM. This guide covers the first service slice; see the [full 368-control inventory](aws-fsbp-catalog.md). Inventory reviewed 2026-12-04 against the [Security Hub control reference](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html). This is not the CIS benchmark or an assertion of compliance. Follow each ID for the official title, control definition and remediation. The short summaries below describe what to evaluate, not an assertion that a particular plan exposes a live resource.
 
 | AWS ID | Severity | Coverage | Focus | Evidence considerations |
 | --- | --- | --- | --- | --- |

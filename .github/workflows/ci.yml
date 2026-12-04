@@ -24,6 +24,7 @@ jobs:
           test -z "$(gofmt -l cmd internal)"
           go test -mod=readonly -cover ./...
           go vet -mod=readonly ./...
+          python3 tests/check_aws_fsbp_catalog.py
       - name: Build and smoke-test the Linux binary
         env:
           CGO_ENABLED: '0'
