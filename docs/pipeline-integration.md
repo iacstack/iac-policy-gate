@@ -7,7 +7,7 @@ checkout source and pinned policies
            ↓
 plan → save binary plan + export JSON
            ↓
-IaC Policy Gate → JSON report
+IaC Policy Gate → JSON report (+ optional recommendation)
            ↓
 your workflow → alert / block / ask for approval
            ↓
@@ -42,7 +42,7 @@ iac-policy-gate evaluate \
 
 A reliable evaluation with findings produces a report. A technical failure (bad input, missing policy, OPA error) is not a successful evaluation and should not reach the deployment. The pipeline checks both the command and the report. When moving across jobs, associate the report with both files in the same trusted pipeline run: the evaluator identifies the JSON it read, and CI records the digest of the saved binary plan from which that JSON was exported. Verify both digests before applying the saved binary plan; a JSON digest alone does not authenticate the binary plan.
 
-## 2. Validate the report in either pipeline
+## 2. Validate the report before acting
 
 The shape below is the draft README contract. Reject missing or incompatible fields instead of assuming zero findings. A completed evaluation can still contain indeterminate rules; the examples handle those explicitly.
 
@@ -57,7 +57,9 @@ jq -e '
 ' policy-report.json >/dev/null
 ```
 
-### Option A: monitor only
+### Path A: decide in the pipeline from the raw report
+
+#### Monitor only
 
 Keep recording successful evaluations without blocking on findings. Print counts rather than dumping sensitive details. An inconclusive check is visible even when the team is still in monitor mode.
 
@@ -68,9 +70,9 @@ jq -r '
 ' policy-report.json
 ```
 
-### Option B: block or ask for approval
+#### Block or ask for approval
 
-After validating the same report, the pipeline can block based on project rules. In this example, the deployment requires zero high or critical findings and zero inconclusive checks. This is a **pipeline policy**, not behavior built into the profile or binary.
+After validating the same report, the pipeline can block based on project rules. In this example, the deployment requires zero high or critical findings and zero inconclusive checks. In this path the check lives in the pipeline, not in the profile.
 
 ```bash
 if ! jq -e '
@@ -85,6 +87,37 @@ fi
 ```
 
 For a human review path, route the same condition to your CI platform's protected approval step instead of exiting. Attach or link the private report, include the rule IDs and policy revision, require an explicit decision, and only then let an authorized job apply the same saved plan. A separate pipeline can use the very same evaluator and profile yet choose only to alert.
+
+### Path B: consume the optional recommendation
+
+As an alternative to Path A, request the recommendation on the **same** evaluation call by adding the proposed `--decision-policy` flag. The policy is a separate file; see the [sample](decision-policy.md). Do not run another plan or evaluation just to obtain an advisory.
+
+```bash
+set -euo pipefail
+umask 077
+iac-policy-gate evaluate \
+  --plan plan.json \
+  --profile basic \
+  --config ./policy-pack/policy-gate.yaml \
+  --decision-policy ./ci/production-decision.yaml \
+  --format json > policy-report.json
+```
+
+Run the common report validation above, then check the recommendation explicitly. A missing or unrecognized recommendation is an error **for a pipeline that requested one**, not an approval.
+
+```bash
+set -euo pipefail
+recommendation=$(jq -er '
+  .advisory.recommendation | select(. == "pass" or . == "warn" or . == "deny")
+' policy-report.json)
+case "$recommendation" in
+  pass) echo "Continue under the pipeline rules." ;;
+  warn) echo "Continue and surface the policy warnings." ;;
+  deny) echo "Stop here or route to protected approval." >&2; exit 1 ;;
+esac
+```
+
+This shell example stops on `deny`. For human review, use the CI platform's protected approval stage with the same report and saved plan. The binary does not trigger a gate. The same raw facts remain available in this path.
 
 ## What teams can do with the result
 

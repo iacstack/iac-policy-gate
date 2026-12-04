@@ -4,11 +4,11 @@
 
 > **Status: design draft.** The Go CLI, packs, profiles and report format below are proposals, not released features.
 
-IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It reports what passed, what failed, and the severity of the findings. It does **not** approve a deployment, block an apply because a finding exists, or open an approval gate. The pipeline owns those decisions. No IaC Stack Controller dependency is required.
+IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
 
-![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings for the pipeline to act on.](docs/diagrams/evaluation-flow.svg)
+![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings with an optional recommendation; the pipeline owns the next action.](docs/diagrams/evaluation-flow.svg)
 
-## Three layers
+## Core evaluation layers
 
 | Layer | Responsibility |
 | --- | --- |
@@ -16,7 +16,7 @@ IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates i
 | **Profiles** | Compose modules and individual rules into a named set of checks. A team can create a basic baseline with selected high-severity checks, a medium-coverage profile, or a critical-environment profile spanning S3, EC2 and databases. Profile names describe coverage, not enforcement. |
 | **Evaluation engine** | The Go CLI resolves the profile, loads the modules, supplies the Terraform or OpenTofu JSON plan to OPA, and produces the same report format regardless of where the policies came from. |
 
-The workflow wraps these layers: **plan → evaluate → report → a pipeline-owned decision → apply if allowed**. For example, one team may alert on a high finding; another may block or require approval for the same finding, without changing the rule or the profile.
+The workflow wraps these layers: **plan → evaluate → report (with or without a recommendation) → pipeline action → apply if allowed**. For example, one team may alert on a high finding; another may block or require approval for the same finding, without changing the rule or the profile.
 
 ## Bring your own policies
 
@@ -85,16 +85,22 @@ A human-readable summary should make failures easy to scan, like a Terraform pla
 
 Rule totals and finding totals are separate: one rule can flag several resources. For traceability, include the plan digest, resolved policy revisions and benchmark control IDs where applicable. Errors loading packs, compiling Rego or parsing a plan must be distinguishable from a completed run with findings. A completed run should not fail the job just because it found violations; reserve CLI execution errors for failures that prevent a reliable evaluation. The precise schema and exit codes are still open.
 
+## Optional decision policy
+
+A profile answers **what to check**. A separate, versioned decision policy answers **what to recommend given the findings**. The same profile and plan can recommend `warn` in a monitoring workflow and `deny` in production. The evidence does not change.
+
+Without a decision policy, the report has no `advisory` field. The consumer can implement its own logic using the same JSON. With one configured, the CLI adds a recommendation and reasons, without changing findings, severities, or technical exit behavior. An incomplete technical evaluation never produces a favorable recommendation. See [the proposed contract and sample policies](docs/decision-policy.md).
+
 ## Design guides
 
 - [Architecture and responsibilities](docs/architecture.md): how the resolver, evaluator and reporter fit in one binary.
-- [Pipeline walkthrough](docs/pipeline-integration.md): prerequisites, sample commands, and examples for monitor-only or blocking use.
+- [Pipeline walkthrough](docs/pipeline-integration.md): prerequisites and examples for native recommendations or pipeline-owned logic.
 
 ## First milestone
 
 1. Build a Go CLI that evaluates a local JSON plan with a named profile and OPA modules.
 2. Ship a small set of tested AWS checks for plan-observable risks, starting with public S3 exposure and other high-severity controls. Map checks to the [CIS AWS Foundations Benchmark](https://www.cisecurity.org/benchmark/amazon_web_services) where applicable; do not claim full coverage or certification.
 3. Demonstrate a basic and a broader profile, a team-owned rule, and both terminal and JSON output. Test pass, fail, not applicable, indeterminate and execution-error cases.
-4. Show two pipeline examples consuming the same report: one monitors, the other blocks or hands off for approval. An IaC Stack workflow can be documented as an optional integration without changing either project.
+4. Add the optional decision-policy layer: severity defaults, rule-ID overrides, and machine-readable reasons. Demonstrate the same findings with and without an advisory; a pipeline can monitor, block, or hand off for approval. Keep IaC Stack as an optional integration.
 
 **Out of scope for the initial release:** cloud inventory, runtime compliance scanning, automatic remediation, hosted evaluation and built-in approvals.
