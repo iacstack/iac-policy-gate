@@ -17,7 +17,10 @@ assert all(
     for c in controls
 )
 assert all(c["service"] == c["id"].split(".")[0] for c in controls)
-assert {c["coverage"] for c in controls} <= {"plan_check", "partial", "needs_more_evidence", "not_implemented"}
+assert {c["coverage"] for c in controls} <= {"plan_check", "partial", "needs_more_evidence", "not_implemented", "out_of_scope"}
+excluded = [c for c in controls if c["coverage"] == "out_of_scope"]
+assert all(isinstance(c.get("coverage_reason"), str) and c["coverage_reason"].strip() for c in excluded)
+assert {"IAM.4", "IAM.6"} <= {c["id"] for c in excluded}
 pack = (root / "policy-gate.aws-fsbp.yaml").read_text(encoding="utf-8")
 pack_ids_and_severity = dict(re.findall(r"(?m)^  ([\w-]+\.\d+):\n    file:[^\n]+\n    query:[^\n]+\n    severity: (\w+)$", pack))
 executable = {c["id"]: c["severity"] for c in controls if c["coverage"] in {"plan_check", "partial"}}

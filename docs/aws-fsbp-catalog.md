@@ -4,16 +4,17 @@ Inventory of the [AWS Security Hub FSBP v1.0.0 standard](https://docs.aws.amazon
 
 **368 controls:** 27 Critical, 65 High, 241 Medium and 35 Low.
 
-This inventory is not an executable profile. The companion [pack](../policy-gate.aws-fsbp.yaml) contains **13 executable plan checks**: 9 check declared settings and 4 have partial support. Six initial controls need additional evidence, and the remaining 349 are not implemented or classified for plan feasibility. None of those 355 are counted as passing. See the [initial coverage and limitations](aws-fsbp-controls.md) for details.
+This inventory is not an executable profile. The companion [pack](../policy-gate.aws-fsbp.yaml) contains **13 executable plan checks**: 9 check declared settings and 4 have partial support. Six initial controls need more evidence, 15 are outside Terraform scope, and 334 await plan-feasibility review or implementation. None of those 355 are counted as passing. See the [scope and exclusions](aws-fsbp-terraform-scope.md). See the [initial coverage and limitations](aws-fsbp-controls.md) for details.
 
 Coverage is maintained by the IaC Policy Gate project, independently of AWS severity:
 
 - **Plan check:** checks a declared planned setting; does not assert live compliance.
 - **Partial:** uses the plan to find certain issues; incomplete evidence remains indeterminate.
 - **Needs additional evidence:** reviewed, but not evaluable reliably from the current input alone.
+- **Outside Terraform scope:** checks actual operational outcomes or root identity, not provisionable plan settings.
 - **Not implemented:** catalog record only; plan feasibility still to be reviewed.
 
-To add a control, establish which plan fields and resource types are evidence, report unknowns separately from passes, and include passing, failing, and indeterminate fixtures. Prioritize plan-verifiable Critical and High controls (92 across the standard), then Medium and Low. Keep account-wide, runtime and cross-resource controls in an explicit evidence track rather than replacing them with pass-through rules.
+To add a control, establish which plan fields and resource types are evidence, report unknowns separately from passes, and include passing, failing, and indeterminate fixtures. Prioritize plan-verifiable Critical and High controls (92 across the standard), then Medium and Low. This pack does not ingest or collect live AWS evidence. A Terraform-managed account setting can still be in scope when the plan provides the necessary evidence; operational runtime guarantees are not.
 
 ## Account
 
@@ -25,7 +26,7 @@ To add a control, establish which plan fields and resource types are evidence, r
 
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
-| [ACM.1](https://docs.aws.amazon.com/securityhub/latest/userguide/acm-controls.html#acm-1) | medium | Not implemented |
+| [ACM.1](https://docs.aws.amazon.com/securityhub/latest/userguide/acm-controls.html#acm-1) | medium | Outside Terraform scope |
 | [ACM.2](https://docs.aws.amazon.com/securityhub/latest/userguide/acm-controls.html#acm-2) | high | Not implemented |
 
 ## APIGateway
@@ -208,18 +209,18 @@ To add a control, establish which plan fields and resource types are evidence, r
 | [EC2.1](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-1) | critical | Needs additional evidence |
 | [EC2.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2) | high | Plan check |
 | [EC2.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-3) | medium | Not implemented |
-| [EC2.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-4) | medium | Not implemented |
+| [EC2.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-4) | medium | Outside Terraform scope |
 | [EC2.6](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-6) | medium | Not implemented |
 | [EC2.7](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-7) | medium | Not implemented |
 | [EC2.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-8) | high | Plan check |
 | [EC2.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-9) | high | Partial |
 | [EC2.10](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-10) | medium | Not implemented |
 | [EC2.15](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-15) | medium | Not implemented |
-| [EC2.16](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-16) | low | Not implemented |
+| [EC2.16](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-16) | low | Outside Terraform scope |
 | [EC2.17](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-17) | low | Not implemented |
 | [EC2.18](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-18) | high | Partial |
 | [EC2.19](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-19) | critical | Partial |
-| [EC2.20](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-20) | medium | Not implemented |
+| [EC2.20](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-20) | medium | Outside Terraform scope |
 | [EC2.21](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-21) | medium | Not implemented |
 | [EC2.23](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-23) | high | Plan check |
 | [EC2.24](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-24) | medium | Not implemented |
@@ -393,12 +394,12 @@ To add a control, establish which plan fields and resource types are evidence, r
 | --- | --- | --- |
 | [IAM.1](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-1) | high | Not implemented |
 | [IAM.2](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-2) | low | Not implemented |
-| [IAM.3](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-3) | medium | Not implemented |
-| [IAM.4](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-4) | critical | Not implemented |
-| [IAM.5](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-5) | medium | Not implemented |
-| [IAM.6](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-6) | critical | Not implemented |
+| [IAM.3](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-3) | medium | Outside Terraform scope |
+| [IAM.4](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-4) | critical | Outside Terraform scope |
+| [IAM.5](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-5) | medium | Outside Terraform scope |
+| [IAM.6](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-6) | critical | Outside Terraform scope |
 | [IAM.7](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-7) | medium | Not implemented |
-| [IAM.8](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-8) | medium | Not implemented |
+| [IAM.8](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-8) | medium | Outside Terraform scope |
 | [IAM.21](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-21) | low | Not implemented |
 
 ## Inspector
@@ -624,9 +625,9 @@ To add a control, establish which plan fields and resource types are evidence, r
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
 | [SecretsManager.1](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-1) | medium | Not implemented |
-| [SecretsManager.2](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-2) | medium | Not implemented |
-| [SecretsManager.3](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-3) | medium | Not implemented |
-| [SecretsManager.4](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-4) | medium | Not implemented |
+| [SecretsManager.2](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-2) | medium | Outside Terraform scope |
+| [SecretsManager.3](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-3) | medium | Outside Terraform scope |
+| [SecretsManager.4](https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-4) | medium | Outside Terraform scope |
 
 ## ServiceCatalog
 
@@ -657,9 +658,9 @@ To add a control, establish which plan fields and resource types are evidence, r
 
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
-| [SSM.1](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-1) | medium | Not implemented |
-| [SSM.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-2) | high | Not implemented |
-| [SSM.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-3) | low | Not implemented |
+| [SSM.1](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-1) | medium | Outside Terraform scope |
+| [SSM.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-2) | high | Outside Terraform scope |
+| [SSM.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-3) | low | Outside Terraform scope |
 | [SSM.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-4) | critical | Not implemented |
 | [SSM.6](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-6) | medium | Not implemented |
 | [SSM.7](https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-7) | critical | Not implemented |

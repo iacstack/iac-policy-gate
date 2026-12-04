@@ -25,7 +25,8 @@
       "service": "ACM",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/acm-controls.html#acm-1",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks the expiry and renewal window of issued or imported ACM certificates in AWS."
     },
     {
       "id": "ACM.2",
@@ -606,7 +607,8 @@
       "service": "EC2",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-4",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Requires the duration of a stopped instance state in AWS."
     },
     {
       "id": "EC2.6",
@@ -655,7 +657,8 @@
       "service": "EC2",
       "severity": "low",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-16",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Requires determining whether a deployed network ACL is in use in the VPC."
     },
     {
       "id": "EC2.17",
@@ -683,7 +686,8 @@
       "service": "EC2",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-20",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks live VPN tunnel health, not the declared VPN configuration."
     },
     {
       "id": "EC2.21",
@@ -1411,28 +1415,32 @@
       "service": "IAM",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-3",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Uses the age of existing IAM access keys; a new plan does not establish rotation history."
     },
     {
       "id": "IAM.4",
       "service": "IAM",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-4",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks whether AWS account root has access keys; the root identity is not a Terraform-provisioned workload."
     },
     {
       "id": "IAM.5",
       "service": "IAM",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-5",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks whether a real IAM user who can sign in has completed MFA enrollment."
     },
     {
       "id": "IAM.6",
       "service": "IAM",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-6",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks the real MFA device on the AWS root identity, not an IaC configuration."
     },
     {
       "id": "IAM.7",
@@ -1446,7 +1454,8 @@
       "service": "IAM",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-8",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Uses observed usage history of deployed IAM credentials."
     },
     {
       "id": "IAM.21",
@@ -2398,21 +2407,24 @@
       "service": "SecretsManager",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-2",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks whether a scheduled rotation actually succeeded."
     },
     {
       "id": "SecretsManager.3",
       "service": "SecretsManager",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-3",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Uses observed access history to identify unused secrets."
     },
     {
       "id": "SecretsManager.4",
       "service": "SecretsManager",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/secretsmanager-controls.html#secretsmanager-4",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Uses the timestamp of an actual secret rotation rather than its Terraform schedule."
     },
     {
       "id": "ServiceCatalog.1",
@@ -2454,21 +2466,24 @@
       "service": "SSM",
       "severity": "medium",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-1",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Requires the instance to actually register as a managed Systems Manager node."
     },
     {
       "id": "SSM.2",
       "service": "SSM",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-2",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks the deployed instance's observed patch compliance."
     },
     {
       "id": "SSM.3",
       "service": "SSM",
       "severity": "low",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ssm-controls.html#ssm-3",
-      "coverage": "not_implemented"
+      "coverage": "out_of_scope",
+      "coverage_reason": "Checks the reported result of Systems Manager association execution."
     },
     {
       "id": "SSM.4",
