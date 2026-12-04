@@ -35,7 +35,7 @@ This optional pack maps Terraform and OpenTofu plan checks to the official [AWS 
   --format json
 ```
 
-Use `fsbp-critical` for implemented Critical checks only, or `fsbp-eks` for the EKS checks shipped in this pack. Add a profile with `include_rules: [EC2.8, S3.8, EKS.1]` to select exact controls. The [full FSBP catalog](docs/aws-fsbp-catalog.md) inventories all 368 official IDs. The [initial coverage guide](docs/aws-fsbp-controls.md) explains the executable and partial checks. The [sources](docs/aws-fsbp-sources.md) record what we considered for reuse.
+Use `fsbp-critical` for implemented Critical checks only, or `fsbp-eks` for the EKS checks shipped in this pack. Add a profile with `include_rules: [EC2.8, S3.8, EKS.1]` to select exact controls. The [Terraform plan catalog](docs/aws-fsbp-catalog.md) lists the executable rules. The [coverage guide](docs/aws-fsbp-controls.md) explains what each rule can prove before apply. The [sources](docs/aws-fsbp-sources.md) record what we considered for reuse.
 
 The CLI gives the rule, resource and reason for each finding. An indeterminate result is not a pass. The pipeline decides how to alert, stop, or require approval; the pack does not apply infrastructure.
 

@@ -1,31 +1,30 @@
-# AWS FSBP High and Critical control inventory
+# AWS FSBP control behavior on a plan
 
-Reference: [AWS Foundational Security Best Practices v1.0.0](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) in AWS Security Hub CSPM. This guide covers the first service slice; see the [full 368-control inventory](aws-fsbp-catalog.md). Inventory reviewed 2026-12-04 against the [Security Hub control reference](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html). This is not the CIS benchmark or an assertion of compliance. Follow each ID for the official title, control definition and remediation. The short summaries below describe what to evaluate, not an assertion that a particular plan exposes a live resource.
+Run these checks before applying a Terraform or OpenTofu plan. The evaluation looks at resources and settings represented in that plan. A planned setting is not proof of live AWS compliance.
 
-| AWS ID | Severity | Coverage | Focus | Evidence considerations |
-| --- | --- | --- | --- | --- |
-| [EC2.1](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-1) | Critical | Catalog only | Public restore permission on EBS snapshots | Needs the effective snapshot restore permissions or sufficient complete snapshot-permission configuration. |
-| [EC2.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2) | High | Plan check | Traffic rules on default VPC security groups | Plan evidence depends on finding the default group and all applicable ingress and egress definitions. |
-| [EC2.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-8) | High | Plan check | IMDSv2 on EC2 instances | Check the planned metadata settings; inherited or unknown inputs need special handling. |
-| [EC2.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-9) | High | Partial | Public IPv4 on EC2 instances | Effective addresses can depend on network interfaces, Elastic IP associations and subnet defaults. |
-| [EC2.18](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-18) | High | Partial | Authorized ports for unrestricted security-group ingress | Match AWS defaults separately from organization-specific exceptions; account for all Terraform rule resource forms. |
-| [EC2.19](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-19) | Critical | Partial | Unrestricted ingress to high-risk ports | Evaluate both IP families, port ranges, and all-protocol rules when the plan supplies them. |
-| [EC2.23](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-23) | High | Plan check | Automatic acceptance of Transit Gateway VPC attachments | Check the planned option on the transit gateway. |
-| [EC2.25](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-25) | High | Plan check | Public IP settings in EC2 launch templates | Check the planned network-interface configuration, not a deployed instance address. |
-| [EC2.182](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-182) | High | Plan check | Blocking public access to EBS snapshots | Check the explicit account/Region setting only when the plan manages it. |
-| [S3.2](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-2) | Critical | Catalog only | Public read access on general-purpose buckets | Live exposure depends on the effective policy, ACL and public-access settings; cannot be inferred from one flag. |
-| [S3.3](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-3) | Critical | Catalog only | Public write access on general-purpose buckets | Live exposure depends on the effective policy, ACL and public-access settings; cannot be inferred from one flag. |
-| [S3.6](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-6) | High | Catalog only | Restrictions on cross-account bucket access | Needs effective policy interpretation and account or organization context. |
-| [S3.8](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8) | High | Plan check | Public access block on general-purpose buckets | Report evidence of the explicitly planned bucket-level settings; account-level state is outside the plan. |
-| [S3.19](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-19) | Critical | Plan check | Public access block on S3 access points | Check explicit access point settings; do not treat unknown values as enabled. |
-| [S3.24](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24) | High | Plan check | Public access block on S3 Multi-Region Access Points | Check the access point block, without inferring live bucket policy effectiveness. |
-| [Lambda.1](https://docs.aws.amazon.com/securityhub/latest/userguide/lambda-controls.html#lambda-1) | Critical | Partial | Public access to Lambda functions | Full evaluation needs the effective resource policy and conditions; one permission only provides partial evidence. |
-| [EKS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1) | High | Plan check | Public access to the EKS API endpoint | Check the planned endpoint mode. A public endpoint remains public even if its CIDR allowlist is narrow. |
-| [EKS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-2) | High | Catalog only | Supported version for the EKS cluster | Requires an up-to-date supported-version matrix and a known planned version. |
-| [EKS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-9) | High | Catalog only | Supported versions for EKS node groups | Requires an up-to-date supported-version matrix and resolved node-group versions. |
+| AWS ID | Scope in the plan |
+| --- | --- |
+| [EC2.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2) | Plan evidence depends on finding the default group and all applicable ingress and egress definitions. |
+| [EC2.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-8) | Check the planned metadata settings; inherited or unknown inputs need special handling. |
+| [EC2.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-9) | Effective addresses can depend on network interfaces, Elastic IP associations and subnet defaults. |
+| [EC2.18](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-18) | Match AWS defaults separately from organization-specific exceptions; account for all Terraform rule resource forms. |
+| [EC2.19](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-19) | Evaluate both IP families, port ranges, and all-protocol rules when the plan supplies them. |
+| [EC2.23](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-23) | Check the planned option on the transit gateway. |
+| [EC2.25](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-25) | Check the planned network-interface configuration, not a deployed instance address. |
+| [EC2.182](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-182) | Check the explicit account/Region setting only when the plan manages it. |
+| [ECS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-2) | Checks explicitly planned public-IP assignment for an ECS service. |
+| [ECS.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-3) | Checks whether a task definition shares the host PID namespace. |
+| [ECS.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-4) | Checks privileged mode in each container definition. |
+| [ECS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5) | Checks read-only root filesystem settings in container definitions. |
+| [ECS.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8) | Checks for AWS-designated credential variable names in inline container environments without printing values. |
+| [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | Checks the container logging configuration. |
+| [EKS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1) | Check the planned endpoint mode. A public endpoint remains public even if its CIDR allowlist is narrow. |
+| [Lambda.1](https://docs.aws.amazon.com/securityhub/latest/userguide/lambda-controls.html#lambda-1) | Full evaluation needs the effective resource policy and conditions; one permission only provides partial evidence. |
+| [RDS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2) | Checks the planned public accessibility setting of the DB instance. |
+| [RDS.13](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13) | Checks the automatic minor version upgrade setting. |
+| [Redshift.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1) | Checks the planned public accessibility setting of the cluster. |
+| [S3.8](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8) | Report evidence of the explicitly planned bucket-level settings; account-level state is outside the plan. |
+| [S3.19](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-19) | Check explicit access point settings; do not treat unknown values as enabled. |
+| [S3.24](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24) | Check the access point block, without inferring live bucket policy effectiveness. |
 
-There are no **High** or **Critical** FSBP controls for DynamoDB or API Gateway in this inventory. NAT and Internet gateways do not get separate rules merely to fill a service row: `EC2.39` and `EC2.40` are Low under the Resource Tagging Standard, and the FSBP VPC Block Public Access control `EC2.172` is Medium. Some High security-group controls in the combined reference belong to other standards and are intentionally not included.
-
-[The executable pack](../policy-gate.aws-fsbp.yaml) lists the selectable rules. **Plan check** covers the declared planned setting, not the whole AWS account. **Partial** can emit findings for matching plan evidence but cannot prove the whole control; absence of a finding remains indeterminate where evidence is incomplete. **Catalog only** is not evaluated, and no result is produced for it.
-
-[Community references and reuse decisions](aws-fsbp-sources.md).
+See [the shipped control catalog](aws-fsbp-catalog.md) for coverage and severity, and [community references](aws-fsbp-sources.md) for implementation background.
