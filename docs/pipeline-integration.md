@@ -1,6 +1,6 @@
 # Pipeline integration walkthrough
 
-> **Illustrative, not runnable end to end yet.** The IaC Policy Gate command, output schema and policy config are proposed. Terraform/OpenTofu and jq commands below show how the eventual contract is intended to fit into an existing pipeline.
+> **Experimental MVP.** The CLI and local fixture examples run now. The production integration below is illustrative; it must be adapted to your runner, cloud credentials for plan/apply, and approval system. The [monitor](../examples/ci/monitor.sh) and [enforce](../examples/ci/enforce.sh) smoke examples use fixtures and never apply.
 
 ```text
 checkout source and pinned policies
@@ -17,7 +17,7 @@ if allowed, apply the same saved binary plan
 ## Prerequisites
 
 - A CI runner with Terraform or OpenTofu initialized for the target workspace, and its normal permissions to produce a plan. The evaluator itself uses the plan file, not cloud credentials.
-- When released, a pinned IaC Policy Gate binary for the runner. The Go binary is intended to embed the OPA evaluator; no separate OPA service is part of this design.
+- A pinned IaC Policy Gate binary for the runner, built from a known commit or downloaded from a verified workflow artifact. The Go binary embeds OPA; no separate OPA service is needed.
 - A versioned policy checkout (official or owned by the team) with a config/profile in it. For a private repo, have CI check it out with scoped read access before evaluation. Avoid passing tokens on the command line. Example: checkout the policy repo under `./policy-pack` at an exact commit or release ref, and reference the config in that checkout.
 - A way to route the output. The sample uses jq in a Bash runner, but the eventual JSON contract can be consumed in any orchestrator. Keep plan files and detailed findings in restricted storage; do not print the raw plan in CI.
 
@@ -32,7 +32,7 @@ umask 077
 terraform plan -input=false -out=tfplan
 terraform show -json tfplan > plan.json
 
-# Proposed CLI; the policies were already checked out at the selected revision.
+# Policies were already checked out at the selected revision.
 iac-policy-gate evaluate \
   --plan plan.json \
   --profile basic \
@@ -44,7 +44,7 @@ A reliable evaluation with findings produces a report. A technical failure (bad 
 
 ## 2. Validate the report before acting
 
-The shape below is the draft README contract. Reject missing or incompatible fields instead of assuming zero findings. A completed evaluation can still contain indeterminate rules; the examples handle those explicitly.
+The shape below is the MVP README contract. Reject missing or incompatible fields instead of assuming zero findings. A completed evaluation can still contain indeterminate rules; the examples handle those explicitly.
 
 ```bash
 jq -e '
@@ -90,7 +90,7 @@ For a human review path, route the same condition to your CI platform's protecte
 
 ### Path B: consume the optional recommendation
 
-As an alternative to Path A, request the recommendation on the **same** evaluation call by adding the proposed `--decision-policy` flag. The policy is a separate file; see the [sample](decision-policy.md). Do not run another plan or evaluation just to obtain an advisory.
+As an alternative to Path A, request the recommendation on the **same** evaluation call by adding the `--decision-policy` flag. The policy is a separate file; see the [sample](decision-policy.md). Do not run another plan or evaluation just to obtain an advisory.
 
 ```bash
 set -euo pipefail

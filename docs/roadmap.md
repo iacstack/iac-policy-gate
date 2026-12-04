@@ -1,6 +1,6 @@
 # MVP and policy-pack roadmap
 
-> **Planning document.** The evaluator and the policy packs are not released. The lists below are implementation priorities, not coverage or compliance claims.
+> **MVP progress.** The local evaluator, examples and fixture tests are available on the MVP branch. The broader policy packs below are planning, not coverage or compliance claims.
 
 ## Milestone 0 · Prove the five-minute experience
 
@@ -10,7 +10,7 @@ Start with **one end-to-end AWS rule**, two example profiles, and two ways to co
 | --- | --- |
 | One testable rule | Check a specific bucket-level S3 Block Public Access setting. A known disabled setting is a finding about that setting, not proof the bucket is reachable. A missing resource is not applicable; an unknown setting is indeterminate. |
 | Two named profiles | One selects the shipped demo rule; the other adds a fixture-only rule from a sample team pack. Changing the profile changes only which checks run, not enforcement. |
-| One reliable evaluator | Evaluate checked-in, sanitized JSON fixtures produced by Terraform and OpenTofu. Cover true, false, unknown, not applicable and technical failure. Invalid input, failed or undefined selected policy evaluation, and runtime errors must not appear as a clean pass. |
+| One reliable evaluator | Use checked-in, sanitized Terraform and OpenTofu JSON fixtures for real input compatibility. Synthetic S3 inputs cover true, false, unknown and mixed evidence. Cover not applicable and technical failure separately. Invalid input, failed or undefined selected policy evaluation, and runtime errors must not appear as a clean pass. |
 | Two pipeline examples | Consume the same findings in monitor-only mode and with the optional advisory to block or route for approval. The evaluation report is available either way; the pipeline owns the action. |
 | Versioned packs | Record the revision used and demonstrate moving a pilot pipeline to a newer demo-pack revision while leaving another pinned. |
 | First-time test | A reader who did not work on the tool can follow the local quickstart and identify the first failed rule, its resource, and the reason without help. |
