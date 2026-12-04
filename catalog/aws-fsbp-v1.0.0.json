@@ -841,42 +841,42 @@
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-2",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.3",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-3",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.4",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-4",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.5",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.8",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.9",
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "ECS.10",
@@ -1805,7 +1805,7 @@
       "service": "RDS",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "RDS.3",
@@ -1882,7 +1882,7 @@
       "service": "RDS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "RDS.14",
@@ -2078,7 +2078,7 @@
       "service": "Redshift",
       "severity": "critical",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1",
-      "coverage": "not_implemented"
+      "coverage": "plan_check"
     },
     {
       "id": "Redshift.2",

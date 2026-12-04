@@ -4,7 +4,7 @@ Inventory of the [AWS Security Hub FSBP v1.0.0 standard](https://docs.aws.amazon
 
 **368 controls:** 27 Critical, 65 High, 241 Medium and 35 Low.
 
-This inventory is not an executable profile. The companion [pack](../policy-gate.aws-fsbp.yaml) contains **13 executable plan checks**: 9 check declared settings and 4 have partial support. Six initial controls need more evidence, 15 are outside Terraform scope, and 334 await plan-feasibility review or implementation. None of those 355 are counted as passing. See the [scope and exclusions](aws-fsbp-terraform-scope.md). See the [initial coverage and limitations](aws-fsbp-controls.md) for details.
+This inventory is not an executable profile. The companion [pack](../policy-gate.aws-fsbp.yaml) contains **22 executable plan checks**: 18 check declared settings and 4 have partial support. Six initial controls need more evidence, 15 are outside Terraform scope, and 325 await plan-feasibility review or implementation. None of those 346 are counted as passing. See the [scope and exclusions](aws-fsbp-terraform-scope.md). See the [initial coverage and limitations](aws-fsbp-controls.md) for details.
 
 Coverage is maintained by the IaC Policy Gate project, independently of AWS severity:
 
@@ -252,12 +252,12 @@ To add a control, establish which plan fields and resource types are evidence, r
 
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
-| [ECS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-2) | high | Not implemented |
-| [ECS.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-3) | high | Not implemented |
-| [ECS.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-4) | high | Not implemented |
-| [ECS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5) | high | Not implemented |
-| [ECS.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8) | high | Not implemented |
-| [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | high | Not implemented |
+| [ECS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-2) | high | Plan check |
+| [ECS.3](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-3) | high | Plan check |
+| [ECS.4](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-4) | high | Plan check |
+| [ECS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5) | high | Plan check |
+| [ECS.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8) | high | Plan check |
+| [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | high | Plan check |
 | [ECS.10](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-10) | medium | Not implemented |
 | [ECS.12](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-12) | medium | Not implemented |
 | [ECS.16](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16) | high | Not implemented |
@@ -514,7 +514,7 @@ To add a control, establish which plan fields and resource types are evidence, r
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
 | [RDS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-1) | critical | Not implemented |
-| [RDS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2) | critical | Not implemented |
+| [RDS.2](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2) | critical | Plan check |
 | [RDS.3](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-3) | medium | Not implemented |
 | [RDS.4](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-4) | medium | Not implemented |
 | [RDS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-5) | medium | Not implemented |
@@ -525,7 +525,7 @@ To add a control, establish which plan fields and resource types are evidence, r
 | [RDS.10](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-10) | medium | Not implemented |
 | [RDS.11](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-11) | medium | Not implemented |
 | [RDS.12](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-12) | medium | Not implemented |
-| [RDS.13](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13) | high | Not implemented |
+| [RDS.13](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13) | high | Plan check |
 | [RDS.14](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-14) | medium | Not implemented |
 | [RDS.15](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-15) | medium | Not implemented |
 | [RDS.16](https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-16) | low | Not implemented |
@@ -558,7 +558,7 @@ To add a control, establish which plan fields and resource types are evidence, r
 
 | AWS ID | AWS severity | Coverage |
 | --- | --- | --- |
-| [Redshift.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1) | critical | Not implemented |
+| [Redshift.1](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-1) | critical | Plan check |
 | [Redshift.2](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-2) | medium | Not implemented |
 | [Redshift.3](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-3) | medium | Not implemented |
 | [Redshift.4](https://docs.aws.amazon.com/securityhub/latest/userguide/redshift-controls.html#redshift-4) | medium | Not implemented |
