@@ -2,11 +2,26 @@
 
 **Evaluate Terraform and OpenTofu plans with OPA. Choose what to check in a profile and decide what to do in the pipeline.**
 
-> **Status: design draft.** The Go CLI, packs, profiles and report format below are proposals, not released features.
+> **Status: experimental MVP.** A local Go CLI with embedded OPA, two profiles, one shipped S3 rule and a demo team rule. No hosted service or standalone release is required. The workflow can supply a build artifact while it is retained. The broader AWS and governance packs are planned.
 
 IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
 
 ![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings with an optional recommendation; the pipeline owns the next action.](docs/diagrams/evaluation-flow.svg)
+
+## Quickstart (no AWS account or Kubernetes required)
+
+From a checkout with Go 1.25+ and Git:
+
+```bash
+mkdir -p bin
+go build -mod=readonly -trimpath -o bin/iac-policy-gate ./cmd/iac-policy-gate
+./bin/iac-policy-gate evaluate --plan testdata/plan-fail.json
+./bin/iac-policy-gate evaluate --plan testdata/plan-fail.json --profile expanded --format json
+```
+
+The first evaluation reports a known false bucket-level `block_public_policy` setting, **not** live public exposure. The expanded profile adds a sample team-owned check for the `owner` tag. The built-in profile and config defaults are `basic` and `policy-gate.yaml` in the working directory. For a private pack, let CI check it out, then pass its config path. The binary does not fetch remote packs itself.
+
+When a successful [MVP validation run](https://github.com/iacstack/iac-policy-gate/actions/workflows/ci.yml) has an artifact, download the Linux amd64 archive and verify it with `sha256sum -c SHA256SUMS` before using it with the checked-out config and policies. For a complete local check, run `go test ./...` and `bash tests/smoke.sh` (the smoke test uses jq).
 
 ## Core evaluation layers
 
@@ -28,13 +43,13 @@ Pin the policy pack independently for each pipeline. For example, keep productio
 
 Record the policy source, requested release or ref when known, and resolved commit for each pack in the report. Policy pack, CLI, and report schema versions are separate. The resolved commit makes evaluations reproducible even if a branch or tag changes.
 
-## Proposed CLI and profiles
+## CLI and profiles
 
 ```sh
 iac-policy-gate evaluate --plan plan.json --profile critical --config policy-gate.yaml --format json
 ```
 
-Example profile configuration. Names and keys are illustrative:
+Illustrative future catalog composition; the current [pack configuration](policy-gate.yaml) is runnable and uses the same profile keys:
 
 ```yaml
 profiles:
@@ -51,7 +66,7 @@ profiles:
 
 The critical profile checks more, but it doesn't set a block threshold or mean all findings are critical. Rule severity describes impact; each pipeline chooses its own response.
 
-## Proposed report
+## MVP report
 
 A human-readable summary should make failures easy to scan, like a Terraform plan summary: how many rules passed, failed or did not apply, the number of findings by severity, and the rule and resource behind each failure. The JSON form carries the same facts for automation. Passing checks can be shown in the detailed output; a skipped or indeterminate check is **not** a pass.
 
@@ -83,7 +98,7 @@ A human-readable summary should make failures easy to scan, like a Terraform pla
 }
 ```
 
-Rule totals and finding totals are separate: one rule can flag several resources. For traceability, include the plan digest, resolved policy revisions and benchmark control IDs where applicable. Errors loading packs, compiling Rego or parsing a plan must be distinguishable from a completed run with findings. A completed run should not fail the job just because it found violations; reserve CLI execution errors for failures that prevent a reliable evaluation. The precise schema and exit codes are still open.
+Rule totals and finding totals are separate: one rule can flag several resources. For traceability, include the plan digest, resolved policy revisions and benchmark control IDs where applicable. Errors loading packs, compiling Rego or parsing a plan must be distinguishable from a completed run with findings. A completed run should not fail the job just because it found violations; reserve CLI execution errors for failures that prevent a reliable evaluation. The MVP exits `0` for a completed evaluation (including findings or advisory deny) and `2` for a technical/usage error. JSON mode keeps the full report on stdout. `rules_indeterminate` counts rules with unresolved observations, even when the same rule also found a failure. The schema is experimental.
 
 ## Optional decision policy
 

@@ -1,0 +1,10 @@
+/bin/
+/dist/
+/policy-report.json
+/plan.json
+/tfplan
+.terraform/
+*.tfstate
+*.tfstate.*
+/.cache/
+/.fixtures/

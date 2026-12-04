@@ -1,6 +1,6 @@
 # Optional decision policy
 
-> **Design only.** The file shape, flag and report fields below are proposed.
+> **Experimental MVP.** The flag and the basic rules below are implemented. The report and policy schemas are still experimental.
 
 The evaluation report is the contract for every consumer. A team can stop there and use its own pipeline, script or tool to decide. If it wants a shared interpretation, it can ask the same CLI to compute an advisory from a separately versioned decision policy. Do not put these rules into profiles: profiles select checks; decision policies interpret results; pipelines enforce actions.
 
@@ -13,7 +13,7 @@ The evaluation report is the contract for every consumer. A team can stop there 
 - Invalid decision configuration or an execution failure must be reported as an error with no favorable advisory. An advisory of `deny` is not a technical error and does not change the CLI exit contract. The caller must act on it explicitly.
 - Record the decision policy identity and digest separately from the policy-pack revision and plan digest. Keep underlying checks and findings unchanged whether or not the advisory is enabled.
 
-## Proposed configuration
+## Example configuration
 
 Save this as `ci/production-decision.yaml` in the caller's repository, or have CI check it out at a pinned revision. A monitoring policy can explicitly map high to warn and use the same evaluation profile.
 
@@ -47,4 +47,4 @@ The report adds an object like this when requested (digest abbreviated here):
 }
 ```
 
-Use the same `checks`, `findings` and `summary` fields as the report without an advisory. The first implementation should test no-policy, severity actions, rule-ID precedence, aggregation, inconclusive checks and invalid policy input. Resource-scoped exceptions, justifications and expiry can be designed later; they must never remove evidence.
+Use the same `checks`, `findings` and `summary` fields as the report without an advisory. Tests cover no-policy, severity actions, rule-ID precedence, aggregation, inconclusive checks and invalid policy input. Resource-scoped exceptions, justifications and expiry can be designed later; they must never remove evidence.

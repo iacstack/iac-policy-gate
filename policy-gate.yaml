@@ -1,0 +1,18 @@
+schema_version: "1"
+policies:
+  aws.s3.block-public-policy:
+    file: policies/aws/s3.rego
+    query: data.gate.aws.s3.block_public_policy
+    severity: high
+  demo.team.owner-tag:
+    file: examples/team-pack/owner.rego
+    query: data.gate.team.owner.check
+    severity: medium
+modules:
+  aws.s3: [aws.s3.block-public-policy]
+  team.ownership: [demo.team.owner-tag]
+profiles:
+  basic:
+    include_modules: [aws.s3]
+  expanded:
+    include_modules: [aws.s3, team.ownership]

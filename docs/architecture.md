@@ -1,6 +1,6 @@
 # Architecture and responsibility boundaries
 
-> **Design only.** This is the intended architecture for the first version; there is no released binary yet. See the [pipeline walkthrough](pipeline-integration.md) for the proposed user experience.
+> **MVP architecture.** The first local evaluator implements these boundaries. Remote pack resolution and a stable release are not part of the MVP. See the [pipeline walkthrough](pipeline-integration.md) for the proposed user experience.
 
 The product is **one Go binary in the runner**, not a hosted service or a controller. The public policy model is **modules → profiles → evaluation**. Inside the binary, separate resolution, evaluation, optional advisory and reporting so a change to Git or output formatting does not change rule semantics.
 
