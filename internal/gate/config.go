@@ -22,6 +22,7 @@ import (
 const maxFile = 32 << 20
 
 var ruleID = regexp.MustCompile(`^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$`)
+var frameworkRuleID = regexp.MustCompile(`^[A-Z][A-Za-z0-9]+\.[1-9][0-9]*$`)
 var queryName = regexp.MustCompile(`^data(?:\.[A-Za-z_][A-Za-z_0-9]*){2,}$`)
 var revisionPattern = regexp.MustCompile(`^(?:[0-9a-f]{40}|[0-9a-f]{64})$`)
 
@@ -36,6 +37,7 @@ type Profile struct {
 }
 type Config struct {
 	SchemaVersion string              `yaml:"schema_version"`
+	SupportFiles  []string            `yaml:"support_files,omitempty"`
 	Policies      map[string]Policy   `yaml:"policies"`
 	Modules       map[string][]string `yaml:"modules"`
 	Profiles      map[string]Profile  `yaml:"profiles"`
@@ -123,7 +125,7 @@ func resolve(ctx context.Context, path, name string) (Resolved, error) {
 		return x, fmt.Errorf("profile %q was not found", name)
 	}
 	for id, rule := range x.Config.Policies {
-		if !ruleID.MatchString(id) || !queryName.MatchString(rule.Query) || !isSeverity(rule.Severity) {
+		if (!ruleID.MatchString(id) && !frameworkRuleID.MatchString(id)) || !queryName.MatchString(rule.Query) || !isSeverity(rule.Severity) {
 			return x, fmt.Errorf("invalid metadata for policy %q", id)
 		}
 	}
@@ -148,23 +150,34 @@ func resolve(ctx context.Context, path, name string) (Resolved, error) {
 	}
 	sort.Strings(x.Selected)
 	x.Sources = map[string][]byte{}
+	loadSource := func(name string) error {
+		if _, ok := x.Sources[name]; ok {
+			return nil
+		}
+		f, err := packFile(x.Root, name)
+		if err != nil {
+			return errors.New("cannot resolve module")
+		}
+		data, err := read(f)
+		if err != nil {
+			return errors.New("cannot read module")
+		}
+		x.Sources[name] = data
+		return nil
+	}
 	for _, id := range x.Selected {
 		r, ok := x.Config.Policies[id]
 		if !ok {
 			return x, fmt.Errorf("profile selects unknown policy %q", id)
 		}
-		if _, ok = x.Sources[r.File]; ok {
-			continue
+		if err := loadSource(r.File); err != nil {
+			return x, fmt.Errorf("policy %q: %w", id, err)
 		}
-		f, err := packFile(x.Root, r.File)
-		if err != nil {
-			return x, fmt.Errorf("cannot resolve module for %q", id)
+	}
+	for _, name := range x.Config.SupportFiles {
+		if err := loadSource(name); err != nil {
+			return x, fmt.Errorf("policy support file: %w", err)
 		}
-		data, err := read(f)
-		if err != nil {
-			return x, fmt.Errorf("cannot read module for %q", id)
-		}
-		x.Sources[r.File] = data
 	}
 	paths := make([]string, 0, len(x.Sources))
 	for p := range x.Sources {

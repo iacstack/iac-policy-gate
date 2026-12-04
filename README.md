@@ -2,7 +2,7 @@
 
 **Evaluate Terraform and OpenTofu plans with OPA. Choose what to check in a profile and decide what to do in the pipeline.**
 
-> **Status: experimental MVP.** A local Go CLI with embedded OPA, two profiles, one shipped S3 rule and a demo team rule. No hosted service or standalone release is required. The workflow can supply a build artifact while it is retained. The broader AWS and governance packs are planned.
+> **Status: experimental MVP.** A local Go CLI with embedded OPA, two profiles, one shipped S3 rule and a demo team rule. No hosted service or standalone release is required. The workflow can supply a build artifact while it is retained. The initial AWS Foundations pack is available on this branch; broader coverage and the IaC Governance pack are planned.
 
 IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
 
@@ -22,6 +22,22 @@ go build -mod=readonly -trimpath -o bin/iac-policy-gate ./cmd/iac-policy-gate
 The first evaluation reports a known false bucket-level `block_public_policy` setting, **not** live public exposure. The expanded profile adds a sample team-owned check for the `owner` tag. The built-in profile and config defaults are `basic` and `policy-gate.yaml` in the working directory. For a private pack, let CI check it out, then pass its config path. The binary does not fetch remote packs itself.
 
 When a successful [MVP validation run](https://github.com/iacstack/iac-policy-gate/actions/workflows/ci.yml) has an artifact, download the Linux amd64 archive and verify it with `sha256sum -c SHA256SUMS` before using it with the checked-out config and policies. For a complete local check, run `go test ./...` and `bash tests/smoke.sh` (the smoke test uses jq).
+
+## AWS Foundations policy pack
+
+This optional pack maps Terraform and OpenTofu plan checks to the official [AWS Security Hub FSBP control IDs](docs/aws-fsbp-controls.md). It is a pre-apply check, not a replacement for Security Hub CSPM. The original `basic` and `expanded` demo profiles are unchanged.
+
+```sh
+./bin/iac-policy-gate evaluate \
+  --plan plan.json \
+  --config policy-gate.aws-fsbp.yaml \
+  --profile fsbp-critical-high \
+  --format json
+```
+
+Use `fsbp-plan` for all 54 checks, `fsbp-critical-high` for the 42 Critical and High checks, or `fsbp-medium` for the 12 Medium checks. Use `fsbp-critical` for Critical only, or `fsbp-eks` for the EKS checks shipped in this pack. Add a profile with `include_rules: [EC2.8, S3.8, EKS.1]` to select exact controls. The [Terraform plan catalog](docs/aws-fsbp-catalog.md) lists the executable rules. The [coverage guide](docs/aws-fsbp-controls.md) explains what each rule can prove before apply. The [sources](docs/aws-fsbp-sources.md) record what we considered for reuse.
+
+The CLI gives the rule, resource and reason for each finding. An indeterminate result is not a pass. The pipeline decides how to alert, stop, or require approval; the pack does not apply infrastructure.
 
 ## Core evaluation layers
 

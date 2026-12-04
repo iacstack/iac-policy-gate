@@ -1,0 +1,251 @@
+schema_version: "1"
+support_files: [policies/aws/fsbp/common.rego, policies/aws/fsbp/ecs_support.rego, policies/aws/fsbp/beanstalk_support.rego]
+policies:
+  EC2.2:
+    file: policies/aws/fsbp/ec2_2.rego
+    query: data.gate.aws.fsbp.ec2_2.check
+    severity: high
+  EC2.8:
+    file: policies/aws/fsbp/ec2_8.rego
+    query: data.gate.aws.fsbp.ec2_8.check
+    severity: high
+  EC2.9:
+    file: policies/aws/fsbp/ec2_9.rego
+    query: data.gate.aws.fsbp.ec2_9.check
+    severity: high
+  EC2.18:
+    file: policies/aws/fsbp/ec2_18.rego
+    query: data.gate.aws.fsbp.ec2_18.check
+    severity: high
+  EC2.19:
+    file: policies/aws/fsbp/ec2_19.rego
+    query: data.gate.aws.fsbp.ec2_19.check
+    severity: critical
+  EC2.23:
+    file: policies/aws/fsbp/ec2_23.rego
+    query: data.gate.aws.fsbp.ec2_23.check
+    severity: high
+  EC2.25:
+    file: policies/aws/fsbp/ec2_25.rego
+    query: data.gate.aws.fsbp.ec2_25.check
+    severity: high
+  EC2.182:
+    file: policies/aws/fsbp/ec2_182.rego
+    query: data.gate.aws.fsbp.ec2_182.check
+    severity: high
+  EKS.1:
+    file: policies/aws/fsbp/eks_1.rego
+    query: data.gate.aws.fsbp.eks_1.check
+    severity: high
+  Lambda.1:
+    file: policies/aws/fsbp/lambda_1.rego
+    query: data.gate.aws.fsbp.lambda_1.check
+    severity: critical
+  S3.8:
+    file: policies/aws/fsbp/s3_8.rego
+    query: data.gate.aws.fsbp.s3_8.check
+    severity: high
+  S3.19:
+    file: policies/aws/fsbp/s3_19.rego
+    query: data.gate.aws.fsbp.s3_19.check
+    severity: critical
+  S3.24:
+    file: policies/aws/fsbp/s3_24.rego
+    query: data.gate.aws.fsbp.s3_24.check
+    severity: high
+  RDS.2:
+    file: policies/aws/fsbp/rds_2.rego
+    query: data.gate.aws.fsbp.rds_2.check
+    severity: critical
+  RDS.13:
+    file: policies/aws/fsbp/rds_13.rego
+    query: data.gate.aws.fsbp.rds_13.check
+    severity: high
+  Redshift.1:
+    file: policies/aws/fsbp/redshift_1.rego
+    query: data.gate.aws.fsbp.redshift_1.check
+    severity: critical
+  ECS.2:
+    file: policies/aws/fsbp/ecs_2.rego
+    query: data.gate.aws.fsbp.ecs_2.check
+    severity: high
+  ECS.3:
+    file: policies/aws/fsbp/ecs_3.rego
+    query: data.gate.aws.fsbp.ecs_3.check
+    severity: high
+  ECS.4:
+    file: policies/aws/fsbp/ecs_4.rego
+    query: data.gate.aws.fsbp.ecs_4.check
+    severity: high
+  ECS.5:
+    file: policies/aws/fsbp/ecs_5.rego
+    query: data.gate.aws.fsbp.ecs_5.check
+    severity: high
+  ECS.8:
+    file: policies/aws/fsbp/ecs_8.rego
+    query: data.gate.aws.fsbp.ecs_8.check
+    severity: high
+  ECS.9:
+    file: policies/aws/fsbp/ecs_9.rego
+    query: data.gate.aws.fsbp.ecs_9.check
+    severity: high
+  DMS.1:
+    file: policies/aws/fsbp/dms_1.rego
+    query: data.gate.aws.fsbp.dms_1.check
+    severity: critical
+  MSK.4:
+    file: policies/aws/fsbp/msk_4.rego
+    query: data.gate.aws.fsbp.msk_4.check
+    severity: critical
+  Opensearch.2:
+    file: policies/aws/fsbp/opensearch_2.rego
+    query: data.gate.aws.fsbp.opensearch_2.check
+    severity: critical
+  Opensearch.7:
+    file: policies/aws/fsbp/opensearch_7.rego
+    query: data.gate.aws.fsbp.opensearch_7.check
+    severity: high
+  RedshiftServerless.1:
+    file: policies/aws/fsbp/redshiftserverless_1.rego
+    query: data.gate.aws.fsbp.redshiftserverless_1.check
+    severity: high
+  RedshiftServerless.3:
+    file: policies/aws/fsbp/redshiftserverless_3.rego
+    query: data.gate.aws.fsbp.redshiftserverless_3.check
+    severity: high
+  SageMaker.1:
+    file: policies/aws/fsbp/sagemaker_1.rego
+    query: data.gate.aws.fsbp.sagemaker_1.check
+    severity: high
+  SageMaker.2:
+    file: policies/aws/fsbp/sagemaker_2.rego
+    query: data.gate.aws.fsbp.sagemaker_2.check
+    severity: high
+  SageMaker.3:
+    file: policies/aws/fsbp/sagemaker_3.rego
+    query: data.gate.aws.fsbp.sagemaker_3.check
+    severity: high
+  SageMaker.20:
+    file: policies/aws/fsbp/sagemaker_20.rego
+    query: data.gate.aws.fsbp.sagemaker_20.check
+    severity: high
+  SageMaker.25:
+    file: policies/aws/fsbp/sagemaker_25.rego
+    query: data.gate.aws.fsbp.sagemaker_25.check
+    severity: high
+  AutoScaling.3:
+    file: policies/aws/fsbp/autoscaling_3.rego
+    query: data.gate.aws.fsbp.autoscaling_3.check
+    severity: high
+  Autoscaling.5:
+    file: policies/aws/fsbp/autoscaling_5.rego
+    query: data.gate.aws.fsbp.autoscaling_5.check
+    severity: high
+  ECS.16:
+    file: policies/aws/fsbp/ecs_16.rego
+    query: data.gate.aws.fsbp.ecs_16.check
+    severity: high
+  CloudFront.1:
+    file: policies/aws/fsbp/cloudfront_1.rego
+    query: data.gate.aws.fsbp.cloudfront_1.check
+    severity: high
+  ElastiCache.1:
+    file: policies/aws/fsbp/elasticache_1.rego
+    query: data.gate.aws.fsbp.elasticache_1.check
+    severity: high
+  ElastiCache.2:
+    file: policies/aws/fsbp/elasticache_2.rego
+    query: data.gate.aws.fsbp.elasticache_2.check
+    severity: high
+  ElastiCache.7:
+    file: policies/aws/fsbp/elasticache_7.rego
+    query: data.gate.aws.fsbp.elasticache_7.check
+    severity: high
+  ElasticBeanstalk.2:
+    file: policies/aws/fsbp/elasticbeanstalk_2.rego
+    query: data.gate.aws.fsbp.elasticbeanstalk_2.check
+    severity: high
+  ElasticBeanstalk.3:
+    file: policies/aws/fsbp/elasticbeanstalk_3.rego
+    query: data.gate.aws.fsbp.elasticbeanstalk_3.check
+    severity: high
+  DynamoDB.2:
+    file: policies/aws/fsbp/dynamodb_2.rego
+    query: data.gate.aws.fsbp.dynamodb_2.check
+    severity: medium
+  DynamoDB.6:
+    file: policies/aws/fsbp/dynamodb_6.rego
+    query: data.gate.aws.fsbp.dynamodb_6.check
+    severity: medium
+  DynamoDB.3:
+    file: policies/aws/fsbp/dynamodb_3.rego
+    query: data.gate.aws.fsbp.dynamodb_3.check
+    severity: medium
+  DynamoDB.7:
+    file: policies/aws/fsbp/dynamodb_7.rego
+    query: data.gate.aws.fsbp.dynamodb_7.check
+    severity: medium
+  EC2.15:
+    file: policies/aws/fsbp/ec2_15.rego
+    query: data.gate.aws.fsbp.ec2_15.check
+    severity: medium
+  APIGateway.2:
+    file: policies/aws/fsbp/apigateway_2.rego
+    query: data.gate.aws.fsbp.apigateway_2.check
+    severity: medium
+  APIGateway.8:
+    file: policies/aws/fsbp/apigateway_8.rego
+    query: data.gate.aws.fsbp.apigateway_8.check
+    severity: medium
+  APIGateway.9:
+    file: policies/aws/fsbp/apigateway_9.rego
+    query: data.gate.aws.fsbp.apigateway_9.check
+    severity: medium
+  APIGateway.10:
+    file: policies/aws/fsbp/apigateway_10.rego
+    query: data.gate.aws.fsbp.apigateway_10.check
+    severity: medium
+  EC2.7:
+    file: policies/aws/fsbp/ec2_7.rego
+    query: data.gate.aws.fsbp.ec2_7.check
+    severity: medium
+  EC2.172:
+    file: policies/aws/fsbp/ec2_172.rego
+    query: data.gate.aws.fsbp.ec2_172.check
+    severity: medium
+  S3.12:
+    file: policies/aws/fsbp/s3_12.rego
+    query: data.gate.aws.fsbp.s3_12.check
+    severity: medium
+modules:
+  aws.vpc: [EC2.2, EC2.23, EC2.15]
+  aws.ec2: [EC2.8, EC2.9, EC2.25, EC2.182, EC2.7, EC2.172]
+  aws.security-group: [EC2.18, EC2.19]
+  aws.eks: [EKS.1]
+  aws.lambda: [Lambda.1]
+  aws.s3: [S3.8, S3.19, S3.24, S3.12]
+  aws.ecs: [ECS.2, ECS.3, ECS.4, ECS.5, ECS.8, ECS.9, ECS.16]
+  aws.rds: [RDS.2, RDS.13]
+  aws.redshift: [Redshift.1]
+  aws.dms: [DMS.1]
+  aws.msk: [MSK.4]
+  aws.opensearch: [Opensearch.2, Opensearch.7]
+  aws.redshift-serverless: [RedshiftServerless.1, RedshiftServerless.3]
+  aws.sagemaker: [SageMaker.1, SageMaker.2, SageMaker.3, SageMaker.20, SageMaker.25]
+  aws.autoscaling: [AutoScaling.3, Autoscaling.5]
+  aws.cloudfront: [CloudFront.1]
+  aws.elasticache: [ElastiCache.1, ElastiCache.2, ElastiCache.7]
+  aws.elastic-beanstalk: [ElasticBeanstalk.2, ElasticBeanstalk.3]
+  aws.dynamodb: [DynamoDB.2, DynamoDB.6, DynamoDB.3, DynamoDB.7]
+  aws.api-gateway: [APIGateway.2, APIGateway.8, APIGateway.9, APIGateway.10]
+profiles:
+  fsbp-plan:
+    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3, aws.ecs, aws.rds, aws.redshift, aws.dms, aws.msk, aws.opensearch, aws.redshift-serverless, aws.sagemaker, aws.autoscaling, aws.cloudfront, aws.elasticache, aws.elastic-beanstalk, aws.dynamodb, aws.api-gateway]
+  fsbp-medium:
+    include_rules: [DynamoDB.2, DynamoDB.6, DynamoDB.3, DynamoDB.7, EC2.15, APIGateway.2, APIGateway.8, APIGateway.9, APIGateway.10, EC2.7, EC2.172, S3.12]
+  fsbp-critical-high:
+    include_rules: [EC2.2, EC2.8, EC2.9, EC2.18, EC2.19, EC2.23, EC2.25, EC2.182, EKS.1, Lambda.1, S3.8, S3.19, S3.24, RDS.2, RDS.13, Redshift.1, ECS.2, ECS.3, ECS.4, ECS.5, ECS.8, ECS.9, DMS.1, MSK.4, Opensearch.2, Opensearch.7, RedshiftServerless.1, RedshiftServerless.3, SageMaker.1, SageMaker.2, SageMaker.3, SageMaker.20, SageMaker.25, AutoScaling.3, Autoscaling.5, ECS.16, CloudFront.1, ElastiCache.1, ElastiCache.2, ElastiCache.7, ElasticBeanstalk.2, ElasticBeanstalk.3]
+  fsbp-critical:
+    include_rules: [EC2.19, Lambda.1, S3.19, RDS.2, Redshift.1, DMS.1, MSK.4, Opensearch.2]
+  fsbp-eks:
+    include_rules: [EKS.1]
