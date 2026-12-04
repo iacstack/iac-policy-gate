@@ -96,11 +96,8 @@ Without a decision policy, the report has no `advisory` field. The consumer can 
 - [Architecture and responsibilities](docs/architecture.md): how the resolver, evaluator and reporter fit in one binary.
 - [Pipeline walkthrough](docs/pipeline-integration.md): prerequisites and examples for native recommendations or pipeline-owned logic.
 
-## First milestone
+## MVP and roadmap
 
-1. Build a Go CLI that evaluates a local JSON plan with a named profile and OPA modules.
-2. Ship a small set of tested AWS checks for plan-observable risks, starting with public S3 exposure and other high-severity controls. Map checks to the [CIS AWS Foundations Benchmark](https://www.cisecurity.org/benchmark/amazon_web_services) where applicable; do not claim full coverage or certification.
-3. Demonstrate a basic and a broader profile, a team-owned rule, and both terminal and JSON output. Test pass, fail, not applicable, indeterminate and execution-error cases.
-4. Add the optional decision-policy layer: severity defaults, rule-ID overrides, and machine-readable reasons. Demonstrate the same findings with and without an advisory; a pipeline can monitor, block, or hand off for approval. Keep IaC Stack as an optional integration.
+The first milestone proves the local five-minute experience: one S3 rule, two profiles, and two pipeline examples. After that, build two packs users can actually consume: **AWS Foundations** and **IaC Governance**. See the [roadmap](docs/roadmap.md) for acceptance criteria, initial rules, framework mappings, and coverage limits.
 
-**Out of scope for the initial release:** cloud inventory, runtime compliance scanning, automatic remediation, hosted evaluation and built-in approvals.
+**Out of scope for the MVP:** cloud inventory, runtime compliance scanning, automatic remediation, hosted evaluation and built-in approvals.
