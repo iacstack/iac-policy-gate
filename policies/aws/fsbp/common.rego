@@ -2,7 +2,19 @@ package gate.aws.fsbp.common
 
 import rego.v1
 
-managed(types) := managed_resources(types, {"registry.terraform.io/hashicorp/aws", "registry.opentofu.org/hashicorp/aws"})
+aws_providers := {"registry.terraform.io/hashicorp/aws", "registry.opentofu.org/hashicorp/aws"}
+
+managed(types) := managed_resources(types, aws_providers)
+
+# Used only where the provider's delete handler disables a protective setting.
+# State-only forget is not deletion; replacements use the planned after state.
+managed_aws_deletions(types) := [rc |
+	some rc in object.get(input, "resource_changes", [])
+	rc.mode == "managed"
+	object.get(rc, "provider_name", "") in aws_providers
+	rc.type in types
+	rc.change.actions == ["delete"]
+]
 
 # AWS Cloud Control uses different resource shapes from the standard AWS
 # provider. Only rules that explicitly select that schema call this helper.

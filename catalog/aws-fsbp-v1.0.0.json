@@ -6,11 +6,40 @@
   "membership_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html#fsbp-controls",
   "severity_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html",
   "severity_totals": {
+    "critical": 8,
     "high": 34,
-    "critical": 8
+    "medium": 12
   },
-  "total": 42,
+  "total": 54,
   "controls": [
+    {
+      "id": "APIGateway.10",
+      "service": "APIGateway",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/apigateway-controls.html#apigateway-10",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "APIGateway.2",
+      "service": "APIGateway",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/apigateway-controls.html#apigateway-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "APIGateway.8",
+      "service": "APIGateway",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/apigateway-controls.html#apigateway-8",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "APIGateway.9",
+      "service": "APIGateway",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/apigateway-controls.html#apigateway-9",
+      "coverage": "plan_check"
+    },
     {
       "id": "AutoScaling.3",
       "service": "AutoScaling",
@@ -40,10 +69,94 @@
       "coverage": "plan_check"
     },
     {
+      "id": "DynamoDB.2",
+      "service": "DynamoDB",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/dynamodb-controls.html#dynamodb-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "DynamoDB.3",
+      "service": "DynamoDB",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/dynamodb-controls.html#dynamodb-3",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "DynamoDB.6",
+      "service": "DynamoDB",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/dynamodb-controls.html#dynamodb-6",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "DynamoDB.7",
+      "service": "DynamoDB",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/dynamodb-controls.html#dynamodb-7",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.15",
+      "service": "EC2",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-15",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.172",
+      "service": "EC2",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-172",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.18",
+      "service": "EC2",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-18",
+      "coverage": "partial"
+    },
+    {
+      "id": "EC2.182",
+      "service": "EC2",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-182",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.19",
+      "service": "EC2",
+      "severity": "critical",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-19",
+      "coverage": "partial"
+    },
+    {
       "id": "EC2.2",
       "service": "EC2",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.23",
+      "service": "EC2",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-23",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.25",
+      "service": "EC2",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-25",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "EC2.7",
+      "service": "EC2",
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-7",
       "coverage": "plan_check"
     },
     {
@@ -61,38 +174,10 @@
       "coverage": "partial"
     },
     {
-      "id": "EC2.18",
-      "service": "EC2",
+      "id": "ECS.16",
+      "service": "ECS",
       "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-18",
-      "coverage": "partial"
-    },
-    {
-      "id": "EC2.19",
-      "service": "EC2",
-      "severity": "critical",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-19",
-      "coverage": "partial"
-    },
-    {
-      "id": "EC2.23",
-      "service": "EC2",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-23",
-      "coverage": "plan_check"
-    },
-    {
-      "id": "EC2.25",
-      "service": "EC2",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-25",
-      "coverage": "plan_check"
-    },
-    {
-      "id": "EC2.182",
-      "service": "EC2",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-182",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16",
       "coverage": "plan_check"
     },
     {
@@ -135,13 +220,6 @@
       "service": "ECS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9",
-      "coverage": "plan_check"
-    },
-    {
-      "id": "ECS.16",
-      "service": "ECS",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16",
       "coverage": "plan_check"
     },
     {
@@ -215,17 +293,17 @@
       "coverage": "plan_check"
     },
     {
-      "id": "RDS.2",
-      "service": "RDS",
-      "severity": "critical",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2",
-      "coverage": "plan_check"
-    },
-    {
       "id": "RDS.13",
       "service": "RDS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-13",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "RDS.2",
+      "service": "RDS",
+      "severity": "critical",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-2",
       "coverage": "plan_check"
     },
     {
@@ -250,11 +328,11 @@
       "coverage": "plan_check"
     },
     {
-      "id": "S3.8",
+      "id": "S3.12",
       "service": "S3",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8",
-      "coverage": "plan_check"
+      "severity": "medium",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-12",
+      "coverage": "partial"
     },
     {
       "id": "S3.19",
@@ -268,6 +346,13 @@
       "service": "S3",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-24",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "S3.8",
+      "service": "S3",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-8",
       "coverage": "plan_check"
     },
     {
@@ -285,13 +370,6 @@
       "coverage": "plan_check"
     },
     {
-      "id": "SageMaker.3",
-      "service": "SageMaker",
-      "severity": "high",
-      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-3",
-      "coverage": "plan_check"
-    },
-    {
       "id": "SageMaker.20",
       "service": "SageMaker",
       "severity": "high",
@@ -303,6 +381,13 @@
       "service": "SageMaker",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-25",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "SageMaker.3",
+      "service": "SageMaker",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/sagemaker-controls.html#sagemaker-3",
       "coverage": "plan_check"
     }
   ],
