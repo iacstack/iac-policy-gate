@@ -1,5 +1,5 @@
 schema_version: "1"
-support_files: [policies/aws/fsbp/common.rego, policies/aws/fsbp/ecs_support.rego]
+support_files: [policies/aws/fsbp/common.rego, policies/aws/fsbp/ecs_support.rego, policies/aws/fsbp/beanstalk_support.rego]
 policies:
   EC2.2:
     file: policies/aws/fsbp/ec2_2.rego
@@ -133,6 +133,42 @@ policies:
     file: policies/aws/fsbp/sagemaker_25.rego
     query: data.gate.aws.fsbp.sagemaker_25.check
     severity: high
+  AutoScaling.3:
+    file: policies/aws/fsbp/autoscaling_3.rego
+    query: data.gate.aws.fsbp.autoscaling_3.check
+    severity: high
+  Autoscaling.5:
+    file: policies/aws/fsbp/autoscaling_5.rego
+    query: data.gate.aws.fsbp.autoscaling_5.check
+    severity: high
+  ECS.16:
+    file: policies/aws/fsbp/ecs_16.rego
+    query: data.gate.aws.fsbp.ecs_16.check
+    severity: high
+  CloudFront.1:
+    file: policies/aws/fsbp/cloudfront_1.rego
+    query: data.gate.aws.fsbp.cloudfront_1.check
+    severity: high
+  ElastiCache.1:
+    file: policies/aws/fsbp/elasticache_1.rego
+    query: data.gate.aws.fsbp.elasticache_1.check
+    severity: high
+  ElastiCache.2:
+    file: policies/aws/fsbp/elasticache_2.rego
+    query: data.gate.aws.fsbp.elasticache_2.check
+    severity: high
+  ElastiCache.7:
+    file: policies/aws/fsbp/elasticache_7.rego
+    query: data.gate.aws.fsbp.elasticache_7.check
+    severity: high
+  ElasticBeanstalk.2:
+    file: policies/aws/fsbp/elasticbeanstalk_2.rego
+    query: data.gate.aws.fsbp.elasticbeanstalk_2.check
+    severity: high
+  ElasticBeanstalk.3:
+    file: policies/aws/fsbp/elasticbeanstalk_3.rego
+    query: data.gate.aws.fsbp.elasticbeanstalk_3.check
+    severity: high
 modules:
   aws.vpc: [EC2.2, EC2.23]
   aws.ec2: [EC2.8, EC2.9, EC2.25, EC2.182]
@@ -140,7 +176,7 @@ modules:
   aws.eks: [EKS.1]
   aws.lambda: [Lambda.1]
   aws.s3: [S3.8, S3.19, S3.24]
-  aws.ecs: [ECS.2, ECS.3, ECS.4, ECS.5, ECS.8, ECS.9]
+  aws.ecs: [ECS.2, ECS.3, ECS.4, ECS.5, ECS.8, ECS.9, ECS.16]
   aws.rds: [RDS.2, RDS.13]
   aws.redshift: [Redshift.1]
   aws.dms: [DMS.1]
@@ -148,9 +184,13 @@ modules:
   aws.opensearch: [Opensearch.2, Opensearch.7]
   aws.redshift-serverless: [RedshiftServerless.1, RedshiftServerless.3]
   aws.sagemaker: [SageMaker.1, SageMaker.2, SageMaker.3, SageMaker.20, SageMaker.25]
+  aws.autoscaling: [AutoScaling.3, Autoscaling.5]
+  aws.cloudfront: [CloudFront.1]
+  aws.elasticache: [ElastiCache.1, ElastiCache.2, ElastiCache.7]
+  aws.elastic-beanstalk: [ElasticBeanstalk.2, ElasticBeanstalk.3]
 profiles:
   fsbp-critical-high:
-    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3, aws.ecs, aws.rds, aws.redshift, aws.dms, aws.msk, aws.opensearch, aws.redshift-serverless, aws.sagemaker]
+    include_modules: [aws.vpc, aws.ec2, aws.security-group, aws.eks, aws.lambda, aws.s3, aws.ecs, aws.rds, aws.redshift, aws.dms, aws.msk, aws.opensearch, aws.redshift-serverless, aws.sagemaker, aws.autoscaling, aws.cloudfront, aws.elasticache, aws.elastic-beanstalk]
   fsbp-critical:
     include_rules: [EC2.19, Lambda.1, S3.19, RDS.2, Redshift.1, DMS.1, MSK.4, Opensearch.2]
   fsbp-eks:

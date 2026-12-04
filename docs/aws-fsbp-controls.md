@@ -4,6 +4,9 @@ Run these checks before applying a Terraform or OpenTofu plan. The evaluation lo
 
 | AWS ID | Scope in the plan |
 | --- | --- |
+| [AutoScaling.3](https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-3) | Checks declared IMDSv2 tokens on an EC2 Auto Scaling launch configuration. |
+| [Autoscaling.5](https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-5) | Checks planned public-IP assignment on an Auto Scaling launch configuration. |
+| [CloudFront.1](https://docs.aws.amazon.com/securityhub/latest/userguide/cloudfront-controls.html#cloudfront-1) | Checks default root object when the plan establishes an S3 origin. |
 | [DMS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/dms-controls.html#dms-1) | Checks the declared public accessibility of the replication instance. |
 | [EC2.2](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-2) | Plan evidence depends on finding the default group and all applicable ingress and egress definitions. |
 | [EC2.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html#ec2-8) | Check the planned metadata settings; inherited or unknown inputs need special handling. |
@@ -19,7 +22,13 @@ Run these checks before applying a Terraform or OpenTofu plan. The evaluation lo
 | [ECS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5) | Checks read-only root filesystem settings in container definitions. |
 | [ECS.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8) | Checks for AWS-designated credential variable names in inline container environments without printing values. |
 | [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | Checks the container logging configuration. |
+| [ECS.16](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16) | Checks public-IP assignment for ECS task sets with a planned network configuration. |
 | [EKS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1) | Check the planned endpoint mode. A public endpoint remains public even if its CIDR allowlist is narrow. |
+| [ElastiCache.1](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-1) | Checks the Redis backup retention setting. |
+| [ElastiCache.2](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-2) | Checks explicitly planned automatic minor version upgrades. |
+| [ElastiCache.7](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-7) | Checks whether Redis uses an explicitly configured non-default subnet group. |
+| [ElasticBeanstalk.2](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-2) | Checks the effective managed-platform update setting declared in the environment. |
+| [ElasticBeanstalk.3](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-3) | Checks the Terraform environment's configured CloudWatch log streaming option. |
 | [Lambda.1](https://docs.aws.amazon.com/securityhub/latest/userguide/lambda-controls.html#lambda-1) | Full evaluation needs the effective resource policy and conditions; one permission only provides partial evidence. |
 | [MSK.4](https://docs.aws.amazon.com/securityhub/latest/userguide/msk-controls.html#msk-4) | Checks the declared public access type in the broker connectivity settings. |
 | [Opensearch.2](https://docs.aws.amazon.com/securityhub/latest/userguide/opensearch-controls.html#opensearch-2) | Checks whether the plan configures the domain for VPC access, not live routing. |

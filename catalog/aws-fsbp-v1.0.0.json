@@ -6,11 +6,32 @@
   "membership_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html#fsbp-controls",
   "severity_source": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html",
   "severity_totals": {
-    "critical": 8,
-    "high": 25
+    "high": 34,
+    "critical": 8
   },
-  "total": 33,
+  "total": 42,
   "controls": [
+    {
+      "id": "AutoScaling.3",
+      "service": "AutoScaling",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-3",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "Autoscaling.5",
+      "service": "Autoscaling",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-5",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "CloudFront.1",
+      "service": "CloudFront",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudfront-controls.html#cloudfront-1",
+      "coverage": "partial"
+    },
     {
       "id": "DMS.1",
       "service": "DMS",
@@ -117,10 +138,52 @@
       "coverage": "plan_check"
     },
     {
+      "id": "ECS.16",
+      "service": "ECS",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16",
+      "coverage": "plan_check"
+    },
+    {
       "id": "EKS.1",
       "service": "EKS",
       "severity": "high",
       "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "ElastiCache.1",
+      "service": "ElastiCache",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-1",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "ElastiCache.2",
+      "service": "ElastiCache",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "ElastiCache.7",
+      "service": "ElastiCache",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-7",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "ElasticBeanstalk.2",
+      "service": "ElasticBeanstalk",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-2",
+      "coverage": "plan_check"
+    },
+    {
+      "id": "ElasticBeanstalk.3",
+      "service": "ElasticBeanstalk",
+      "severity": "high",
+      "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-3",
       "coverage": "plan_check"
     },
     {

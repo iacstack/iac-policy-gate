@@ -12,7 +12,7 @@ config=policy-gate.aws-fsbp.yaml
 input=testdata/aws-fsbp/plan.json
 
 "$bin" evaluate --config "$config" --profile fsbp-critical-high --plan "$input" --format json > "$work/report.json"
-jq -e '.evaluation_status == "completed" and (.checks | length) == 33 and (has("advisory") | not)
+jq -e '.evaluation_status == "completed" and (.checks | length) == 42 and (has("advisory") | not)
   and (.findings | all(.severity == "critical" or .severity == "high"))
   and (.findings | all(.message | length > 0))' "$work/report.json" >/dev/null
 
@@ -33,5 +33,5 @@ diff -u "$work/expected" "$work/actual"
 "$bin" evaluate --config "$config" --profile fsbp-eks --plan "$input" --format json |
   jq -e '[.checks[].rule_id] == ["EKS.1"]' >/dev/null
 "$bin" evaluate --config "$config" --profile fsbp-critical-high --plan testdata/plan-nothing.json --format json |
-  jq -e '.summary.rules_not_applicable == 33 and (.findings | length) == 0' >/dev/null
+  jq -e '.summary.rules_not_applicable == 42 and (.findings | length) == 0' >/dev/null
 printf '%s\n' 'AWS FSBP smoke passed: exact rule IDs, severity, selection, and observation outcomes.'

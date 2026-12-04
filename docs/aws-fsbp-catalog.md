@@ -2,9 +2,27 @@
 
 This is the set of selectable controls shipped by IaC Policy Gate for Terraform and OpenTofu plans. It maps to [AWS Security Hub FSBP v1.0.0](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html#fsbp-controls) and uses the [AWS control severities](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html). IDs open the official control reference. This is not a claim of live Security Hub coverage.
 
-**33 checks:** 8 Critical and 25 High. Four checks report partial plan evidence. Missing inputs do not count as a pass.
+**42 checks:** 8 Critical and 34 High. Five checks report partial plan evidence. Missing inputs do not count as a pass.
 
 The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile configuration](../policy-gate.aws-fsbp.yaml) use the same control IDs.
+
+## AutoScaling
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [AutoScaling.3](https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-3) | high | Planned setting |
+
+## Autoscaling
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [Autoscaling.5](https://docs.aws.amazon.com/securityhub/latest/userguide/autoscaling-controls.html#autoscaling-5) | high | Planned setting |
+
+## CloudFront
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [CloudFront.1](https://docs.aws.amazon.com/securityhub/latest/userguide/cloudfront-controls.html#cloudfront-1) | high | Partial |
 
 ## DMS
 
@@ -35,12 +53,28 @@ The [machine-readable catalog](../catalog/aws-fsbp-v1.0.0.json) and [profile con
 | [ECS.5](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-5) | high | Planned setting |
 | [ECS.8](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-8) | high | Planned setting |
 | [ECS.9](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-9) | high | Planned setting |
+| [ECS.16](https://docs.aws.amazon.com/securityhub/latest/userguide/ecs-controls.html#ecs-16) | high | Planned setting |
 
 ## EKS
 
 | AWS ID | Severity | Plan coverage |
 | --- | --- | --- |
 | [EKS.1](https://docs.aws.amazon.com/securityhub/latest/userguide/eks-controls.html#eks-1) | high | Planned setting |
+
+## ElastiCache
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [ElastiCache.1](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-1) | high | Planned setting |
+| [ElastiCache.2](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-2) | high | Planned setting |
+| [ElastiCache.7](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticache-controls.html#elasticache-7) | high | Planned setting |
+
+## ElasticBeanstalk
+
+| AWS ID | Severity | Plan coverage |
+| --- | --- | --- |
+| [ElasticBeanstalk.2](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-2) | high | Planned setting |
+| [ElasticBeanstalk.3](https://docs.aws.amazon.com/securityhub/latest/userguide/elasticbeanstalk-controls.html#elasticbeanstalk-3) | high | Planned setting |
 
 ## Lambda
 
