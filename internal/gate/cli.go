@@ -11,7 +11,7 @@ import (
 
 func Run(args []string, stdout, stderr io.Writer) int {
 	usage := func() {
-		fmt.Fprintln(stderr, "usage: iac-policy-gate evaluate --plan plan.json [--profile basic] [--config policy-gate.yaml] [--decision-policy PATH] [--format text|json]")
+		fmt.Fprintln(stderr, "usage: iac-policy-gate evaluate --plan plan.json [--profile basic] [--config policy-gate.yaml] [--decision-policy PATH] [--deploy-policy PATH --deploy-context PATH] [--format text|json]")
 	}
 	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
 		usage()
@@ -29,6 +29,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	config := flags.String("config", "policy-gate.yaml", "local policy configuration")
 	mode := flags.String("format", "text", "text or json")
 	rules := flags.String("decision-policy", "", "optional versioned decision policy")
+	deployPolicy := flags.String("deploy-policy", "", "optional Rego deployment policy")
+	deployContext := flags.String("deploy-context", "", "JSON deployment context supplied by the workflow")
 	if err := flags.Parse(args[1:]); err != nil {
 		if err == flag.ErrHelp {
 			return 0
@@ -86,6 +88,10 @@ func Run(args []string, stdout, stderr io.Writer) int {
 				}
 			}
 		}
+		if d := r.DeploymentDecision; d != nil {
+			_, err := fmt.Fprintf(stdout, "Deployment decision: %s (%s)\n", d.Action, d.Reason)
+			return err
+		}
 		return nil
 	}
 	fail := func(message string) int {
@@ -93,6 +99,15 @@ func Run(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintln(stderr, "Cannot write report:", err)
 		}
 		return 2
+	}
+	seenDeployFlag := false
+	flags.Visit(func(f *flag.Flag) {
+		if f.Name == "deploy-policy" || f.Name == "deploy-context" {
+			seenDeployFlag = true
+		}
+	})
+	if seenDeployFlag && (*deployPolicy == "" || *deployContext == "") {
+		return fail("--deploy-policy and --deploy-context must be supplied together with non-empty paths")
 	}
 	if *plan == "" {
 		return fail("--plan is required")
@@ -117,6 +132,12 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	}
 	if *rules != "" {
 		r.Advisory, err = decision(*rules, x.Config.Policies, r)
+		if err != nil {
+			return fail(err.Error())
+		}
+	}
+	if seenDeployFlag {
+		r.DeploymentDecision, err = evaluateDeployment(ctx, *deployPolicy, *deployContext, p, r)
 		if err != nil {
 			return fail(err.Error())
 		}

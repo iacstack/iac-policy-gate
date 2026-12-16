@@ -56,16 +56,17 @@ type PolicySource struct {
 	ContentDigest string `json:"content_digest"`
 }
 type Report struct {
-	SchemaVersion    string        `json:"schema_version"`
-	EvaluationStatus string        `json:"evaluation_status"`
-	Profile          string        `json:"profile,omitempty"`
-	PlanDigest       string        `json:"plan_digest,omitempty"`
-	PolicySource     *PolicySource `json:"policy_source,omitempty"`
-	Summary          *Summary      `json:"summary,omitempty"`
-	Checks           []Check       `json:"checks"`
-	Findings         []Finding     `json:"findings"`
-	Advisory         *Advisory     `json:"advisory,omitempty"`
-	Error            string        `json:"error,omitempty"`
+	SchemaVersion      string              `json:"schema_version"`
+	EvaluationStatus   string              `json:"evaluation_status"`
+	Profile            string              `json:"profile,omitempty"`
+	PlanDigest         string              `json:"plan_digest,omitempty"`
+	PolicySource       *PolicySource       `json:"policy_source,omitempty"`
+	Summary            *Summary            `json:"summary,omitempty"`
+	Checks             []Check             `json:"checks"`
+	Findings           []Finding           `json:"findings"`
+	Advisory           *Advisory           `json:"advisory,omitempty"`
+	DeploymentDecision *DeploymentDecision `json:"deployment_decision,omitempty"`
+	Error              string              `json:"error,omitempty"`
 }
 
 func parsePlan(b []byte) (map[string]any, error) {
@@ -165,13 +166,7 @@ func (c *Check) readObservations(value any) error {
 	}
 	return nil
 }
-func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, profile string) (Report, error) {
-	out := Report{SchemaVersion: "1", EvaluationStatus: "completed", Profile: profile, PlanDigest: planDigest,
-		PolicySource: &PolicySource{GitRevision: x.Revision, ContentDigest: x.Digest},
-		Summary:      &Summary{BySeverity: map[string]int{}}, Checks: []Check{}, Findings: []Finding{}}
-	for _, s := range severities {
-		out.Summary.BySeverity[s] = 0
-	}
+func policyCapabilities() *ast.Capabilities {
 	caps := ast.CapabilitiesForThisVersion()
 	filtered := make([]*ast.Builtin, 0, len(caps.Builtins))
 	for _, b := range caps.Builtins {
@@ -182,7 +177,17 @@ func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, 
 		filtered = append(filtered, b)
 	}
 	caps.Builtins = filtered
-	args := []func(*rego.Rego){rego.Input(plan), rego.StrictBuiltinErrors(true), rego.Capabilities(caps)}
+	return caps
+}
+
+func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, profile string) (Report, error) {
+	out := Report{SchemaVersion: "1", EvaluationStatus: "completed", Profile: profile, PlanDigest: planDigest,
+		PolicySource: &PolicySource{GitRevision: x.Revision, ContentDigest: x.Digest},
+		Summary:      &Summary{BySeverity: map[string]int{}}, Checks: []Check{}, Findings: []Finding{}}
+	for _, s := range severities {
+		out.Summary.BySeverity[s] = 0
+	}
+	args := []func(*rego.Rego){rego.Input(plan), rego.StrictBuiltinErrors(true), rego.Capabilities(policyCapabilities())}
 	paths := make([]string, 0, len(x.Sources))
 	for p := range x.Sources {
 		paths = append(paths, p)

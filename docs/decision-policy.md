@@ -48,3 +48,5 @@ The report adds an object like this when requested (digest abbreviated here):
 ```
 
 Use the same `checks`, `findings` and `summary` fields as the report without an advisory. Tests cover no-policy, severity actions, rule-ID precedence, aggregation, inconclusive checks and invalid policy input. Resource-scoped exceptions, justifications and expiry can be designed later; they must never remove evidence.
+
+This optional advisory is independent of the [Rego deployment policy](deployment-policy.md). The latter can read the completed report (including the advisory when requested) and the workflow-supplied environment and operation.

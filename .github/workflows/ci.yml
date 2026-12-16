@@ -33,10 +33,11 @@ jobs:
           go build -mod=readonly -trimpath -o dist/iac-policy-gate ./cmd/iac-policy-gate
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/smoke.sh
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/aws-fsbp-smoke.sh
+          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/deployment-smoke.sh
           cd dist
           sha256sum iac-policy-gate > SHA256SUMS
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         with:
           name: iac-policy-gate-linux-amd64
           path: dist/
