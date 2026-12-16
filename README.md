@@ -2,11 +2,23 @@
 
 **Evaluate Terraform and OpenTofu plans with OPA. Choose what to check in a profile and decide what to do in the pipeline.**
 
-> **Status: experimental MVP.** A local Go CLI with embedded OPA, two profiles, one shipped S3 rule and a demo team rule. No hosted service or standalone release is required. The workflow can supply a build artifact while it is retained. The initial AWS Foundations pack is available on this branch; broader coverage and the IaC Governance pack are planned.
+> **Distribution:** [GitHub Releases](https://github.com/iacstack/iac-policy-gate/releases) provides versioned Linux amd64 and arm64 archives, with SHA-256 checksums. The binary runs locally, without a hosted service. The AWS Foundations pack is included in the repository. The IaC Governance pack and broader coverage remain outside the current scope.
 
 IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. An optional [Rego deployment policy](docs/deployment-policy.md) can also return a deployment decision from the evidence and workflow context. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
 
 ![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings with an optional recommendation; the pipeline owns the next action.](docs/diagrams/evaluation-flow.svg)
+
+## Download a release
+
+Download the Linux archive for your architecture and the matching `SHA256SUMS` from
+[Releases](https://github.com/iacstack/iac-policy-gate/releases). In the download
+directory, run `sha256sum --ignore-missing -c SHA256SUMS` before extracting the archive.
+Run `./iac-policy-gate --version` to verify the tag. Check out the same tag for
+the sample profiles and policies. Do not send real plan files to a hosted service.
+
+Maintain a release by dispatching **Release binaries** on `main` with a new
+`vMAJOR.MINOR.PATCH`, or by pushing that tag from `main`. Release jobs build and
+validate new binaries for each tag and refuse to replace an existing release.
 
 ## Quickstart (no AWS account or Kubernetes required)
 
