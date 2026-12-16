@@ -4,7 +4,7 @@
 
 > **Status: experimental MVP.** A local Go CLI with embedded OPA, two profiles, one shipped S3 rule and a demo team rule. No hosted service or standalone release is required. The workflow can supply a build artifact while it is retained. The initial AWS Foundations pack is available on this branch; broader coverage and the IaC Governance pack are planned.
 
-IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
+IaC Policy Gate is a standalone Go binary that reads a JSON plan and evaluates it with OPA/Rego. It always reports check results and finding severities. An optional, separate decision policy can add a `pass`, `warn`, or `deny` recommendation. An optional [Rego deployment policy](docs/deployment-policy.md) can also return a deployment decision from the evidence and workflow context. The binary does **not** approve a deployment, stop the workflow on a finding, or open an approval gate. The pipeline owns those actions. No IaC Stack Controller dependency is required.
 
 ![IaC Policy Gate flow: plan, profile and versioned policy pack feed the Go evaluator, which reports findings with an optional recommendation; the pipeline owns the next action.](docs/diagrams/evaluation-flow.svg)
 
@@ -125,10 +125,11 @@ Without a decision policy, the report has no `advisory` field. The consumer can 
 ## Design guides
 
 - [Architecture and responsibilities](docs/architecture.md): how the resolver, evaluator and reporter fit in one binary.
+- [Optional deployment policy](docs/deployment-policy.md): version deployment criteria separately, including environment and operation.
 - [Pipeline walkthrough](docs/pipeline-integration.md): prerequisites and examples for native recommendations or pipeline-owned logic.
 
 ## MVP and roadmap
 
 The first milestone proves the local five-minute experience: one S3 rule, two profiles, and two pipeline examples. After that, build two packs users can actually consume: **AWS Foundations** and **IaC Governance**. See the [roadmap](docs/roadmap.md) for acceptance criteria, initial rules, framework mappings, and coverage limits.
 
-**Out of scope for the MVP:** cloud inventory, runtime compliance scanning, automatic remediation, hosted evaluation and built-in approvals.
+**Out of scope for the MVP:** cloud inventory, runtime compliance scanning, automatic remediation, hosted evaluation and granting or executing approvals.

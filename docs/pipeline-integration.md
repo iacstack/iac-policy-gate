@@ -126,3 +126,7 @@ This shell example stops on `deny`. For human review, use the CI platform's prot
 - Record the policy revision and plan identity for audit and compare pilot runs with production. Promote an identical pack revision pipeline by pipeline, independent of the binary release.
 
 The evaluator does not grant approvals, run apply, or require any changes to the IaC Stack Controller. In an IaC Stack workflow, add this regular step between plan and the pipeline's existing decision point.
+
+## Let a versioned policy decide deployment routing
+
+When the caller opts in to the [deployment policy](deployment-policy.md), keep decision criteria in Rego instead of duplicating them in the workflow. The pipeline must stop on a technical error or a missing or invalid decision, route `RequireApproval` to its protected gate, and enforce `Deny`. An `Allow` result does not remove integrity checks, cloud permissions or other mandatory platform controls.
