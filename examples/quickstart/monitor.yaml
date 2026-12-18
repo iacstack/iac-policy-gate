@@ -1,0 +1,12 @@
+schema_version: "1"
+name: quickstart-monitor
+severity:
+  critical: deny
+  high: deny
+  medium: warn
+  low: warn
+  info: pass
+on_indeterminate: warn
+overrides:
+  EC2.19: warn
+  org.sg.root-resource: warn

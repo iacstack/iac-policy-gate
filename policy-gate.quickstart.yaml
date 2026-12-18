@@ -1,0 +1,14 @@
+schema_version: "1"
+support_files: [policies/aws/fsbp/common.rego]
+policies:
+  EC2.19:
+    file: policies/aws/fsbp/ec2_19.rego
+    query: data.gate.aws.fsbp.ec2_19.check
+    severity: critical
+  org.sg.root-resource:
+    file: examples/quickstart/root-security-group.rego
+    query: data.gate.team.security_group.check
+    severity: high
+profiles:
+  quickstart:
+    include_rules: [EC2.19, org.sg.root-resource]
