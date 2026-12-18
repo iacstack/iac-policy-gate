@@ -20,26 +20,26 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 
 ## Quickstart (no AWS account or Kubernetes required)
 
-For a single example that shows **both unrestricted SSH and a resource declared outside a module**, follow the [security-group quickstart](https://iacstack.github.io/iac-policy-gate/quickstart/). It uses a synthetic plan, an AWS check and a sample team-owned Rego rule in a monitoring profile.
-
-**No Go installation or local build is required.** The released Linux binary already embeds OPA. Clone the matching tag only to get the sample plan, rules and profiles:
-
-```bash
-git clone --branch v1.1.0 --depth 1 https://github.com/iacstack/iac-policy-gate.git
-cd iac-policy-gate
-```
-
-From the checkout root, follow [Download a release](#download-a-release) and extract the verified archive into `bin/`. Then run:
+1. **Fork or import this repository** on your Git host. Check out your copy and open a terminal at its root.
+2. **Install the verified release binary into `bin/` in that checkout.** A fork contains the repository files, not a guaranteed copy of the release downloads. Follow [Download a release](#download-a-release); no Go build is needed.
+3. **Evaluate the sample plan.** The profile reports both unrestricted SSH and a security group declared outside a module. Its example advisory recommends `warn` for both.
 
 ```bash
 ./bin/iac-policy-gate evaluate \
-  --plan testdata/plan-fail.json \
-  --config policy-gate.yaml \
-  --profile expanded \
-  --format json
+  --plan examples/quickstart/security-group.plan.json \
+  --config ./policy-gate.quickstart.yaml \
+  --profile quickstart \
+  --decision-policy ./examples/quickstart/monitor.yaml \
+  --format json > policy-report.json
+
+jq '{recommendation: .advisory.recommendation,
+     findings: [.findings[] | {rule_id, severity, message}],
+     reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json
 ```
 
-The `expanded` profile reports the S3 configuration finding and checks the `owner` tag. Compare with `--profile basic` to see only the S3 check. The finding describes the plan, not live public exposure. If you already have your own plan JSON and policy pack, no repository checkout is needed. Point `--plan` and `--config` at your own files and select a profile from that configuration.
+The Gate reads the local YAML at `--config` and selects a named `--profile` from it. Git or your CI checks out any remote policy repo before evaluation. The Gate does not accept a policy-repository URL; without `--config`, it looks for `policy-gate.yaml` in the current working directory.
+
+[Quickstart walkthrough](https://iacstack.github.io/iac-policy-gate/quickstart/) · [CI integration](https://iacstack.github.io/iac-policy-gate/pipelines/) · [Optional local build](https://iacstack.github.io/iac-policy-gate/build/)
 
 ## Download a release
 
