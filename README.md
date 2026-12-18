@@ -20,24 +20,56 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 
 ## Quickstart (no AWS account or Kubernetes required)
 
-From the repository root, use a verified release binary or build it locally with Go 1.25+:
+**No Go installation or local build is required.** The released Linux binary already embeds OPA. Clone the matching tag only to get the sample plan, rules and profiles:
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/iacstack/iac-policy-gate.git
+cd iac-policy-gate
+```
+
+From the checkout root, follow [Download a release](#download-a-release) and extract the verified archive into `bin/`. Then run:
+
+```bash
+./bin/iac-policy-gate evaluate \
+  --plan testdata/plan-fail.json \
+  --config policy-gate.yaml \
+  --profile expanded \
+  --format json
+```
+
+The `expanded` profile reports the S3 configuration finding and checks the `owner` tag. Compare with `--profile basic` to see only the S3 check. The finding describes the plan, not live public exposure. If you already have your own plan JSON and policy pack, no repository checkout is needed. Point `--plan` and `--config` at your own files and select a profile from that configuration.
+
+## Download a release
+
+Download the Linux archive for your architecture and the matching `SHA256SUMS` from [Releases](https://github.com/iacstack/iac-policy-gate/releases). On Windows, run the Linux binary in WSL. In the download directory, verify the archive before extracting:
+
+```bash
+case "$(uname -m)" in
+  x86_64) arch=amd64 ;;
+  aarch64|arm64) arch=arm64 ;;
+  *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
+esac
+
+version=v1.0.0
+archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
+base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
+
+curl -fLO "$base/$archive"
+curl -fLO "$base/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS &&
+  mkdir -p bin &&
+  tar -xzf "$archive" -C bin &&
+  ./bin/iac-policy-gate --version
+```
+
+## Build from source (optional)
+
+Use this only if you want to build the code instead of downloading the released binary. Use the Go version declared in the checked-out revision's [go.mod](go.mod).
 
 ```bash
 mkdir -p bin
 go build -mod=readonly -trimpath -o bin/iac-policy-gate ./cmd/iac-policy-gate
-./bin/iac-policy-gate evaluate --plan testdata/plan-fail.json
-./bin/iac-policy-gate evaluate --plan testdata/plan-fail.json --profile expanded --format json
 ```
-
-The first command that evaluates a plan reports an S3 configuration finding, not evidence of live public exposure. The second also checks the `owner` tag. These examples reuse the same synthetic plan and select different checks. Next, [run the three deployment outcomes](docs/deployment-policy.md#run-locally-without-aws) or [write your own rule](docs/custom-policy-walkthrough.md).
-
-## Download a release
-
-Download the Linux archive for your architecture and the matching `SHA256SUMS` from
-[Releases](https://github.com/iacstack/iac-policy-gate/releases). In the download
-directory, run `sha256sum --ignore-missing -c SHA256SUMS` before extracting the archive.
-Run `./iac-policy-gate --version` to verify the tag. Check out the same tag for
-the sample profiles and policies. Do not send real plan files to a hosted service.
 
 ## AWS Foundations policy pack
 
