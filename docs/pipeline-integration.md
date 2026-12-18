@@ -127,6 +127,31 @@ This shell example stops on `deny`. For human review, use the CI platform's prot
 
 The evaluator does not grant approvals, run apply, or require any changes to the IaC Stack Controller. In an IaC Stack workflow, add this regular step between plan and the pipeline's existing decision point.
 
-## Let a versioned policy decide deployment routing
+## Path C: Route by a versioned Rego deployment decision
 
-When the caller opts in to the [deployment policy](deployment-policy.md), keep decision criteria in Rego instead of duplicating them in the workflow. The pipeline must stop on a technical error or a missing or invalid decision, route `RequireApproval` to its protected gate, and enforce `Deny`. An `Allow` result does not remove integrity checks, cloud permissions or other mandatory platform controls.
+Use this path if the organization keeps deployment criteria in Rego. Run one evaluation with the matching policy and context. Generate the context JSON from the trusted, resolved execution target and operation; do not copy it from pull-request content.
+
+```bash
+set -euo pipefail
+umask 077
+iac-policy-gate evaluate \
+  --plan plan.json \
+  --config ./policy-pack/policy-gate.yaml \
+  --profile "$POLICY_PROFILE" \
+  --deploy-policy ./policy-pack/deploy.rego \
+  --deploy-context ./resolved-deployment-context.json \
+  --format json > policy-report.json
+action=$(jq -er '
+  select(.evaluation_status == "completed" and .schema_version == "1") |
+  .deployment_decision.action |
+  select(. == "Allow" or . == "RequireApproval" or . == "Deny")
+' policy-report.json)
+
+case "$action" in
+  Allow)           echo "Route through the existing apply controls." ;;
+  RequireApproval) echo "Route to a protected approval job for this saved plan." ;;
+  Deny)            echo "Stop: deployment policy denied this plan." >&2; exit 1 ;;
+esac
+```
+
+This diagnostic fragment shows the routes and **does not itself authorize or run apply**. Explicitly wire the output to distinct downstream jobs; do not attach an unconditional apply after this script. Continue only once the respective route's controls have passed. An unrecognized or missing action makes `jq -e` fail and must not reach apply. Verify plan identity and the authorized actor in the pipeline. See the [deployment policy contract](deployment-policy.md) for input fields, exit codes and synthetic examples.
