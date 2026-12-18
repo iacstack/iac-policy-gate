@@ -8,7 +8,7 @@ Using an approved Terraform module doesn't prevent a team from declaring another
 
 ![Plan plus versioned policies enter IaC Policy Gate. The evaluator returns a report and, optionally, a deployment decision. The pipeline acts on it.](docs/diagrams/policy-gate-overview.webp)
 
-IaC Policy Gate is an public Go CLI with OPA embedded. It runs on your runner, without a hosted evaluator, a separate OPA service, Kubernetes or the IaC Stack Controller.
+IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, without a hosted evaluator, a separate OPA service, Kubernetes or the IaC Stack Controller.
 
 | I want to… | Start here |
 | --- | --- |
