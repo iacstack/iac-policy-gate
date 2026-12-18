@@ -1,0 +1,22 @@
+<!doctype html><html lang="en" data-copy="Copy" data-copied="Copied"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Store policies in Git, evaluate on the runner, and route the result in your pipeline."><title>CI integration | IaC Policy Gate</title><link rel="canonical" href="https://iacstack.github.io/iac-policy-gate/pipelines/"><link rel="alternate" hreflang="pt-BR" href="https://iacstack.github.io/iac-policy-gate/pt/pipelines/"><link rel="icon" href=".././assets/icon.svg"><link rel="stylesheet" href=".././assets/style.css"><script defer src=".././assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="top"><a class="brand" href=".././"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none"><rect width="36" height="36" rx="9" fill="#183842"/><path d="M10 12l8-4 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10v-6z" stroke="#64f1ca" stroke-width="2"/><path d="m14.5 18 2.3 2.3 4.8-5" stroke="#64f1ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>IaC Policy Gate</span></a><nav aria-label="Main navigation"><a href="../quickstart/">Docs</a><a class="locale" hreflang="pt-BR" href="../pt/pipelines/">Português</a><a class="gh" href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a></nav></div></header><main id="main" class="layout"><aside class="side"><p>DOCUMENTATION</p><nav aria-label="Guides"><a href=".././">Overview</a><a href="../quickstart/">Quickstart</a><a href="../policies/">Rules and profiles</a><a href="../decisions/">Deployment decisions</a><a href="./" aria-current="page">CI integration</a><a href="../aws/">AWS policy pack</a></nav></aside><article><div class="eyebrow">GUIDE / CI integration</div><h1>Put the Gate between plan and apply</h1><p class="intro">Store policies in Git, evaluate on the runner, and route the result in your pipeline.</p><h2>Plan once</h2><p>Generate the saved binary plan and the JSON representation in the same run. Check out a pinned policy pack. Generate trusted context from workflow configuration, not pull request text.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>set -euo pipefail
+umask 077
+terraform plan -input=false -out=tfplan
+terraform show -json tfplan &gt; plan.json
+
+iac-policy-gate evaluate \
+  --plan plan.json --config ./policy-pack/policy-gate.yaml \
+  --profile "$POLICY_PROFILE" --format json \
+  --deploy-policy ./policy-pack/deploy.rego \
+  --deploy-context ./resolved-deployment-context.json &gt; policy-report.json
+
+action=$(jq -er '
+  select(.schema_version == "1" and .evaluation_status == "completed") |
+  .deployment_decision.action |
+  select(. == "Allow" or . == "RequireApproval" or . == "Deny")
+' policy-report.json)
+
+case "$action" in
+  Allow) printf '%s\n' 'Allow' ;;
+  RequireApproval) printf '%s\n' 'RequireApproval' ;;
+  Deny) printf '%s\n' 'Deny' &gt;&amp;2; exit 1 ;;
+esac</code></pre></div><p>This fragment emits or blocks a route; it does not run <code>apply</code>. Wire the outputs to distinct jobs, protect manual approvals, and verify the saved plan and exported JSON digests before applying. A technical failure or missing requested decision must not unlock apply.</p><h2>Protect plan artifacts</h2><p>Plans and reports can contain sensitive data. Restrict their storage, access and retention. The Gate runs locally and does not need cloud credentials to evaluate an existing JSON plan.</p><p><a href="https://iacstack.io/">IaC Stack</a> can coordinate runs. The Gate works independently or as an evaluation step in that integration.</p><div class="pager"><a href="../decisions/">← Deployment decisions</a><a href="../aws/">AWS policy pack →</a></div></article></main><footer><span>IaC Policy Gate · Documentation v1.0.0</span><a href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a><a href="https://github.com/iacstack/iac-policy-gate/releases/tag/v1.0.0">Release ↗</a></footer></body></html>
