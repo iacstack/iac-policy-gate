@@ -19,4 +19,14 @@ for plan in fail unknown; do
   bash examples/ci/enforce.sh "testdata/plan-$plan.json" || status=$?
   [[ $status == 1 ]]
 done
+"$bin" evaluate --plan examples/quickstart/security-group.plan.json \
+  --config policy-gate.quickstart.yaml --profile quickstart \
+  --decision-policy examples/quickstart/monitor.yaml --format json \
+  | jq -e '
+      .advisory.recommendation == "warn"
+      and ([.findings[].rule_id] | sort) == ["EC2.19", "org.sg.root-resource"]
+      and ([.advisory.reasons[] | select(.action == "warn") | .rule_id] | sort)
+        == ["EC2.19", "org.sg.root-resource"]
+      and (has("deployment_decision") | not)
+    ' >/dev/null
 echo 'Smoke passed: same report can monitor or block; no cloud calls.'
