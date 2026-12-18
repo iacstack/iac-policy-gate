@@ -25,7 +25,7 @@ For a single example that shows **both unrestricted SSH and a resource declared 
 **No Go installation or local build is required.** The released Linux binary already embeds OPA. Clone the matching tag only to get the sample plan, rules and profiles:
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/iacstack/iac-policy-gate.git
+git clone --branch v1.1.0 --depth 1 https://github.com/iacstack/iac-policy-gate.git
 cd iac-policy-gate
 ```
 
@@ -52,7 +52,7 @@ case "$(uname -m)" in
   *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
 esac
 
-version=v1.0.0
+version=v1.1.0
 archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
 base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
 
