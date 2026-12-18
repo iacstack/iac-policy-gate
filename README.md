@@ -20,6 +20,8 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 
 ## Quickstart (no AWS account or Kubernetes required)
 
+For a single example that shows **both unrestricted SSH and a resource declared outside a module**, follow the [security-group quickstart](https://iacstack.github.io/iac-policy-gate/quickstart/). It uses a synthetic plan, an AWS check and a sample team-owned Rego rule in a monitoring profile.
+
 **No Go installation or local build is required.** The released Linux binary already embeds OPA. Clone the matching tag only to get the sample plan, rules and profiles:
 
 ```bash
