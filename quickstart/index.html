@@ -26,10 +26,34 @@ mkdir -p "$bin_dir"
   --format json &gt; policy-report.json
 
 jq '{recommendation: .advisory.recommendation,
-     findings: [.findings[] | {rule_id, severity, message}],
-     reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json</code></pre></div><p><code>evaluate</code> does not take your fork URL. It reads the local <code>--config</code> in the checkout and selects <code>--profile quickstart</code> from that YAML.</p><div class="code"><div><span>EXPECTED SUMMARY</span><button type="button" class="copy"></button></div><pre><code>advisory.recommendation: warn
-EC2.19                critical  → warn
-org.sg.root-resource  high      → warn</code></pre></div><aside><code>critical</code> and <code>high</code> are the underlying severities. The demo policy returns <code>warn</code>; this local test neither blocks a pipeline nor applies resources.</aside><p>Next, <a href="../pipelines/">install the binary on your CI runner</a>. To change the code, see the <a href="../build/">local build guide</a>.</p><h2 id="decision">5. Read the decision on the same plan</h2><p>Run again with the deployment policy in Rego. The monitoring advisory is still <code>warn</code>, but the deployment policy reads the findings and returns <code>Deny</code> for the critical exposure. These are separate output fields.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
+     findings: [.findings[] | {rule_id, severity, resource_address, message}],
+     reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json</code></pre></div><p><code>evaluate</code> does not take your fork URL. It reads the local <code>--config</code> in the checkout and selects <code>--profile quickstart</code> from that YAML.</p><div class="code"><div><span>EXPECTED OUTPUT</span><button type="button" class="copy"></button></div><pre><code>{
+  "recommendation": "warn",
+  "findings": [
+    {
+      "rule_id": "EC2.19",
+      "severity": "critical",
+      "resource_address": "aws_security_group.quickstart",
+      "message": "A planned unrestricted ingress rule includes at least one AWS-designated high-risk TCP port."
+    },
+    {
+      "rule_id": "org.sg.root-resource",
+      "severity": "high",
+      "resource_address": "aws_security_group.quickstart",
+      "message": "Declare this security group through the organization's approved module, not as a root resource."
+    }
+  ],
+  "reasons": [
+    {
+      "rule_id": "EC2.19",
+      "action": "warn"
+    },
+    {
+      "rule_id": "org.sg.root-resource",
+      "action": "warn"
+    }
+  ]
+}</code></pre></div><p><code>findings[].message</code> explains why each rule triggered. In this plan, <code>EC2.19</code> flags SSH open to the internet, and <code>org.sg.root-resource</code> flags the security group declared directly in the root module. Both messages refer to the same resource.</p><aside><code>critical</code> and <code>high</code> are the underlying severities. The demo policy returns <code>warn</code>; this local test neither blocks a pipeline nor applies resources.</aside><p>Next, <a href="../pipelines/">install the binary on your CI runner</a>. To change the code, see the <a href="../build/">local build guide</a>.</p><h2 id="decision">5. Read the decision on the same plan</h2><p>Run again with the deployment policy in Rego. The monitoring advisory is still <code>warn</code>, but the deployment policy reads the findings and returns <code>Deny</code> for the critical exposure. These are separate output fields.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
   --plan examples/quickstart/security-group.plan.json \
   --config ./policy-gate.quickstart.yaml \
   --profile quickstart \
