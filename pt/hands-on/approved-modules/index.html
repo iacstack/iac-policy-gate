@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt-BR" data-copy="Copiar" data-copied="Copiado"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Bloqueie uma origem ou versão fora da lista da empresa, antes do apply."><title>Lab 2 · Módulos homologados | IaC Policy Gate</title><link rel="canonical" href="https://iacstack.github.io/iac-policy-gate/pt/hands-on/approved-modules/"><link rel="alternate" hreflang="en" href="https://iacstack.github.io/iac-policy-gate/hands-on/approved-modules/"><link rel="icon" href="../../../assets/icon.svg"><link rel="stylesheet" href="../../../assets/style.css?v=nav3"><script defer src="../../../assets/site.js?v=nav3"></script></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header><div class="top"><a class="brand" href="../../"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none"><rect width="36" height="36" rx="9" fill="#183842"/><path d="M10 12l8-4 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10v-6z" stroke="#64f1ca" stroke-width="2"/><path d="m14.5 18 2.3 2.3 4.8-5" stroke="#64f1ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>IaC Policy Gate</span></a><nav aria-label="Navegação principal"><a href="../../docs/" class="section-active">Documentação</a><a class="header-guides" href="../../guides/">Guias</a><a class="header-labs" href="../">Hands-on</a><details class="language-picker"><summary><span class="sr-only">Idioma: </span>Português<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><span lang="pt-BR" aria-current="true">Português<span aria-hidden="true">✓</span></span></li><li><a lang="en" hreflang="en" href="../../../hands-on/approved-modules/">English</a></li></ul></details><a class="gh" href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a></nav></div></header><main id="main" class="layout doc-layout"><aside class="side doc-rail"><p>DOCUMENTAÇÃO</p><nav class="doc-tree" aria-label="Navegação da documentação"><a class="doc-index" href="../../docs/">Documentação</a><details class="navbranch"><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guias</span></summary><div class="navchildren"><a class="group-index" href="../../guides/">Guias</a><a href="../../quickstart/">Primeiros passos</a><a href="../../policies/">Regras e perfis</a><a href="../../decisions/">Decisões de deploy</a><a href="../../pipelines/">Integração com CI</a><a href="../../build/">Build local</a></div></details><details class="navbranch" open><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hands-on</span></summary><div class="navchildren"><a class="group-index" href="../">Hands-on</a><a href="../security-group/">Lab 1 · Security Group</a><a href="./" aria-current="page">Lab 2 · Módulos homologados</a><a href="../deployment-decisions/">Lab 3 · Decisões de deploy</a><a href="../custom-policy/">Lab 4 · Escreva sua regra Rego</a></div></details><p class="navsection">Referência</p><a href="../../aws/">Pacote AWS</a></nav></aside><details class="mobile-contents"><summary><span class="menu-icon" aria-hidden="true">☰</span><span>Menu da documentação</span><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><nav class="doc-tree" aria-label="Navegação da documentação"><a class="doc-index" href="../../docs/">Documentação</a><details class="navbranch"><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guias</span></summary><div class="navchildren"><a class="group-index" href="../../guides/">Guias</a><a href="../../quickstart/">Primeiros passos</a><a href="../../policies/">Regras e perfis</a><a href="../../decisions/">Decisões de deploy</a><a href="../../pipelines/">Integração com CI</a><a href="../../build/">Build local</a></div></details><details class="navbranch" open><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hands-on</span></summary><div class="navchildren"><a class="group-index" href="../">Hands-on</a><a href="../security-group/">Lab 1 · Security Group</a><a href="./" aria-current="page">Lab 2 · Módulos homologados</a><a href="../deployment-decisions/">Lab 3 · Decisões de deploy</a><a href="../custom-policy/">Lab 4 · Escreva sua regra Rego</a></div></details><p class="navsection">Referência</p><a href="../../aws/">Pacote AWS</a></nav></details><article><div class="eyebrow">HANDS-ON</div><h1>Lab 2 · Módulos homologados</h1><p class="intro">Bloqueie uma origem ou versão fora da lista da empresa, antes do apply.</p><p>Na raiz do checkout, use o binário v1.1.0 e o jq. Se ainda não preparou o ambiente, comece pelos <a href="../../quickstart/">primeiros passos</a>. Rode os blocos no mesmo terminal.</p><h2>1. Defina o que é homologado</h2><p>O profile seleciona a regra. A lista em Rego aprova apenas a origem e a restrição de versão declaradas para o módulo fictício Contoso. Mesmo nome de chamada, origem diferente: o resultado muda. O <a href="../../decisions/">Rego de deploy</a> bloqueia um achado ou uma checagem inconclusiva.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>lab=$(mktemp -d)
+cat &gt; "$lab/module-source.rego" &lt;&lt;'REGO'
+package demo.modules
+
+import rego.v1
+
+# Replace these entries with approved sources and exact constraints.
+approved := {"app.terraform.io/contoso/network/aws": "1.2.3"}
+root := object.get(input, ["configuration", "root_module"], null)
+calls := object.get(root, "module_calls", {}) if is_object(root)
+
+check := [observation(name, calls[name]) | some name in object.keys(calls)] if {
+    is_object(calls)
+} else := [{
+    "resource_address": "(root module)",
+    "status": "indeterminate",
+    "message": "The plan does not contain usable root configuration."
+}]
+
+observation(name, call) := result(name, "indeterminate", "Module source is missing.") if {
+    not has_source(call)
+} else := result(name, "pass", "Module source and version constraint match the allowlist.") if {
+    approved[call.source] == object.get(call, "version_constraint", "")
+} else := result(name, "fail", sprintf("Module source or version constraint is not approved: %s (%s).", [
+    call.source, object.get(call, "version_constraint", "")
+]))
+
+has_source(call) if {
+    is_object(call)
+    is_string(call.source)
+    trim_space(call.source) != ""
+}
+
+result(name, status, message) := {
+    "resource_address": sprintf("module.%s", [name]),
+    "status": status,
+    "message": message
+}
+REGO
+
+cat &gt; "$lab/policy-gate.yaml" &lt;&lt;'YAML'
+schema_version: "1"
+policies:
+  org.module.approved-source:
+    file: module-source.rego
+    query: data.demo.modules.check
+    severity: high
+profiles:
+  approved-modules:
+    include_rules: [org.module.approved-source]
+YAML
+
+cat &gt; "$lab/deploy.rego" &lt;&lt;'REGO'
+package deploy
+
+import rego.v1
+
+decision := {"action": "Deny", "reason": "An unapproved module source or version constraint was found."} if {
+    some finding in input.report.findings
+    finding.rule_id == "org.module.approved-source"
+} else := {"action": "Deny", "reason": "The module source check was inconclusive."} if {
+    input.report.summary.rules_indeterminate &gt; 0
+} else := {"action": "RequireApproval", "reason": "No blocked direct module call; this lab still requires review."}
+REGO</code></pre></div><h2>2. Compare quatro plans sintéticos</h2><p>O comando só altera os dados de configuração de uma fixture local. Não baixa módulos nem roda Terraform ou apply.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>(
+  set -euo pipefail
+  fixture=testdata/plan-pass.json
+
+  # Synthetic plans only: no modules are downloaded or installed.
+  jq '.configuration.root_module.module_calls = {
+    network: {
+      source: "app.terraform.io/contoso/network/aws",
+      version_constraint: "1.2.3"
+    }
+  }' "$fixture" &gt; "$lab/approved.json"
+  jq '.configuration.root_module.module_calls.network.source =
+      "registry.terraform.io/other/network/aws"' \
+    "$lab/approved.json" &gt; "$lab/external.json"
+  jq '.configuration.root_module.module_calls.network.version_constraint = "9.9.9"' \
+    "$lab/approved.json" &gt; "$lab/wrong-version.json"
+  jq 'del(.configuration.root_module.module_calls.network.source)' \
+    "$lab/approved.json" &gt; "$lab/missing-source.json"
+
+  for scenario in approved external wrong-version missing-source; do
+    printf '\n%s\n' "$scenario"
+    ./bin/iac-policy-gate evaluate \
+      --plan "$lab/$scenario.json" --config "$lab/policy-gate.yaml" \
+      --profile approved-modules --deploy-policy "$lab/deploy.rego" \
+      --deploy-context examples/deployment/uat-apply.json --format json \
+      &gt; "$lab/$scenario.report.json"
+
+    jq '{observations: [.checks[].observations[] | {resource_address, status, message}],
+         decision: (.deployment_decision | {action, reason})}' \
+      "$lab/$scenario.report.json"
+  done
+)</code></pre></div><h2>3. Confira a saída</h2><ul><li><strong>approved:</strong> a checagem passa; a política do lab ainda exige <code>RequireApproval</code>.</li><li><strong>external</strong> e <strong>wrong-version:</strong> <code>Deny</code>; a mensagem identifica <code>module.network</code> e a origem ou versão não aprovada.</li><li><strong>missing-source:</strong> a checagem é inconclusiva; esse lab retorna <code>Deny</code>.</li></ul><aside>Exemplo para chamadas diretas da raiz. Ele verifica os campos <code>source</code> e <code>version_constraint</code> emitidos pelo <a href="https://github.com/hashicorp/terraform/blob/v1.17.2/internal/command/jsonconfig/config.go">Terraform 1.17.2</a>, não inspeciona dependências transitivas nem atesta o código do módulo. Na sua esteira, valide o formato emitido e use um plan gerado pelo próprio runner.</aside><p><a href="../deployment-decisions/">Próximo: Lab 3 · Decisões de deploy →</a></p></article></main><footer><span>IaC Policy Gate · Documentação v1.1.0</span><a href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a><a href="https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0">Release ↗</a></footer></body></html>
