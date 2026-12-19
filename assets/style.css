@@ -41,4 +41,7 @@
 .doc-tree .navsection{margin:5px 0;padding:6px 9px 0}.docs-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 24px}
 @media(max-width:870px) and (min-width:671px){.doc-layout{grid-template-columns:189px minmax(0,1fr)}.doc-layout>.doc-rail{padding:19px 9px}.doc-layout article{padding-inline:25px}}
 @media(max-width:670px){.doc-layout{display:block;padding:0 16px}.doc-layout article{padding:12px 0 38px}.mobile-contents{margin-top:12px}.doc-tree .navbranch summary{padding:7px 5px}.doc-tree .navchildren{padding-left:6px}.docs-cards{grid-template-columns:1fr}.header-guides,.header-labs{display:none}}
-
+/* Homepage: keep the CTA separated from both sections. */
+#before-apply{padding-bottom:clamp(12px,2vw,22px)}
+#before-apply .actions{margin:20px 0 0}
+#before-apply+.tracks{padding-top:clamp(10px,1.35vw,18px)}
