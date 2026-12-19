@@ -1,0 +1,95 @@
+<!doctype html><html lang="en" data-copy="Copy" data-copied="Copied"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Test an allowlist of sources and versions before apply."><title>Approved modules | IaC Policy Gate</title><link rel="canonical" href="https://iacstack.github.io/iac-policy-gate/approved-modules/"><link rel="alternate" hreflang="pt-BR" href="https://iacstack.github.io/iac-policy-gate/pt/approved-modules/"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css?v=nav3"><script defer src="../assets/site.js?v=nav3"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="top"><a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none"><rect width="36" height="36" rx="9" fill="#183842"/><path d="M10 12l8-4 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10v-6z" stroke="#64f1ca" stroke-width="2"/><path d="m14.5 18 2.3 2.3 4.8-5" stroke="#64f1ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>IaC Policy Gate</span></a><nav aria-label="Main navigation"><a href="../docs/" class="section-active">Documentation</a><a class="header-guides" href="../guides/">Guides</a><details class="language-picker"><summary><span class="sr-only">Language: </span>English<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><span lang="en" aria-current="true">English<span aria-hidden="true">✓</span></span></li><li><a lang="pt-BR" hreflang="pt-BR" href="../pt/approved-modules/">Português</a></li></ul></details><a class="gh" href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a></nav></div></header><main id="main" class="layout doc-layout"><aside class="side doc-rail"><p>DOCUMENTATION</p><nav class="doc-tree" aria-label="Documentation navigation"><a class="doc-index" href="../docs/">Documentation</a><details class="navbranch" open><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></summary><div class="navchildren"><a class="group-index" href="../guides/">Guides</a><a href="../quickstart/">Quickstart</a><a href="../policies/">Rules and profiles</a><a href="./" aria-current="page">Approved modules</a><a href="../decisions/">Deployment decisions</a><a href="../pipelines/">CI integration</a><a href="../build/">Build from source</a></div></details><p class="navsection">Reference</p><a href="../cli/">CLI reference</a><a href="../aws/">AWS FSBP rule pack</a></nav></aside><details class="mobile-contents"><summary><span class="menu-icon" aria-hidden="true">☰</span><span>Documentation menu</span><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><nav class="doc-tree" aria-label="Documentation navigation"><a class="doc-index" href="../docs/">Documentation</a><details class="navbranch" open><summary><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></summary><div class="navchildren"><a class="group-index" href="../guides/">Guides</a><a href="../quickstart/">Quickstart</a><a href="../policies/">Rules and profiles</a><a href="./" aria-current="page">Approved modules</a><a href="../decisions/">Deployment decisions</a><a href="../pipelines/">CI integration</a><a href="../build/">Build from source</a></div></details><p class="navsection">Reference</p><a href="../cli/">CLI reference</a><a href="../aws/">AWS FSBP rule pack</a></nav></details><article><div class="eyebrow">GUIDE</div><h1>Approved modules</h1><p class="intro">Block module sources or versions outside the company allowlist before apply.</p><p>From the checkout root, use the v1.1.0 binary and jq. See the <a href="../quickstart/">quickstart</a> for setup and run both blocks in the same terminal.</p><h2>1. Define what is approved</h2><p>The profile selects the check. The Rego allowlist accepts only the declared source and version constraint for the fictional Contoso module. The same call name with a different source changes the result. The <a href="../decisions/">deployment Rego</a> denies a finding or an inconclusive check.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>lab=$(mktemp -d)
+cat &gt; "$lab/module-source.rego" &lt;&lt;'REGO'
+package demo.modules
+
+import rego.v1
+
+# Replace these entries with approved sources and exact constraints.
+approved := {"app.terraform.io/contoso/network/aws": "1.2.3"}
+root := object.get(input, ["configuration", "root_module"], null)
+calls := object.get(root, "module_calls", {}) if is_object(root)
+
+check := [observation(name, calls[name]) | some name in object.keys(calls)] if {
+    is_object(calls)
+} else := [{
+    "resource_address": "(root module)",
+    "status": "indeterminate",
+    "message": "The plan does not contain usable root configuration."
+}]
+
+observation(name, call) := result(name, "indeterminate", "Module source is missing.") if {
+    not has_source(call)
+} else := result(name, "pass", "Module source and version constraint match the allowlist.") if {
+    approved[call.source] == object.get(call, "version_constraint", "")
+} else := result(name, "fail", sprintf("Module source or version constraint is not approved: %s (%s).", [
+    call.source, object.get(call, "version_constraint", "")
+]))
+
+has_source(call) if {
+    is_object(call)
+    is_string(call.source)
+    trim_space(call.source) != ""
+}
+
+result(name, status, message) := {
+    "resource_address": sprintf("module.%s", [name]),
+    "status": status,
+    "message": message
+}
+REGO
+
+cat &gt; "$lab/policy-gate.yaml" &lt;&lt;'YAML'
+schema_version: "1"
+policies:
+  org.module.approved-source:
+    file: module-source.rego
+    query: data.demo.modules.check
+    severity: high
+profiles:
+  approved-modules:
+    include_rules: [org.module.approved-source]
+YAML
+
+cat &gt; "$lab/deploy.rego" &lt;&lt;'REGO'
+package deploy
+
+import rego.v1
+
+decision := {"action": "Deny", "reason": "An unapproved module source or version constraint was found."} if {
+    some finding in input.report.findings
+    finding.rule_id == "org.module.approved-source"
+} else := {"action": "Deny", "reason": "The module source check was inconclusive."} if {
+    input.report.summary.rules_indeterminate &gt; 0
+} else := {"action": "RequireApproval", "reason": "No blocked direct module call; this lab still requires review."}
+REGO</code></pre></div><h2>2. Compare four synthetic plans</h2><p>This command only changes configuration data in a local fixture. It does not download modules or run Terraform or apply.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>(
+  set -euo pipefail
+  fixture=testdata/plan-pass.json
+
+  # Synthetic plans only: no modules are downloaded or installed.
+  jq '.configuration.root_module.module_calls = {
+    network: {
+      source: "app.terraform.io/contoso/network/aws",
+      version_constraint: "1.2.3"
+    }
+  }' "$fixture" &gt; "$lab/approved.json"
+  jq '.configuration.root_module.module_calls.network.source =
+      "registry.terraform.io/other/network/aws"' \
+    "$lab/approved.json" &gt; "$lab/external.json"
+  jq '.configuration.root_module.module_calls.network.version_constraint = "9.9.9"' \
+    "$lab/approved.json" &gt; "$lab/wrong-version.json"
+  jq 'del(.configuration.root_module.module_calls.network.source)' \
+    "$lab/approved.json" &gt; "$lab/missing-source.json"
+
+  for scenario in approved external wrong-version missing-source; do
+    printf '\n%s\n' "$scenario"
+    ./bin/iac-policy-gate evaluate \
+      --plan "$lab/$scenario.json" --config "$lab/policy-gate.yaml" \
+      --profile approved-modules --deploy-policy "$lab/deploy.rego" \
+      --deploy-context examples/deployment/uat-apply.json --format json \
+      &gt; "$lab/$scenario.report.json"
+
+    jq '{observations: [.checks[].observations[] | {resource_address, status, message}],
+         decision: (.deployment_decision | {action, reason})}' \
+      "$lab/$scenario.report.json"
+  done
+)</code></pre></div><h2>3. Check the output</h2><ul><li><strong>approved:</strong> the check passes; the lab policy still returns <code>RequireApproval</code>.</li><li><strong>external</strong> and <strong>wrong-version:</strong> <code>Deny</code>; the message identifies <code>module.network</code> and the rejected source or version.</li><li><strong>missing-source:</strong> the check is inconclusive, and the lab returns <code>Deny</code>.</li></ul><aside>This example covers direct root calls. It checks the <code>source</code> and <code>version_constraint</code> fields emitted by <a href="https://github.com/hashicorp/terraform/blob/v1.17.2/internal/command/jsonconfig/config.go">Terraform 1.17.2</a>; it does not inspect transitive dependencies or attest module contents. In CI, verify the emitted format and use a plan generated by the trusted runner.</aside><div class="pager"><a href="../policies/">← Rules and profiles</a><a href="../decisions/">Deployment decisions →</a></div></article></main><footer><span>IaC Policy Gate · Documentation v1.1.0</span><a href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a><a href="https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0">Release ↗</a></footer></body></html>
