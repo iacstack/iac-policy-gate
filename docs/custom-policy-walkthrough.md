@@ -37,11 +37,13 @@ for profile in basic expanded; do
   ./bin/iac-policy-gate evaluate \
     --plan testdata/plan-fail.json --config policy-gate.yaml \
     --profile "$profile" --format json |
-    jq '{profile, findings: [.findings[] | {rule_id, severity}]}'
+    jq -e 'if .evaluation_status == "completed" then
+      {profile, findings: [.findings[] | {rule_id, severity, resource_address, message}]}
+    else error(.error // "Policy Gate evaluation did not complete") end'
 done
 ```
 
-Expected: `basic` reports the S3 high-severity finding. `expanded` also reports a medium-severity finding with the ID `demo.team.owner-tag`. A broader profile doesn't, by itself, make a pipeline block.
+Expected: `basic` reports the S3 high-severity finding. `expanded` also reports a medium-severity finding with the ID `demo.team.owner-tag`. The `message` field explains each finding on its resource. A broader profile doesn't, by itself, make a pipeline block.
 
 ## 3. Define your own deployment decision
 
@@ -65,7 +67,8 @@ decision := {"action": "Deny", "reason": "Required checks were inconclusive."} i
   --plan testdata/plan-fail.json --config policy-gate.yaml --profile expanded \
   --deploy-policy owner-deploy.rego \
   --deploy-context examples/deployment/uat-apply.json --format json |
-  jq '.deployment_decision | {action, reason}'
+  jq '{decision: (.deployment_decision | {action, reason}),
+       findings: [.findings[] | {rule_id, severity, resource_address, message}]}'
 ```
 
 Expected: `Deny` with the owner-tag reason. Run with `basic` instead of `expanded` to see the fallback `RequireApproval`: the ownership rule was not selected. This is not a production policy; it deliberately illustrates one finding, not every blocking control. The [bundled deployment policy](deployment-policy.md) demonstrates all three actions using plan changes, report evidence and trusted workflow context.
