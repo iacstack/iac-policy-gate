@@ -51,7 +51,8 @@ unknown_owner(change) if {
 	tags := object.get(unknown, "tags", {})
 	is_object(tags)
 	object.get(tags, "owner", false) == true
-}</code></pre></div></details><h2>2. Registre e selecione</h2><p>Salve como <code>policy-gate.team.yaml</code> na raiz do checkout da v1.1.0. A consulta liga o pacote Rego à regra exportada e o caminho do arquivo é relativo à configuração. O módulo abaixo é só um grupo reutilizável de checagens; não é um módulo Terraform.</p><div class="code"><div><span>YAML</span><button type="button" class="copy"></button></div><pre><code>schema_version: "1"
+}</code></pre></div></details><h2>2. Registre e selecione</h2><p>Salve como <code>policy-gate.team.yaml</code> na raiz do checkout da v1.1.0. A consulta liga o pacote Rego à regra exportada e o caminho do arquivo é relativo à configuração. O módulo abaixo é só um grupo reutilizável de checagens; não é um módulo Terraform.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>(set -o noclobber; cat &gt; policy-gate.team.yaml &lt;&lt;'YAML'
+schema_version: "1"
 policies:
   demo.team.owner-tag:
     file: examples/team-pack/owner.rego
@@ -61,7 +62,21 @@ modules:
   team.ownership: [demo.team.owner-tag]
 profiles:
   ownership:
-    include_modules: [team.ownership]</code></pre></div><h2>3. Rode a regra</h2><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
+    include_modules: [team.ownership]
+YAML
+)</code></pre></div><p>Cole o bloco Bash para criar o arquivo. Se ele já existir, confira o conteúdo em vez de sobrescrevê-lo.</p><h2>3. Rode a regra</h2><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
   --plan testdata/plan-fail.json --config policy-gate.team.yaml \
   --profile ownership --format json |
-  jq '{profile, findings: [.findings[] | {rule_id, severity}]}'</code></pre></div><p>O relatório deve conter a regra <code>demo.team.owner-tag</code> com severidade <code>medium</code>. Para criar sua própria checagem, copie o Rego, mude o critério e dê a ele um ID estável. Teste valores aceitos, reprovados e desconhecidos.</p><aside>O perfil seleciona <strong>o que verificar</strong>. A política de deploy define <strong>o que fazer com o resultado</strong>.</aside><div class="pager"><a href="../quickstart/">← Primeiros passos</a><a href="../decisions/">Decisões de deploy →</a></div></article></main><footer><span>IaC Policy Gate · Documentação v1.1.0</span><a href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a><a href="https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0">Release ↗</a></footer></body></html>
+  jq -e 'if .evaluation_status == "completed" then
+    {profile, findings: [.findings[] | {rule_id, severity, resource_address, message}]}
+  else error(.error // "Policy Gate evaluation did not complete") end'</code></pre></div><div class="code"><div><span>SAÍDA ESPERADA</span><button type="button" class="copy"></button></div><pre><code>{
+  "profile": "ownership",
+  "findings": [
+    {
+      "rule_id": "demo.team.owner-tag",
+      "severity": "medium",
+      "resource_address": "aws_s3_bucket.example",
+      "message": "Add a non-empty owner tag to the planned bucket."
+    }
+  ]
+}</code></pre></div><p>O relatório deve conter a regra <code>demo.team.owner-tag</code> com severidade <code>medium</code>. Para criar sua própria checagem, copie o Rego, mude o critério e dê a ele um ID estável. Teste valores aceitos, reprovados e desconhecidos.</p><aside>O perfil seleciona <strong>o que verificar</strong>. A política de deploy define <strong>o que fazer com o resultado</strong>.</aside><div class="pager"><a href="../quickstart/">← Primeiros passos</a><a href="../decisions/">Decisões de deploy →</a></div></article></main><footer><span>IaC Policy Gate · Documentação v1.1.0</span><a href="https://github.com/iacstack/iac-policy-gate">GitHub ↗</a><a href="https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0">Release ↗</a></footer></body></html>
