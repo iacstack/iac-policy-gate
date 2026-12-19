@@ -1,5 +1,7 @@
 # Pipeline integration walkthrough
 
+For a complete, local-only GitHub Actions example, see the [governed workflow template](../examples/github-actions/README.md). It uses official GitHub Actions for checkout and artifacts, HashiCorp’s setup action, a pinned governance checkout, and three separate deployment routes.
+
 > **Experimental MVP.** The CLI and local fixture examples run now. The production integration below is illustrative; it must be adapted to your runner, cloud credentials for plan/apply, and approval system. The [monitor](../examples/ci/monitor.sh) and [enforce](../examples/ci/enforce.sh) smoke examples use fixtures and never apply.
 
 ```text
