@@ -33,7 +33,7 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
   --format json > policy-report.json
 
 jq '{recommendation: .advisory.recommendation,
-     findings: [.findings[] | {rule_id, severity, message}],
+     findings: [.findings[] | {rule_id, severity, resource_address, message}],
      reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json
 ```
 
