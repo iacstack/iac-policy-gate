@@ -26,10 +26,34 @@ mkdir -p "$bin_dir"
   --format json &gt; policy-report.json
 
 jq '{recommendation: .advisory.recommendation,
-     findings: [.findings[] | {rule_id, severity, message}],
-     reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json</code></pre></div><p>O <code>evaluate</code> não recebe a URL do fork. Ele lê <code>--config</code> no checkout em que você já está e seleciona <code>--profile quickstart</code> dentro desse YAML.</p><div class="code"><div><span>RESUMO ESPERADO</span><button type="button" class="copy"></button></div><pre><code>advisory.recommendation: warn
-EC2.19                critical  → warn
-org.sg.root-resource  high      → warn</code></pre></div><aside><code>critical</code> e <code>high</code> são as severidades dos achados. O <code>warn</code> vem da política do exemplo: o teste não bloqueia uma esteira nem aplica recursos.</aside><p>Próximo passo: <a href="../pipelines/">instale o binário no runner de CI</a>. Se quiser modificar o código, veja o <a href="../build/">guia de build local</a>.</p><h2 id="decision">5. Veja a decisão no mesmo plan</h2><p>Rode de novo com a política de deploy em Rego. O parecer de monitoramento continua <code>warn</code>, mas a política de deploy lê os achados e retorna <code>Deny</code> por causa da exposição crítica. São dois campos com funções diferentes.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
+     findings: [.findings[] | {rule_id, severity, resource_address, message}],
+     reasons: [.advisory.reasons[] | {rule_id, action}]}' policy-report.json</code></pre></div><p>O <code>evaluate</code> não recebe a URL do fork. Ele lê <code>--config</code> no checkout em que você já está e seleciona <code>--profile quickstart</code> dentro desse YAML.</p><div class="code"><div><span>SAÍDA ESPERADA</span><button type="button" class="copy"></button></div><pre><code>{
+  "recommendation": "warn",
+  "findings": [
+    {
+      "rule_id": "EC2.19",
+      "severity": "critical",
+      "resource_address": "aws_security_group.quickstart",
+      "message": "A planned unrestricted ingress rule includes at least one AWS-designated high-risk TCP port."
+    },
+    {
+      "rule_id": "org.sg.root-resource",
+      "severity": "high",
+      "resource_address": "aws_security_group.quickstart",
+      "message": "Declare this security group through the organization's approved module, not as a root resource."
+    }
+  ],
+  "reasons": [
+    {
+      "rule_id": "EC2.19",
+      "action": "warn"
+    },
+    {
+      "rule_id": "org.sg.root-resource",
+      "action": "warn"
+    }
+  ]
+}</code></pre></div><p><code>findings[].message</code> descreve por que cada regra disparou. Neste plan, <code>EC2.19</code> aponta SSH aberto para a internet e <code>org.sg.root-resource</code> aponta o security group declarado diretamente na raiz. As duas mensagens são sobre o mesmo recurso.</p><aside><code>critical</code> e <code>high</code> são as severidades dos achados. O <code>warn</code> vem da política do exemplo: o teste não bloqueia uma esteira nem aplica recursos.</aside><p>Próximo passo: <a href="../pipelines/">instale o binário no runner de CI</a>. Se quiser modificar o código, veja o <a href="../build/">guia de build local</a>.</p><h2 id="decision">5. Veja a decisão no mesmo plan</h2><p>Rode de novo com a política de deploy em Rego. O parecer de monitoramento continua <code>warn</code>, mas a política de deploy lê os achados e retorna <code>Deny</code> por causa da exposição crítica. São dois campos com funções diferentes.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>./bin/iac-policy-gate evaluate \
   --plan examples/quickstart/security-group.plan.json \
   --config ./policy-gate.quickstart.yaml \
   --profile quickstart \
