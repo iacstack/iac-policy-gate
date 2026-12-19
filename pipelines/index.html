@@ -51,7 +51,106 @@ case "$action" in
   Allow) printf '%s\n' 'Allow' ;;
   RequireApproval) printf '%s\n' 'RequireApproval' ;;
   Deny) printf '%s\n' 'Deny' &gt;&amp;2; exit 1 ;;
-esac</code></pre></div><p>This fragment emits or blocks a route; it does not run <code>apply</code>. Wire the outputs to distinct jobs, protect manual approvals, and verify the saved plan and exported JSON digests before applying. A technical failure or missing requested decision must not unlock apply.</p><h2>4. Protect plan artifacts</h2><p>Plans and reports can contain sensitive data. Restrict their storage, access and retention. The Gate runs locally and does not need cloud credentials to evaluate an existing JSON plan.</p><p><a href="https://iacstack.io/">IaC Stack</a> can coordinate runs. The Gate works independently or as an evaluation step in that integration.</p><h2 id="github-actions">Complete GitHub Actions workflow</h2><p>This demo uses only <code>terraform_data</code>, which changes local state. It needs no AWS account and provisions nothing in the cloud. Keep the security group in the Quickstart to see the policy finding; use this example to practice all three routes.</p><figure style="margin:18px 0"><img alt="Validate, save a plan, then export JSON. The Gate sends Allow to apply, RequireApproval to a reviewer, or Deny to a failing job." src="../assets/github-actions-policy-gate-en.svg" width="1060" height="479" style="width:100%;height:auto;border-radius:14px"></figure><h3>Prepare two repositories</h3><ol><li>In the application repo, copy the <a href="https://github.com/iacstack/iac-policy-gate/tree/c5f7a61b9c70f6235e78a41b459be2a45c46326f/examples/github-actions">workflow, Terraform fixture, and instructions</a>. Put <code>policy-gate-demo.yml</code> in <code>.github/workflows/</code> and keep the fixture at <code>examples/github-actions/terraform/</code>.</li><li>Fork the governance repo. In the application repo, configure <code>POLICY_REPOSITORY</code> as <code>owner/repo</code> and <code>POLICY_COMMIT</code> as a full SHA. A second <code>actions/checkout</code> installs the pack at <code>policy-pack/</code>. For private policies, use a read-only credential on that checkout.</li><li>Create the <code>policy-gate-review</code> Environment, configure <strong>Required reviewers</strong>, then add <code>POLICY_GATE_REVIEW_ENABLED=true</code> <strong>only at that environment level</strong>. If your GitHub plan does not support the protection rule, do not treat this path as human approval. <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">GitHub environment setup</a>.</li></ol><p>For a first run without a fork, use <code>POLICY_REPOSITORY=iacstack/iac-policy-gate</code> and tested commit <code>c5f7a61b9c70f6235e78a41b459be2a45c46326f</code>. Then switch to your fork and pin a commit there.</p><h3>Pass the decision to the next job</h3><p>Terraform saves <code>tfplan</code> and exports <code>plan.json</code>. The Gate evaluates <strong>the JSON</strong>. The workflow reads the report, exports <code>action</code> via <code>GITHUB_OUTPUT</code>, and uses <code>needs.plan_policy.outputs.action</code> in the next job's <code>if</code>.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>action=$(jq -er '
+esac</code></pre></div><p>This fragment emits or blocks a route; it does not run <code>apply</code>. Wire the outputs to distinct jobs, protect manual approvals, and verify the saved plan and exported JSON digests before applying. A technical failure or missing requested decision must not unlock apply.</p><h2>4. Protect plan artifacts</h2><p>Plans and reports can contain sensitive data. Restrict their storage, access and retention. The Gate runs locally and does not need cloud credentials to evaluate an existing JSON plan.</p><p><a href="https://iacstack.io/">IaC Stack</a> can coordinate runs. The Gate works independently or as an evaluation step in that integration.</p>
+<h2 id="fork-to-ci">From your fork to your first CI pipeline</h2>
+<p>In <a href="../policies/">Rules and profiles</a>, you evaluated the <code>owner</code> tag with the <code>ownership</code> profile. Now bring those same files to your runner. Test locally first, without AWS or <code>apply</code>, then use the same check in your project workflow.</p>
+<h3>1. What belongs in each repository</h3>
+<div class="code"><div><span>GIT</span><button type="button" class="copy"></button></div><pre><code>governance/                         # fork
+├── policy-gate.team.yaml           # ownership profile
+├── examples/team-pack/
+│   ├── owner.rego                  # check
+│   └── owner-deploy.rego           # deployment decision
+└── testdata/plan-fail.json         # synthetic fixture
+
+application/                        # separate repository
+├── .github/workflows/…
+└── …                               # Terraform or OpenTofu</code></pre></div>
+<dl><dt><strong><code>policy-gate.team.yaml</code></strong></dt><dd>Registers the check, query, and severity. The <code>ownership</code> profile selects the check.</dd><dt><strong><code>examples/team-pack/owner.rego</code></strong></dt><dd>Checks the tag on each S3 bucket and explains the finding in <code>findings[].message</code>.</dd><dt><strong><code>examples/team-pack/owner-deploy.rego</code></strong></dt><dd>Uses the report and context to return a decision and reason. This is the only new file in this step.</dd><dt><strong><code>testdata/plan-fail.json</code></strong></dt><dd>A test fixture only. Real CI evaluates the plan generated by its own runner.</dd></dl>
+<h3>2. Test all three decisions in your fork</h3>
+<p>From your fork’s root, save the Rego below to <code>examples/team-pack/owner-deploy.rego</code>. Use the config from the previous step. Check paths are relative to the YAML file; pass the deployment policy separately on the CLI.</p>
+<details><summary>Show the Rego deployment policy</summary><div class="code"><div><span>REGO</span><button type="button" class="copy"></button></div><pre><code>package deploy
+
+import rego.v1
+
+default decision := {"action": "Deny", "reason": "Missing or unsupported deployment context."}
+
+decision := {"action": "Deny", "reason": "The owner tag is missing or could not be verified."} if {
+    ownership_failed
+} else := {"action": "Allow", "reason": "Only tagged S3 bucket creates in UAT."} if {
+    input.context.environment == "uat"
+    input.context.operation == "apply"
+    count(changes) &gt; 0
+    every rc in changes {
+        rc.type == "aws_s3_bucket"
+        rc.change.actions == ["create"]
+        owner_confirmed(rc.address)
+    }
+} else := {"action": "RequireApproval", "reason": "This change needs a human review."} if {
+    input.context.environment in {"uat", "production"}
+    input.context.operation == "apply"
+}
+
+ownership_failed if {
+    some finding in input.report.findings
+    finding.rule_id == "demo.team.owner-tag"
+}
+
+ownership_failed if input.report.summary.rules_indeterminate &gt; 0
+
+changes := [rc |
+    some rc in object.get(input.plan, "resource_changes", [])
+    rc.mode == "managed"
+    rc.change.actions != ["no-op"]
+]
+
+owner_confirmed(address) if {
+    some check in input.report.checks
+    check.rule_id == "demo.team.owner-tag"
+    some observation in check.observations
+    observation.resource_address == address
+    observation.status == "pass"
+}</code></pre></div></details>
+<p>Run from the fork’s root. The script isolates the bucket from the original fixture and makes a copy with the tag set. It fails if any decision differs from the expected result.</p>
+<div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>(
+  set -euo pipefail
+  lab=$(mktemp -d)
+  trap 'rm -rf "$lab"' EXIT
+  jq '.resource_changes |= map(select(.type == "aws_s3_bucket"))' \
+    testdata/plan-fail.json &gt; "$lab/missing.json"
+  jq '.resource_changes[0].change.after.tags.owner = "finance"' \
+    "$lab/missing.json" &gt; "$lab/tagged.json"
+
+  for scenario in 'missing uat Deny' 'tagged uat Allow' \
+                  'tagged production RequireApproval'; do
+    read -r fixture environment expected &lt;&lt;&lt; "$scenario"
+    jq -n --arg env "$environment" '{environment: $env, operation: "apply"}' \
+      &gt; "$lab/context.json"
+    ./bin/iac-policy-gate evaluate \
+      --plan "$lab/$fixture.json" \
+      --config ./policy-gate.team.yaml \
+      --profile ownership \
+      --deploy-policy ./examples/team-pack/owner-deploy.rego \
+      --deploy-context "$lab/context.json" --format json &gt; "$lab/report.json"
+    jq -e --arg expected "$expected" --arg env "$environment" '
+      select(.evaluation_status == "completed" and .deployment_decision.action == $expected)
+      | {environment: $env, action: .deployment_decision.action,
+         reason: .deployment_decision.reason,
+         findings: [.findings[] | {rule_id, resource_address, message}]}
+    ' "$lab/report.json"
+  done
+)</code></pre></div>
+<ul><li>No tag in UAT: <code>Deny</code>, with the check message.</li><li>Tagged bucket creation in UAT: <code>Allow</code>.</li><li>Same fixture with production context: <code>RequireApproval</code>.</li></ul><p>These are the example Rego policy’s choices, not Policy Gate defaults. A tag alone does not make a plan safe for production.</p>
+<h3>3. Use the same files in CI</h3>
+<p>Commit the files to your fork. In the application repository, set <code>POLICY_REPOSITORY</code> to the fork and <code>POLICY_COMMIT</code> to the full commit SHA. Use the <a href="#github-actions">workflow below</a> as a starting point: keep the second checkout in <code>policy-pack/</code>, binary installation, and decision routing. Point Terraform at the actual application directory and derive the context from trusted deployment settings, not a pull-request-controlled file or parameter.</p><p>In the evaluation step, replace the demo invocation with this one. The runner has already checked out the fork, so <code>--config</code> takes a local path, not a URL.</p>
+<div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>"$install_dir/iac-policy-gate" evaluate \
+  --plan "$bundle/plan.json" \
+  --config "$pack/policy-gate.team.yaml" \
+  --profile ownership \
+  --deploy-policy "$pack/examples/team-pack/owner-deploy.rego" \
+  --deploy-context "$RUNNER_TEMP/context.json" \
+  --format json &gt; "$bundle/policy-report.json"</code></pre></div>
+<p>The next step still reads <code>.deployment_decision.action</code> and verifies the plan digest. <code>Allow</code> proceeds through other controls, <code>RequireApproval</code> waits for protected review, and <code>Deny</code> blocks. Errors or missing decisions also block. Any <code>apply</code> consumes the same saved binary plan, not the JSON. The complete workflow below still uses <code>terraform_data</code> and its own demo policy: without an S3 bucket, it does not exercise the <code>owner</code> tag.</p>
+<h2 id="github-actions">Complete GitHub Actions workflow</h2><p>This demo uses only <code>terraform_data</code>, which changes local state. It needs no AWS account and provisions nothing in the cloud. Keep the security group in the Quickstart to see the policy finding; use this example to practice all three routes.</p><figure style="margin:18px 0"><img alt="Validate, save a plan, then export JSON. The Gate sends Allow to apply, RequireApproval to a reviewer, or Deny to a failing job." src="../assets/github-actions-policy-gate-en.svg" width="1060" height="479" style="width:100%;height:auto;border-radius:14px"></figure><h3>Prepare two repositories</h3><ol><li>In the application repo, copy the <a href="https://github.com/iacstack/iac-policy-gate/tree/c5f7a61b9c70f6235e78a41b459be2a45c46326f/examples/github-actions">workflow, Terraform fixture, and instructions</a>. Put <code>policy-gate-demo.yml</code> in <code>.github/workflows/</code> and keep the fixture at <code>examples/github-actions/terraform/</code>.</li><li>Fork the governance repo. In the application repo, configure <code>POLICY_REPOSITORY</code> as <code>owner/repo</code> and <code>POLICY_COMMIT</code> as a full SHA. A second <code>actions/checkout</code> installs the pack at <code>policy-pack/</code>. For private policies, use a read-only credential on that checkout.</li><li>Create the <code>policy-gate-review</code> Environment, configure <strong>Required reviewers</strong>, then add <code>POLICY_GATE_REVIEW_ENABLED=true</code> <strong>only at that environment level</strong>. If your GitHub plan does not support the protection rule, do not treat this path as human approval. <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">GitHub environment setup</a>.</li></ol><p>For a first run without a fork, use <code>POLICY_REPOSITORY=iacstack/iac-policy-gate</code> and tested commit <code>c5f7a61b9c70f6235e78a41b459be2a45c46326f</code>. Then switch to your fork and pin a commit there.</p><h3>Pass the decision to the next job</h3><p>Terraform saves <code>tfplan</code> and exports <code>plan.json</code>. The Gate evaluates <strong>the JSON</strong>. The workflow reads the report, exports <code>action</code> via <code>GITHUB_OUTPUT</code>, and uses <code>needs.plan_policy.outputs.action</code> in the next job's <code>if</code>.</p><div class="code"><div><span>BASH</span><button type="button" class="copy"></button></div><pre><code>action=$(jq -er '
   .deployment_decision.action
   | select(. == "Allow" or . == "RequireApproval" or . == "Deny")
 ' policy-report.json)
