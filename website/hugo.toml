@@ -90,3 +90,7 @@ target = 'static'
 [[module.mounts]]
 source = 'node_modules/jquery/dist/jquery.min.js'
 target = 'static/js/jquery-3.7.1.min.js'
+
+[[module.mounts]]
+source = '../catalog'
+target = 'data/catalog'

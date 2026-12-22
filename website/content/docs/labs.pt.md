@@ -11,8 +11,8 @@ Comece pelo **quickstart**. Não precisa de conta AWS, cluster Kubernetes nem de
 | --- | --- |
 | Avaliar o primeiro plan | [Leia o relatório e os achados](../quickstart/) |
 | Escrever uma política | [Crie uma regra em Rego e um perfil](../policies/) |
-| Validar módulos homologados | [Compare quatro plans sintéticos](../approved-modules/) |
 | Controlar a próxima etapa da esteira | [Experimente Allow, RequireApproval e Deny](../decisions/#test-decisions) |
+| Validar módulos homologados | [Compare quatro plans sintéticos](../approved-modules/) |
 | Integrar a CI | [Use o resultado no GitHub Actions](../pipelines/) |
 
 Para acompanhar a sequência completa e os pré-requisitos, siga a [trilha de aprendizado](../guides/#learning-path).

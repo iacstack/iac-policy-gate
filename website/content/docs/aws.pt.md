@@ -25,4 +25,10 @@ Controles de rede podem detectar portas sensíveis abertas pra qualquer origem q
 
 Consulte o [padrão AWS FSBP](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) para a definição dos controles. O pacote do Gate é uma seleção pré-apply baseada nesse padrão, não a implementação completa do Security Hub.
 
+## Catálogo de controles {#catalog}
+
+Filtre por serviço, ID ou severidade. A cobertura parcial indica que o plan não contém toda a evidência necessária; a ausência de evidência não é aprovação.
+
+{{< fsbp-catalog >}}
+
 <div class="pager"><a href="../pipelines/">← Integração com CI</a></div>

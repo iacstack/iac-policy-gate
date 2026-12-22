@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">IaC Policy Gate: da avaliação à decisão</title><desc id="desc">O plan Terraform ou OpenTofu e as regras versionadas entram no Gate; o relatório e a decisão opcional voltam à esteira, que libera, pede aprovação ou bloqueia.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1928"/><stop offset="1" stop-color="#0a101d"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#162b3a"/><stop offset="1" stop-color="#101b2a"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 8 4-8 4" fill="none" stroke="#83e9da" stroke-width="1.8"/></marker>
+ <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#e9f2ff}.title{font-size:72px;font-weight:750}.subtitle{font-size:34px;fill:#afbed0}.head{font-size:29px;font-weight:750}.small{font-size:23px;fill:#afbed0}.code{font-family:Consolas,monospace;font-size:23px;font-weight:700}.card{fill:url(#panel);stroke:#7cb4d6;stroke-width:3;rx:18}.wire{fill:none;stroke:#83e9da;stroke-width:4;marker-end:url(#arrow)}.icon{fill:none;stroke:#83e9da;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect x="47" y="49" width="9" height="122" rx="4" fill="#65f0ca"/>
+<text x="80" y="113" class="title">IaC Policy Gate</text>
+<text x="80" y="160" class="subtitle">Governança centralizada na esteira que você já usa.</text>
+<g>
+ <rect class="card" x="45" y="257" width="302" height="290"/>
+ <path class="icon" d="M162 300h49l26 26v75h-75zm49 0v26h26m-57 16h38m-38 19h38m-38 19h25"/>
+ <text x="196" y="458" text-anchor="middle" class="head">Plan Terraform /</text><text x="196" y="493" text-anchor="middle" class="head">OpenTofu</text><text x="196" y="526" text-anchor="middle" class="small">JSON antes do apply</text>
+ <path class="wire" d="M359 402h40"/>
+ <rect class="card" x="413" y="257" width="320" height="290" style="stroke:#65f0ca;stroke-width:5"/>
+ <path class="icon" style="stroke:#65f0ca" d="M573 292l49 22v36c0 42-23 67-49 81-26-14-49-39-49-81v-36zM548 351l16 16 32-35"/>
+ <text x="573" y="473" text-anchor="middle" class="head">IaC Policy Gate</text><text x="573" y="511" text-anchor="middle" class="small">Go + OPA embutido</text>
+ <path class="wire" d="M745 402h43"/>
+ <rect class="card" x="802" y="257" width="350" height="290"/>
+ <text x="977" y="303" text-anchor="middle" class="head">Relatório + decisão</text><text x="977" y="332" text-anchor="middle" class="small">Decisão opcional</text>
+ <g><rect x="835" y="350" width="284" height="49" rx="12" fill="#123b32" stroke="#65f0ca"/><text x="977" y="383" text-anchor="middle" class="code" style="fill:#65f0ca">Allow</text><rect x="835" y="410" width="284" height="49" rx="12" fill="#3a3020" stroke="#ffd288"/><text x="977" y="443" text-anchor="middle" class="code" style="fill:#ffd288">RequireApproval</text><rect x="835" y="470" width="284" height="49" rx="12" fill="#422736" stroke="#ffafbc"/><text x="977" y="503" text-anchor="middle" class="code" style="fill:#ffafbc">Deny</text></g>
+ <path class="wire" d="M1164 402h43"/>
+ <rect class="card" x="1221" y="257" width="334" height="290"/>
+ <g class="icon"><circle cx="1310" cy="345" r="22"/><circle cx="1387" cy="345" r="22"/><circle cx="1464" cy="345" r="22"/><path d="M1332 345h33m44 0h33"/></g>
+ <text x="1388" y="442" text-anchor="middle" class="head">Esteira</text><text x="1388" y="482" text-anchor="middle" class="small">Libera · Aguarda · Bloqueia</text>
+ <path class="wire" d="M573 620V560"/>
+ <rect class="card" x="367" y="620" width="412" height="132"/>
+ <path class="icon" d="M398 653h32l16 16v51h-48zm32 0v16h16m-36 12h24m-24 15h24"/>
+ <text x="468" y="680" class="head">Políticas versionadas</text><text x="468" y="719" class="small">Rego · Perfis · Git</text>
+</g>
+<path d="M45 801h1510" stroke="#26384d" stroke-width="2"/>
+<text x="800" y="853" text-anchor="middle" font-size="29" font-weight="600"><tspan style="fill:#65f0ca">O Policy Gate avalia.</tspan><tspan style="fill:#afbed0">   |   </tspan><tspan>A esteira controla o próximo passo.</tspan></text>
+</svg>

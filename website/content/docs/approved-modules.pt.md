@@ -2,7 +2,7 @@
 title: Módulos homologados
 description: Bloqueie uma origem ou versão fora da lista da empresa, antes do apply.
 url: /pt/approved-modules/
-weight: 18
+weight: 16
 ---
 
 [Trilha de aprendizado](../guides/#learning-path) · **Etapa 4/5**

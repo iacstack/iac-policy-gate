@@ -11,8 +11,8 @@ Start with the **quickstart**. No AWS account, Kubernetes cluster, or separate O
 | --- | --- |
 | Evaluate my first plan | [Read the report and its findings](../quickstart/) |
 | Write a policy | [Create a Rego check and a profile](../policies/) |
-| Check approved modules | [Compare four synthetic plans](../approved-modules/) |
 | Control the next pipeline step | [Try Allow, RequireApproval and Deny](../decisions/#test-decisions) |
+| Check approved modules | [Compare four synthetic plans](../approved-modules/) |
 | Integrate CI | [Route the result with GitHub Actions](../pipelines/) |
 
 For the entire sequence and prerequisites, follow the [learning path](../guides/#learning-path).

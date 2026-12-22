@@ -22,7 +22,7 @@ root=Path(sys.argv[1])
 origin="https://policygate.iacstack.io"
 pages={p:Page(p) for p in root.rglob("*.html")}
 errors=[]
-for route in ("", "docs", "labs", "guides", "product", "quickstart", "policies", "decisions", "pipelines", "aws", "approved-modules", "cli", "build"):
+for route in ("", "docs", "labs", "guides", "product", "quickstart", "policies", "decisions", "pipelines", "aws", "approved-modules", "cli", "build", "faq", "troubleshooting", "releases", "iacstack-integration"):
     for prefix in ("", "pt"):
         p=root/prefix/route/"index.html"
         if p not in pages:

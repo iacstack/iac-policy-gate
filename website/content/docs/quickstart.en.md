@@ -9,6 +9,8 @@ weight: 13
 
 **Before you start:** Use Bash and jq. Install the binary once in this step.
 
+**macOS:** the published archives are Linux amd64/arm64 only. Use a Linux container/VM or follow [Build from source](../build/) on a Mac with the Go version in the release’s `go.mod`; there is no official macOS binary in v1.1.0.
+
 ## 1. Fork the repository {#step-1}
 
 Fork [IaC Policy Gate](https://github.com/iacstack/iac-policy-gate) on your Git host. If you use a different host, import a copy of the repository. Check out your fork locally and open a terminal at its root. The checkout already contains the sample plan, profile and rules.

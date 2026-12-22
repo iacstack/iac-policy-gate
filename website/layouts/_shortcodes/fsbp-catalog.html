@@ -1,0 +1,31 @@
+{{- $pt := eq .Page.Site.Language.Lang "pt" -}}
+{{- $catalog := index hugo.Data.catalog "aws-fsbp-v1.0.0" -}}
+<div class="gate-catalog" data-catalog>
+  <div class="catalog-filters d-flex flex-wrap gap-3">
+    <label class="flex-grow-1">{{ cond $pt "Buscar controle ou serviço" "Find control or service" }}
+      <input type="search" class="form-control" data-catalog-query placeholder="EC2, S3, EKS...">
+    </label>
+    <label>{{ cond $pt "Severidade" "Severity" }}
+      <select class="form-select" data-catalog-severity>
+        <option value="">{{ cond $pt "Todas" "All" }}</option>
+        <option value="critical">{{ cond $pt "Crítica" "Critical" }}</option>
+        <option value="high">{{ cond $pt "Alta" "High" }}</option>
+        <option value="medium">{{ cond $pt "Média" "Medium" }}</option>
+      </select>
+    </label>
+  </div>
+  <p class="catalog-count" aria-live="polite"><strong data-catalog-count>{{ len $catalog.controls }}</strong> / {{ len $catalog.controls }} {{ cond $pt "controles" "controls" }}</p>
+  <div class="table-responsive">
+    <table class="table gate-control-table">
+      <thead><tr><th scope="col">{{ cond $pt "Serviço" "Service" }}</th><th scope="col">{{ cond $pt "Controle AWS" "AWS control" }}</th><th scope="col">{{ cond $pt "Severidade" "Severity" }}</th><th scope="col">{{ cond $pt "Cobertura" "Coverage" }}</th></tr></thead>
+      <tbody>
+      {{- range sort $catalog.controls "service" -}}
+        {{- $severity := cond $pt (index (dict "critical" "Crítica" "high" "Alta" "medium" "Média") .severity) (.severity | title) -}}
+        {{- $coverage := cond (eq .coverage "partial") (cond $pt "Evidência parcial" "Partial evidence") (cond $pt "Plan" "Plan check") -}}
+        <tr data-severity="{{ .severity }}"><td>{{ if eq (lower .service) "autoscaling" }}Auto Scaling{{ else }}{{ .service }}{{ end }}</td><td><a href="{{ .source }}">{{ .id }}</a></td><td><span class="gate-severity gate-severity--{{ .severity }}">{{ $severity }}</span></td><td>{{ $coverage }}</td></tr>
+      {{- end -}}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script defer src="{{ "assets/catalog.js" | relURL }}"></script>

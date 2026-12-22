@@ -34,3 +34,9 @@ weight: 11
 ## Reference {#reference}
 
 <div class="cards docs-cards"><a href="../cli/"><span>REFERENCE <i>↗</i></span><h3>CLI reference</h3><p>Commands, parameters, defaults, and exit codes.</p></a><a href="../aws/"><span>REFERENCE <i>↗</i></span><h3>AWS FSBP rule pack</h3><p>Plan checks based on AWS Security Hub Foundational Security Best Practices.</p></a></div>
+
+## Integrations and operations
+
+- [IaC Stack integration](../iacstack-integration/)
+- [Other CI systems](../pipelines/#other-ci)
+- [Troubleshooting](../troubleshooting/)

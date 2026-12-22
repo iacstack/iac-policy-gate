@@ -1,6 +1,6 @@
 # IaC Policy Gate
 
-**Documentation:** [English](https://iacstack.github.io/iac-policy-gate/) · [Português](https://iacstack.github.io/iac-policy-gate/pt/)
+**Documentation:** [English](https://policygate.iacstack.io/) · [Português](https://policygate.iacstack.io/pt/)
 
 **Centralize your infrastructure policies. Evaluate Terraform and OpenTofu plans in the pipelines you already use.**
 
@@ -39,7 +39,7 @@ jq '{recommendation: .advisory.recommendation,
 
 The Gate reads the local YAML at `--config` and selects a named `--profile` from it. Git or your CI checks out any remote policy repo before evaluation. The Gate does not accept a policy-repository URL; without `--config`, it looks for `policy-gate.yaml` in the current working directory.
 
-[Quickstart walkthrough](https://iacstack.github.io/iac-policy-gate/quickstart/) · [CI integration](https://iacstack.github.io/iac-policy-gate/pipelines/) · [Optional local build](https://iacstack.github.io/iac-policy-gate/build/)
+[Quickstart walkthrough](https://policygate.iacstack.io/quickstart/) · [CI integration](https://policygate.iacstack.io/pipelines/) · [Optional local build](https://policygate.iacstack.io/build/)
 
 ## Download a release
 

@@ -9,6 +9,8 @@ weight: 13
 
 **Antes de começar:** Use Bash e jq. A instalação é feita uma vez nesta etapa.
 
+**macOS:** os arquivos publicados são apenas Linux amd64/arm64. Use um container/VM Linux ou siga [Compilar do código-fonte](../build/) no Mac com a versão do Go indicada no `go.mod` da release; não há binário oficial macOS na v1.1.0.
+
 ## 1. Faça um fork do repositório {#step-1}
 
 Faça um fork do [IaC Policy Gate](https://github.com/iacstack/iac-policy-gate) no seu provedor Git. Se estiver usando outro provedor, importe uma cópia do repositório. Faça o checkout do seu fork na máquina e abra um terminal na raiz dele. A cópia já tem o plan de exemplo, o perfil e as regras.
