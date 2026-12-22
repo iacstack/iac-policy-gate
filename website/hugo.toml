@@ -83,3 +83,10 @@ path = 'github.com/google/docsy'
 images = ['assets/social-en.jpg']
 [languages.pt.params]
 images = ['assets/social-pt.jpg']
+
+[[module.mounts]]
+source = 'static'
+target = 'static'
+[[module.mounts]]
+source = 'node_modules/jquery/dist/jquery.min.js'
+target = 'static/js/jquery-3.7.1.min.js'

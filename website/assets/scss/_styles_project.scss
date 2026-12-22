@@ -460,3 +460,12 @@ body { --bg:#0a101d; --panel:#101b2a; --panel2:#132334; --line:#26384d; --bright
 .td-content .code pre {max-height:36rem;white-space:pre;}
 .td-content figure img {background:transparent;max-width:100%;height:auto;}
 }
+@media screen { body.td-home {background:#0a101d;color:#e9f2ff;} }
+.policy-home .flowhead, .policy-home .cards>a>span {font:650 .74rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.105em;text-transform:uppercase;}
+.policy-home .cards>a>span {color:var(--mint);}
+@media(max-width:575.98px){
+  .policy-home {padding-top:0;}
+  .td-navbar .navbar-nav .nav-link {font-size:.79rem;padding-inline:.3rem;white-space:nowrap;}
+  .td-navbar .td-navbar__lang-menu .nav-link {padding-inline:.3rem;}
+  .td-navbar .td-navbar__lang-menu .nav-link::before {display:none;}
+}

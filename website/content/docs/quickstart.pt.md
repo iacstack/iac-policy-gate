@@ -9,11 +9,11 @@ weight: 13
 
 **Antes de começar:** Use Bash e jq. A instalação é feita uma vez nesta etapa.
 
-## 1. Faça um fork do repositório
+## 1. Faça um fork do repositório {#step-1}
 
 Faça um fork do [IaC Policy Gate](https://github.com/iacstack/iac-policy-gate) no seu provedor Git. Se estiver usando outro provedor, importe uma cópia do repositório. Faça o checkout do seu fork na máquina e abra um terminal na raiz dele. A cópia já tem o plan de exemplo, o perfil e as regras.
 
-## 2. Coloque o binário no checkout
+## 2. Coloque o binário no checkout {#step-2}
 
 O fork copia os arquivos do Git; não conte com os downloads da release no fork. Use o [binário oficial da v1.1.0](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0) e deixe-o em `bin/` no seu checkout, sem comitar o executável. No Linux ou WSL, com curl, tar, sha256sum e jq:
 

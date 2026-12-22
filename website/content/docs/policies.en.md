@@ -9,7 +9,7 @@ weight: 14
 
 **Before you start:** Already installed the binary in the Quickstart? Use the same checkout.
 
-## 1. Write the check
+## 1. Write the check {#step-1}
 
 This example reads `input.resource_changes` and requires the `owner` tag on managed S3 buckets. It distinguishes unknown values from failures and ignores pure deletes. Use the structure for your own criteria.
 
@@ -68,7 +68,7 @@ unknown_owner(change) if {
 	object.get(tags, "owner", false) == true
 }</code></pre></div></details>
 
-## 2. Register and select it
+## 2. Register and select it {#step-2}
 
 Save this as `policy-gate.team.yaml` at the root of the v1.1.0 checkout. The query names the Rego package and exported rule. The file path is relative to the config. A policy module here is a reusable group of checks, not a Terraform module.
 
@@ -91,7 +91,7 @@ YAML
 
 Paste the Bash block to create the file. If it already exists, review its contents instead of overwriting it.
 
-## 3. Run the rule
+## 3. Run the rule {#step-3}
 
 ~~~bash
 ./bin/iac-policy-gate evaluate \

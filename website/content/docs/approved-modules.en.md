@@ -11,7 +11,7 @@ weight: 18
 
 From the checkout root, use the v1.1.0 binary and jq. See the [quickstart](../quickstart/) for setup and run both blocks in the same terminal.
 
-## 1. Define what is approved
+## 1. Define what is approved {#step-1}
 
 The profile selects the check. The Rego allowlist accepts only the declared source and version constraint for the fictional Contoso module. The same call name with a different source changes the result. The [deployment Rego](../decisions/) denies a finding or an inconclusive check.
 
@@ -82,7 +82,7 @@ decision := {"action": "Deny", "reason": "An unapproved module source or version
 REGO
 ~~~
 
-## 2. Compare four synthetic plans
+## 2. Compare four synthetic plans {#step-2}
 
 This command only changes configuration data in a local fixture. It does not download modules or run Terraform or apply.
 
@@ -121,7 +121,7 @@ This command only changes configuration data in a local fixture. It does not dow
 )
 ~~~
 
-## 3. Check the output
+## 3. Check the output {#step-3}
 
 -   **approved:** the check passes; the lab policy still returns `RequireApproval`.
 -   **external** and **wrong-version:** `Deny`; the message identifies `module.network` and the rejected source or version.

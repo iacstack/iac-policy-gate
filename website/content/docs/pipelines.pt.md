@@ -9,7 +9,7 @@ weight: 16
 
 **Antes de começar:** Antes de rodar no GitHub, confirme as três decisões localmente. Configure o Environment protegido descrito no exemplo para testar a aprovação.
 
-## 1. Instale o binário no runner
+## 1. Instale o binário no runner {#step-1}
 
 Use o binário Go publicado pra arquitetura do runner. Baixe a versão fixada, confira o checksum e extraia em `./bin` no workspace do job. O runner não precisa de Go pra executar esse binário.
 
@@ -37,7 +37,7 @@ mkdir -p "$bin_dir"
 ./bin/iac-policy-gate --version
 ~~~
 
-## 2. Faça checkout das regras separadamente
+## 2. Faça checkout das regras separadamente {#step-2}
 
 Faça o checkout do seu fork ou repositório de políticas em `./policy-pack`, fixando o commit ou a tag. Use o mecanismo de acesso do seu CI se o repositório for privado. A URL pertence ao checkout Git; cada `evaluate` usa o `--config` local e o `--profile` selecionado. Não é necessário pôr token no comando do Gate.
 
@@ -73,7 +73,7 @@ Com o `plan.json` gerado, este comando usa o perfil de demonstração do outro c
 
 O YAML registra as regras e os perfis. Os caminhos de arquivo Rego são resolvidos em relação ao YAML. Pra usar seu pacote de produção, passe o YAML e o perfil desse pacote; `quickstart` é só o perfil da demonstração. Se o plan e a avaliação estiverem em jobs diferentes, faça novo checkout da mesma revisão ou transfira o pacote internamente, e transfira o plan como artefato privado da execução.
 
-## 3. Gere o plan e trate a decisão
+## 3. Gere o plan e trate a decisão {#step-3}
 
 Gere o plano binário e a representação JSON da mesma execução. Faça checkout do pacote de políticas em uma revisão fixa. Gere o contexto a partir da configuração confiável da esteira, não do texto do PR.
 
@@ -104,7 +104,7 @@ esac
 
 O trecho apenas emite ou bloqueia a ação; ele não executa `apply`. Ligue as saídas a jobs distintos, proteja a aprovação humana e valide os digests do plano original e do artefato JSON antes de aplicar. Se o Gate falhar ou a decisão esperada faltar, não execute o apply.
 
-## 4. Proteja os artefatos
+## 4. Proteja os artefatos {#step-4}
 
 Plano e relatório podem conter dados sensíveis. Restrinja acesso e retenção. O Gate roda localmente e não precisa de credenciais de nuvem pra avaliar um JSON já gerado.
 
@@ -114,7 +114,7 @@ O [IaC Stack](https://iacstack.io/) pode coordenar as execuções; o Policy Gate
 
 Em [Regras e perfis](../policies/), você já avaliou a tag `owner` no perfil `ownership`. Aqui você leva os mesmos arquivos para o runner. Faça o teste local primeiro, sem AWS ou `apply`. Depois, use a mesma regra no workflow do seu projeto.
 
-### 1. O que fica em cada repositório
+### 1. O que fica em cada repositório {#step-1}
 
 ~~~text
 governance/                         # fork
@@ -131,7 +131,7 @@ application/                        # separate repository
 
 <dl><dt><strong><code>policy-gate.team.yaml</code></strong></dt><dd>Registra a regra, a consulta e a severidade. O perfil <code>ownership</code> seleciona a checagem.</dd><dt><strong><code>examples/team-pack/owner.rego</code></strong></dt><dd>Verifica a tag de cada bucket S3 e explica o achado em <code>findings[].message</code>.</dd><dt><strong><code>examples/team-pack/owner-deploy.rego</code></strong></dt><dd>Transforma o relatório e o contexto em uma decisão com motivo. É o único arquivo novo desta etapa.</dd><dt><strong><code>testdata/plan-fail.json</code></strong></dt><dd>É só uma massa de teste. O CI de um projeto real avalia o plano gerado pelo próprio runner.</dd></dl>
 
-### 2. Teste as três decisões no fork
+### 2. Teste as três decisões no fork {#step-2}
 
 Salve o Rego abaixo em `examples/team-pack/owner-deploy.rego`, na raiz do seu fork. O arquivo de configuração vem da etapa anterior. Os caminhos das checagens são relativos ao YAML; a política de deploy é passada separadamente na CLI.
 
@@ -217,7 +217,7 @@ Rode na raiz do fork. O comando isola o bucket do fixture original e cria uma c�
 
 Esse é o comportamento do Rego do exemplo, não um padrão do Policy Gate. Uma tag, sozinha, não torna um plano seguro para produção.
 
-### 3. Use os mesmos arquivos no CI
+### 3. Use os mesmos arquivos no CI {#step-3}
 
 Versione os arquivos no fork. No repositório da aplicação, configure `POLICY_REPOSITORY` com o fork e `POLICY_COMMIT` com o SHA completo do commit. Use o [workflow abaixo](#github-actions) como base: mantenha o segundo checkout em `policy-pack/`, a instalação do binário e o roteamento. Aponte o passo de Terraform para o diretório real da aplicação e gere o contexto a partir do ambiente protegido da esteira, não de um arquivo ou parâmetro controlado pela PR.
 

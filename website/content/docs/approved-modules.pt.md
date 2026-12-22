@@ -11,7 +11,7 @@ weight: 18
 
 Na raiz do checkout, use o binário v1.1.0 e o jq. Se ainda não preparou o ambiente, comece pelos [primeiros passos](../quickstart/). Rode os blocos no mesmo terminal.
 
-## 1. Defina o que é homologado
+## 1. Defina o que é homologado {#step-1}
 
 O profile seleciona a regra. A lista em Rego aprova apenas a origem e a restrição de versão declaradas para o módulo fictício Contoso. Mesmo nome de chamada, origem diferente: o resultado muda. O [Rego de deploy](../decisions/) bloqueia um achado ou uma checagem inconclusiva.
 
@@ -82,7 +82,7 @@ decision := {"action": "Deny", "reason": "An unapproved module source or version
 REGO
 ~~~
 
-## 2. Compare quatro plans sintéticos
+## 2. Compare quatro plans sintéticos {#step-2}
 
 O comando só altera os dados de configuração de uma fixture local. Não baixa módulos nem roda Terraform ou apply.
 
@@ -121,7 +121,7 @@ O comando só altera os dados de configuração de uma fixture local. Não baixa
 )
 ~~~
 
-## 3. Confira a saída
+## 3. Confira a saída {#step-3}
 
 -   **approved:** a checagem passa; a política do lab ainda exige `RequireApproval`.
 -   **external** e **wrong-version:** `Deny`; a mensagem identifica `module.network` e a origem ou versão não aprovada.

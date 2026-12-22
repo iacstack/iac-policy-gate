@@ -9,7 +9,7 @@ weight: 14
 
 **Antes de começar:** Já instalou o binário no Quickstart? Rode os exemplos do mesmo checkout.
 
-## 1. Escreva a checagem
+## 1. Escreva a checagem {#step-1}
 
 O exemplo abaixo lê `input.resource_changes` e exige a tag `owner` em buckets S3 gerenciados. Ele separa valores desconhecidos de falhas e não avalia exclusões puras. Reutilize a estrutura para seus próprios critérios.
 
@@ -68,7 +68,7 @@ unknown_owner(change) if {
 	object.get(tags, "owner", false) == true
 }</code></pre></div></details>
 
-## 2. Registre e selecione
+## 2. Registre e selecione {#step-2}
 
 Salve como `policy-gate.team.yaml` na raiz do checkout da v1.1.0. A consulta liga o pacote Rego à regra exportada e o caminho do arquivo é relativo à configuração. O módulo abaixo é só um grupo reutilizável de checagens; não é um módulo Terraform.
 
@@ -91,7 +91,7 @@ YAML
 
 Cole o bloco Bash para criar o arquivo. Se ele já existir, confira o conteúdo em vez de sobrescrevê-lo.
 
-## 3. Rode a regra
+## 3. Rode a regra {#step-3}
 
 ~~~bash
 ./bin/iac-policy-gate evaluate \
