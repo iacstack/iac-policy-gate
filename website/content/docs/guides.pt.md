@@ -34,3 +34,9 @@ weight: 11
 ## Referências {#reference}
 
 <div class="cards docs-cards"><a href="../cli/"><span>REFERÊNCIAS <i>↗</i></span><h3>Referência da CLI</h3><p>Comandos, parâmetros, valores padrão e códigos de saída.</p></a><a href="../aws/"><span>REFERÊNCIAS <i>↗</i></span><h3>Pacote de regras AWS FSBP</h3><p>Regras de plan baseadas no AWS Security Hub Foundational Security Best Practices.</p></a></div>
+
+## Integrações e operação
+
+- [Integração com IaC Stack](../iacstack-integration/)
+- [Outras esteiras de CI](../pipelines/#other-ci)
+- [Solução de problemas](../troubleshooting/)

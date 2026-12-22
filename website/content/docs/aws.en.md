@@ -25,4 +25,10 @@ Network checks can detect sensitive ports open to any source where the relevant 
 
 See the [AWS FSBP standard](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) for control definitions. The Gate pack is a pre-apply selection based on the standard, not the full Security Hub implementation.
 
+## Control catalog {#catalog}
+
+Filter by service, control ID or severity. Partial evidence means the plan is not sufficient to establish the entire control; missing evidence is not a pass.
+
+{{< fsbp-catalog >}}
+
 <div class="pager"><a href="../pipelines/">← CI integration</a></div>

@@ -2,7 +2,7 @@
 title: Approved modules
 description: Block module sources or versions outside the company allowlist before apply.
 url: /approved-modules/
-weight: 18
+weight: 16
 ---
 
 [Learning path](../guides/#learning-path) · **Step 4/5**

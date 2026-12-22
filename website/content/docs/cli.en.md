@@ -26,6 +26,8 @@ weight: 19
 
 `0` means evaluation completed. It can still return `Deny` or `RequireApproval`. `2` means invalid arguments or an evaluation error. Do not apply if the expected decision is missing or invalid.
 
+The Gate does not return exit code `1` for `Deny`. A pipeline wrapper can return `1` to fail a job after reading the decision; that is the wrapper’s exit code, not the Gate’s.
+
 In JSON, `.findings[].message` explains a finding, and `.deployment_decision.reason` explains a deployment decision. For errors included in the report, read `.error`. CLI usage errors may go to stderr.
 
 See the [quickstart](../quickstart/) or [how to consume output in CI](../pipelines/).

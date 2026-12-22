@@ -19,7 +19,7 @@ Mantenha as regras em Git, escolha quais checagens rodar com um perfil e faça c
 
 ## Arquitetura: do plan à decisão {#architecture}
 
-<figure><img src="../../assets/policy-gate-overview.webp" width="1672" height="941" loading="lazy" alt="O runner entrega o plan JSON e as políticas versionadas ao Gate; o relatório e a decisão opcional retornam à esteira." style="max-width:100%;height:auto"><figcaption>O Gate avalia e explica. A esteira decide como encaminhar o resultado.</figcaption></figure>
+<figure><img src="../../assets/policy-gate-overview.pt.svg" width="1672" height="941" loading="lazy" alt="O runner entrega o plan JSON e as políticas versionadas ao Gate; o relatório e a decisão opcional retornam à esteira." style="max-width:100%;height:auto"><figcaption>O Gate avalia e explica. A esteira decide como encaminhar o resultado.</figcaption></figure>
 
 1.  **Leitor do plan JSON.** Lê o plan exportado com `terraform show -json` ou `tofu show -json`. O binário original do plan fica com a esteira para eventual apply.
 

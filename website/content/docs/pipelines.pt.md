@@ -2,7 +2,7 @@
 title: Encaixe o Gate entre plan e apply
 description: A política fica no Git. A avaliação roda no seu runner. A esteira encaminha o resultado.
 url: /pt/pipelines/
-weight: 16
+weight: 17
 ---
 
 [Trilha de aprendizado](../guides/#learning-path) · **Etapa 5/5**
@@ -114,7 +114,7 @@ O [IaC Stack](https://iacstack.io/) pode coordenar as execuções; o Policy Gate
 
 Em [Regras e perfis](../policies/), você já avaliou a tag `owner` no perfil `ownership`. Aqui você leva os mesmos arquivos para o runner. Faça o teste local primeiro, sem AWS ou `apply`. Depois, use a mesma regra no workflow do seu projeto.
 
-### 1. O que fica em cada repositório {#step-1}
+### 1. O que fica em cada repositório {#fork-step-1}
 
 ~~~text
 governance/                         # fork
@@ -131,7 +131,7 @@ application/                        # separate repository
 
 <dl><dt><strong><code>policy-gate.team.yaml</code></strong></dt><dd>Registra a regra, a consulta e a severidade. O perfil <code>ownership</code> seleciona a checagem.</dd><dt><strong><code>examples/team-pack/owner.rego</code></strong></dt><dd>Verifica a tag de cada bucket S3 e explica o achado em <code>findings[].message</code>.</dd><dt><strong><code>examples/team-pack/owner-deploy.rego</code></strong></dt><dd>Transforma o relatório e o contexto em uma decisão com motivo. É o único arquivo novo desta etapa.</dd><dt><strong><code>testdata/plan-fail.json</code></strong></dt><dd>É só uma massa de teste. O CI de um projeto real avalia o plano gerado pelo próprio runner.</dd></dl>
 
-### 2. Teste as três decisões no fork {#step-2}
+### 2. Teste as três decisões no fork {#fork-step-2}
 
 Salve o Rego abaixo em `examples/team-pack/owner-deploy.rego`, na raiz do seu fork. O arquivo de configuração vem da etapa anterior. Os caminhos das checagens são relativos ao YAML; a política de deploy é passada separadamente na CLI.
 
@@ -217,7 +217,7 @@ Rode na raiz do fork. O comando isola o bucket do fixture original e cria uma c�
 
 Esse é o comportamento do Rego do exemplo, não um padrão do Policy Gate. Uma tag, sozinha, não torna um plano seguro para produção.
 
-### 3. Use os mesmos arquivos no CI {#step-3}
+### 3. Use os mesmos arquivos no CI {#fork-step-3}
 
 Versione os arquivos no fork. No repositório da aplicação, configure `POLICY_REPOSITORY` com o fork e `POLICY_COMMIT` com o SHA completo do commit. Use o [workflow abaixo](#github-actions) como base: mantenha o segundo checkout em `policy-pack/`, a instalação do binário e o roteamento. Aponte o passo de Terraform para o diretório real da aplicação e gere o contexto a partir do ambiente protegido da esteira, não de um arquivo ou parâmetro controlado pela PR.
 
@@ -234,6 +234,37 @@ No passo de avaliação, substitua a chamada de demo por esta. O checkout já fo
 ~~~
 
 O passo seguinte continua lendo `.deployment_decision.action` e conferindo o digest do plano. `Allow` segue pelos demais controles, `RequireApproval` aguarda aprovação protegida e `Deny` bloqueia. Erro ou decisão ausente também bloqueiam. Qualquer `apply` usa o mesmo plano binário salvo, não o JSON. O workflow completo abaixo continua com `terraform_data` e com a política própria da demo: sem um bucket S3, ele não exercita a tag `owner`.
+
+## Outras esteiras de CI {#other-ci}
+
+A CLI independe do provedor de CI. O código `0` indica que a avaliação terminou, inclusive quando retorna `Deny`; não significa autorização para aplicar. O Gate não retorna `1` para Deny.
+
+Use os exemplos em um runner Linux com binário verificado, Bash, jq e sha256sum. Faça checkout de um pacote de políticas aprovado, prepare o contexto confiável e exporte o JSON do plan binário salvo. Baixe [evaluate-decision.sh](../../examples/ci/evaluate-decision.sh) e [route-decision.sh](../../examples/ci/route-decision.sh) para a mesma pasta `ci/`.
+
+O primeiro script confere o digest do plan JSON e imprime somente a decisão válida. O segundo é um wrapper conservador de validação: `0` para Allow, `1` para Deny, `2` para erro ou relatório inválido e `3` para revisão necessária. Esses são códigos do **wrapper**, não da CLI.
+
+### Runner genérico em shell
+
+Rode a partir da raiz do checkout do Policy Gate com os exemplos locais:
+
+~~~bash
+bash ./ci/route-decision.sh testdata/plan-pass.json policy-gate.yaml basic \
+  examples/deployment/deploy.rego examples/deployment/uat-apply.json policy-report.json
+~~~
+
+A mesma validação pode ser usada em GitLab CI, Jenkins, Argo Workflows ou outro runner. Por exemplo, um job GitLab CI (exemplo de sintaxe, não um lab hospedado no GitLab):
+
+```yaml
+policy_check:
+  stage: test
+  script:
+    - bash ./ci/route-decision.sh plan.json ./policy-pack/policy-gate.yaml basic ./policy-pack/deploy.rego deploy-context.json policy-report.json
+  allow_failure: false
+```
+
+O job pressupõe que a etapa anterior disponibiliza esses arquivos, os dois scripts e o binário verificado. Mantenha o plan e relatório privados. O job para de propósito se a decisão exigir aprovação; em uma esteira que suporte aprovação humana, encaminhe a decisão validada a um gate protegido separado. Nenhum dos wrappers executa apply.
+
+[Use o Gate no IaC Stack / Argo Workflows](../iacstack-integration/).
 
 ## Workflow completo no GitHub Actions {#github-actions}
 

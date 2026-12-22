@@ -26,6 +26,8 @@ weight: 19
 
 `0` significa que a avaliação terminou. Ela ainda pode retornar `Deny` ou `RequireApproval`. `2` indica erro de argumentos ou de avaliação. Se não houver uma decisão válida, não rode o apply.
 
+O Gate não usa o código de saída `1` para `Deny`. Um script da sua esteira pode retornar `1` para bloquear o job depois de ler a decisão; esse código é do script, não do Gate.
+
 No JSON, `.findings[].message` explica o achado e `.deployment_decision.reason` explica a decisão. Em erros devolvidos pelo relatório, leia `.error`. Erros de uso da CLI podem sair em stderr.
 
 Veja os [primeiros passos](../quickstart/) ou como [consumir a saída na esteira](../pipelines/).
