@@ -1,0 +1,38 @@
+{{- /* Curated docs navigation. Use page lookups to retain localized URLs and aliases. */ -}}
+{{- $page := .context -}}
+{{- $pt := eq $page.Site.Language.Lang "pt" -}}
+{{- $groups := slice
+  (dict "title" (cond $pt "Comece aqui" "Start here") "items" (slice (dict "path" "/docs/product" "label" (cond $pt "Visão geral" "Overview")) (dict "path" "/docs/quickstart" "label" (cond $pt "Quickstart" "Quickstart")) (dict "path" "/docs/guides" "label" (cond $pt "Trilha de aprendizado" "Learning path"))))
+  (dict "title" (cond $pt "Políticas e CI" "Policies and CI") "items" (slice (dict "path" "/docs/policies" "label" (cond $pt "Regras e perfis" "Rules and profiles")) (dict "path" "/docs/decisions" "label" (cond $pt "Decisões de deploy" "Deployment decisions")) (dict "path" "/docs/pipelines" "label" (cond $pt "Integração com CI" "CI integration")) (dict "path" "/docs/approved-modules" "label" (cond $pt "Módulos homologados" "Approved modules"))))
+  (dict "title" (cond $pt "Referência técnica" "Technical reference") "items" (slice (dict "path" "/docs/aws" "label" (cond $pt "AWS FSBP" "AWS FSBP")) (dict "path" "/docs/cli" "label" (cond $pt "Referência da CLI" "CLI reference")) (dict "path" "/docs/build" "label" (cond $pt "Compilar do código-fonte" "Build from source")))) -}}
+<div id="td-sidebar-menu" class="td-sidebar__inner">
+  <form class="td-sidebar__search d-flex align-items-center">
+    {{ partial "search-input.html" $page }}
+    <button class="btn btn-link td-sidebar__toggle" type="button"
+      data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav"
+      aria-expanded="false" aria-label="{{ cond $pt "Mostrar navegação" "Toggle section navigation" }}"></button>
+  </form>
+  <nav id="td-section-nav" class="td-sidebar-nav collapse" aria-label="{{ cond $pt "Navegação da documentação" "Documentation navigation" }}">
+    {{ if and $page.Site.Params.ui.sidebar_lang_menu (gt (len $page.Site.Home.Translations) 0) }}
+    <div class="td-sidebar-nav__section nav-item d-block d-lg-none">{{ partial "navbar-lang-selector.html" $page }}</div>
+    {{ end }}
+    <ul class="td-sidebar-nav__section pe-md-3 ul-0">
+      {{ range $groups }}
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section mb-3">
+        <span class="fw-bold">{{ .title }}</span>
+        <ul class="list-unstyled ps-2 mt-1">
+          {{ range .items }}
+            {{- $entry := . -}}
+            {{- $target := $page.Site.GetPage $entry.path -}}
+            {{- if not $target }}{{ errorf "Missing docs navigation target %s for %s" $entry.path $page.Site.Language.Lang }}{{ end -}}
+            {{- with $target }}
+              {{- $active := and (eq . $page) (not $entry.fragment) }}
+              <li><a href="{{ .RelPermalink }}{{ $entry.fragment | default "" }}" class="td-sidebar-link td-sidebar-link__page align-left{{ if $active }} active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ $entry.label }}</a></li>
+            {{- end }}
+          {{ end }}
+        </ul>
+      </li>
+      {{ end }}
+    </ul>
+  </nav>
+</div>
