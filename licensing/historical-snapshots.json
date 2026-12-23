@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "tags": [
+    {
+      "tag": "v1.0.0",
+      "commit": "55e1d1c5822331289576fdf64ee2ecf50147b108",
+      "projectLegalPaths": [],
+      "treatment": "Preserve original revision and terms; no tag or artifact relabeling",
+      "observedRootLicense": "NOT_ESTABLISHED"
+    },
+    {
+      "tag": "v1.1.0",
+      "commit": "08850bd29f99559e9c30b859d5949fee2582eebb",
+      "projectLegalPaths": [],
+      "treatment": "Preserve original revision and terms; no tag or artifact relabeling",
+      "observedRootLicense": "NOT_ESTABLISHED"
+    }
+  ]
+}
