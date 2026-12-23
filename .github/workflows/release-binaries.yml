@@ -50,6 +50,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          python3 scripts/check-license.py --release
           go test -mod=readonly ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
@@ -89,7 +90,9 @@ jobs:
             tag_commit=$(gh api "repos/$GH_REPO/commits/$VERSION" --jq .sha)
             [[ "$tag_commit" == "$GITHUB_SHA" ]]
           fi
-          notes="Linux amd64 and arm64 binaries for $VERSION from commit $GITHUB_SHA. Verify SHA256SUMS before extracting. The optional deployment policy evaluates the plan and workflow context; the pipeline still owns approval and apply."
+          notes="Linux amd64 and arm64 binaries for $VERSION from commit $GITHUB_SHA. Verify SHA256SUMS before extracting. The paired source archive contains the exact project source, vendored dependencies and legal notices; see NOTICE for scope. The optional deployment policy evaluates the plan and workflow context; the pipeline still owns approval and apply."
+          source_archive=$(find . -maxdepth 1 -name '*_source.tar.gz' -printf '%f\n')
+          [[ -n "$source_archive" && "$source_archive" != *$'\n'* ]]
           gh release create "$VERSION" \
-            "iac-policy-gate_${VERSION}_linux_amd64.tar.gz" "iac-policy-gate_${VERSION}_linux_arm64.tar.gz" SHA256SUMS \
+            "iac-policy-gate_${VERSION}_linux_amd64.tar.gz" "iac-policy-gate_${VERSION}_linux_arm64.tar.gz" "$source_archive" SHA256SUMS \
             --target "$GITHUB_SHA" --title "IaC Policy Gate $VERSION" --notes "$notes"

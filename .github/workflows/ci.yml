@@ -22,6 +22,8 @@ jobs:
       - name: Unit tests and static checks
         run: |
           test -z "$(gofmt -l cmd internal)"
+          python3 scripts/check-license.py
+          python3 tests/licensing/test_source_inputs.py
           go test -mod=readonly -cover ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
@@ -30,12 +32,20 @@ jobs:
           CGO_ENABLED: '0'
         run: |
           mkdir -p dist
-          go build -mod=readonly -trimpath -o dist/iac-policy-gate ./cmd/iac-policy-gate
+          go build -buildvcs=false -mod=readonly -trimpath -o dist/iac-policy-gate ./cmd/iac-policy-gate
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/smoke.sh
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/aws-fsbp-smoke.sh
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/deployment-smoke.sh
+          bash scripts/collect-licenses.sh dist/legal ./cmd/iac-policy-gate
+          source_archive=$(bash scripts/package-corresponding-source.sh "$PWD/dist" | tail -n 1)
+          test "$(tar -xOf "$source_archive" source/SOURCE_VERSION)" = dev
+          test "$(tar -xOf "$source_archive" source/SOURCE_REVISION)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/source-rebuild"
+          tar -xzf "$source_archive" -C "$RUNNER_TEMP/source-rebuild"
+          (cd "$RUNNER_TEMP/source-rebuild/source"; GOPROXY=off go build -buildvcs=false -mod=vendor -trimpath -ldflags='-X main.version=dev' -o "$RUNNER_TEMP/gate-source-rebuild" ./cmd/iac-policy-gate)
+          test "$("$RUNNER_TEMP/gate-source-rebuild" --version)" = dev
           cd dist
-          sha256sum iac-policy-gate > SHA256SUMS
+          sha256sum iac-policy-gate *_source.tar.gz > SHA256SUMS
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         with:

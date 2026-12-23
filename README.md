@@ -108,3 +108,7 @@ Keep the policy pack at a pinned Git revision. CI prepares that checkout and poi
 - [Optional YAML advisory](docs/decision-policy.md)
 - [Roadmap and coverage boundaries](docs/roadmap.md). The AWS Foundations pack is available; an approved-module allowlist is a team-owned use case, not a stock rule in this release.
 - [CI validation](.github/workflows/ci.yml): `go test ./...` plus local smoke scripts for the evaluator, AWS pack and deployment routing.
+
+## License
+
+Project-authored source in this revision is licensed under [AGPL-3.0-only](LICENSE). This does not assign a license retroactively to earlier Gate tags/binaries. Upstream components and marked adaptations retain their licenses. See [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing scope/source distribution](docs/licensing.md).
