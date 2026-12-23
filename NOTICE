@@ -1,10 +1,17 @@
 IaC Policy Gate
 Copyright 2026 The IaC Policy Gate contributors
 
-SPDX-License-Identifier: AGPL-3.0-only
-License-transition notice: 22 December 2026. This revision changes project-owned licensing and distribution metadata; historical copies and third-party terms are preserved.
-Project-authored code and documentation in this source revision are offered under the GNU Affero General Public License, version 3 ONLY. The complete unmodified license is in LICENSE. The standard license's illustrative "or later" example does not change this project's version-3-only choice.
+SPDX-License-Identifier: Apache-2.0
+Project-authored source and documentation in this revision are licensed under
+the Apache License, Version 2.0. The complete unmodified text is in LICENSE.
+This notice adds no license terms. Identified upstream works and adaptations
+retain their notices and licenses; see THIRD_PARTY_NOTICES.md and LICENSES/.
 
-Third-party works, marked upstream adaptations and historical artifacts retain their own terms; they are not relicensed by this notice. See THIRD_PARTY_NOTICES.md, LICENSES/ and docs/licensing.md. No additional license clause is imposed here.
+License transition: 23 December 2026. The current Apache-2.0 offer does not
+revoke earlier AGPL-3.0-only grants or other grants for existing copies, and
+does not rewrite published tags, release assets or history.
 
-No project LICENSE or NOTICE was found in the audited Gate tags v1.0.0/v1.1.0 or their visible history. This notice does not assign an earlier license to those artifacts or relabel their binaries. Distribution of a historical Gate binary requires its own established permission; do not infer AGPL from this later source revision.
+No project LICENSE/NOTICE was found in the audited Gate tags v1.0.0/v1.1.0.
+This notice does not establish the original terms of their binary archives
+or retroactively label them Apache-2.0. Redistribution of those artifacts
+requires its own established permission and applicable upstream notices.

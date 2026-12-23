@@ -1,33 +1,22 @@
-# AGPL-3.0-only migration matrix
+# Apache-2.0 transition matrix
 
-This proposal changes current project-owned source/documentation prospectively. It does not rewrite tags or revoke earlier grants. See [scope and review limits](../docs/licensing.md).
+Current project-owned source/documentation is offered under Apache-2.0. Prior AGPL grants and upstream terms remain valid. No tags, binaries or historical downloads are rewritten.
 
-| Area | Proposed treatment | Evidence or remaining condition |
+| Area | Change | Preserved boundary / remaining condition |
 | --- | --- | --- |
-| Own source and docs | Official FSF text, explicit AGPL-3.0-only project choice | Root LICENSE/NOTICE; README, contributing and localized legal pages |
-| Third-party code and notices | Retain original terms and module-relative notices | LICENSES/, THIRD_PARTY_NOTICES.md, linked-module and frontend inventories |
-| Historical refs and downloads | Preserve bytes and original grants; no retroactive relabeling | historical-snapshots.json; preserved-file hashes |
-| Future Go binaries | Pair legal files with exact committed source, vendor and full upstream module archives | Source revision/version/toolchain, archive checksums, offline rebuild |
-| Build inputs | Reject tracked changes and untracked/ignored source inputs | check-source-inputs.py; isolated regression test |
-| Future releases | Refuse publication until artifact-specific review is resolved and bound to inputs | release-review.json remains **blocked** |
-| Runtime and compatibility | No Go/API/CRD/policy behavior change or new runtime enforcement | Functional source and dependency versions preserved |
-| Sites and metadata | Update own license and retain upstream asset scope | Strict bilingual Hugo builds and localized footer/legal links |
+| Root LICENSE / NOTICE | Official unchanged Apache-2.0 text and current project scope | Previous AGPL source revision recorded; old Gate tag terms remain NOT_ESTABLISHED |
+| Own script SPDX / README / contributing | Apache-2.0 current-source metadata | Go, policies, fixtures and dependencies unchanged |
+| Site EN/PT / FAQ / npm metadata | Current source Apache-2.0 and practical section-4 guidance | Existing paths, UI and upstream license fields preserved |
+| Third-party notices | Current project scope corrected | All module/theme notice bytes and original terms preserved |
+| Own source archive | Retained as provenance/reproducibility policy | No blanket Apache requirement to publish own source; actual upstream obligations still apply |
+| Legal checks | Official Apache hash/project identity | Blocked rights/notice/redistribution review and reviewed-input digest remain mandatory |
+| CI artifact transport | Upload binaries only after authoritative distribution approval | Tests still run; blocked assets stay on ephemeral runner, without a persistence promise |
+| Release publication | Existing authoritative release check retained | No new tag, release, OCI publisher, permission or security exception |
 
-## Reproduction
+The removed public-Corresponding-Source review item was specific to the prior project's AGPL terms. Its removal is an explicit scope correction, not approval of upstream redistribution or a statement that every dependency is Apache. The maintainer has explicitly authorized the current own-source Apache choice; known third-party exclusions are retained. Current review remains blocked on the actual final binary archive and generated site notice/redistribution review, not a generic unanswered choice of project license. Visible sole-author metadata is supporting provenance, not a legal audit of external works.
 
-Run normal legal checks and the isolated boundary regression with:
+## Validation
 
-```sh
-python3 scripts/check-license.py
-python3 tests/licensing/test_source_inputs.py
-```
+Run `python3 scripts/check-license.py`, `python3 tests/licensing/test_source_inputs.py`, and `python3 tests/licensing/test_license_scope.py`. The release check must remain blocked against the actual review record. Build Hugo EN/PT and check local links. CI retains normal Go/vet/functional smoke and release package checks; metadata-only local validation does not claim a new binary or native arm64 test.
 
-On a clean committed checkout with the pinned Go toolchain and required public module archives cached:
-
-```sh
-bash scripts/package-corresponding-source.sh /absolute/fresh/output v0.0.0
-```
-
-Inspect SOURCE_REVISION, SOURCE_VERSION, SOURCE_TOOLCHAIN and SOURCE_BUILD_NOTES inside the archive. Extract it into a fresh directory and follow its project-specific build command with GOPROXY=off. The test version v0.0.0 is local packaging evidence, not a release or tag. Binary architecture checks do not imply native arm64 execution.
-
-Technical validation does not resolve ownership of external works, complete base-image/frontend distribution obligations, business-specific BUSL conditions, or the actual public source-delivery method. Those remain explicit release blockers. Neither the project SPDX identifier nor an inventory is a complete legal audit.
+Historical Gate permission: a future rightsholder grant must identify the exact tag/source/archive hashes and their owned scope, preserving upstream conditions. It must not pretend a license was present in the original tag.

@@ -29,9 +29,9 @@ A v1.1.0 oferece Linux amd64/arm64. No Windows, use WSL; no macOS, use um ambien
 
 Sim. Registre suas regras Rego e selecione-as em um perfil. Veja [Regras e perfis](../policies/) ou rode os [primeiros passos](../quickstart/).
 
-## Podemos usar o Gate internamente com a AGPL? {#license-faq}
+## Podemos usar o Gate internamente com Apache-2.0? {#license-faq}
 
-O código-fonte próprio atual usa AGPL-3.0-only. O uso comercial é permitido; executar uma CLI independente e sem modificações não exige, por si só, publicar os módulos de Terraform ou o código da esteira. Confira os termos da release utilizada, as obrigações de distribuição e a política da empresa. Veja as [perguntas práticas sobre a licença](../legal/#license-faq).
+O código-fonte próprio atual usa Apache-2.0. O uso comercial é permitido; executar uma CLI independente e sem modificações não exige, por si só, publicar os módulos de Terraform ou o código da esteira. Confira os termos da release utilizada, as obrigações de distribuição e a política da empresa. Veja as [perguntas práticas sobre a licença](../legal/#license-faq).
 
 ## Compare as abordagens {#compare-approaches}
 

@@ -24,6 +24,7 @@ jobs:
           test -z "$(gofmt -l cmd internal)"
           python3 scripts/check-license.py
           python3 tests/licensing/test_source_inputs.py
+          python3 tests/licensing/test_license_scope.py
           go test -mod=readonly -cover ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
@@ -46,8 +47,21 @@ jobs:
           test "$("$RUNNER_TEMP/gate-source-rebuild" --version)" = dev
           cd dist
           sha256sum iac-policy-gate *_source.tar.gz > SHA256SUMS
+      - name: Check approval before public binary artifact upload
+        id: distribution
+        run: |
+          artifact_exit=0
+          python3 scripts/check-license.py --artifact-upload-check || artifact_exit=$?
+          case "$artifact_exit" in
+            0) printf 'allowed=true\n' >> "$GITHUB_OUTPUT" ;;
+            3)
+              printf 'allowed=false\n' >> "$GITHUB_OUTPUT"
+              echo 'Public binary artifact skipped: distribution review is not approved for these inputs.'
+              ;;
+            *) exit "$artifact_exit" ;;
+          esac
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.distribution.outputs.allowed == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         with:
           name: iac-policy-gate-linux-amd64
           path: dist/

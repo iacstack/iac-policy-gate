@@ -29,9 +29,9 @@ The v1.1.0 downloads are Linux amd64/arm64. Windows can use WSL; on macOS use a 
 
 Yes. Register your Rego rules and select them in a profile. See [Rules and profiles](../policies/) or the [local quickstart](../quickstart/).
 
-## Can we use the Gate internally under AGPL? {#license-faq}
+## Can we use the Gate internally under Apache-2.0? {#license-faq}
 
-The current project-owned source is AGPL-3.0-only. Commercial use is allowed; running an unchanged independent CLI does not by itself require publishing your Terraform modules or pipeline code. Check the actual release's terms, distribution obligations and your company's policy. See the [practical license FAQ](../legal/#license-faq).
+The current project-owned source is Apache-2.0. Commercial use is allowed; running an unchanged independent CLI does not by itself require publishing your Terraform modules or pipeline code. Check the actual release's terms, distribution obligations and your company's policy. See the [practical license FAQ](../legal/#license-faq).
 
 ## Compare approaches {#compare-approaches}
 

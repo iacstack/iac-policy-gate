@@ -4,21 +4,22 @@ url: /pt/legal/
 weight: 100
 ---
 
-O material próprio desta revisão de IaC Policy Gate usa **AGPL-3.0-only**: GNU Affero GPL, somente a versão 3. O texto oficial permanece integral em inglês. Dependências, adaptações identificadas e artefatos históricos conservam seus termos; esta mudança não revoga concessões anteriores nem altera releases antigas.
+O material próprio desta revisão de IaC Policy Gate usa a **Apache License 2.0** (**Apache-2.0**). O texto oficial permanece integral em inglês. Os componentes de terceiros conservam suas licenças; concessões anteriores e artefatos publicados são preservados.
 
-Consulte [LICENSE](https://github.com/iacstack/iac-policy-gate/blob/main/LICENSE), [avisos de terceiros](https://github.com/iacstack/iac-policy-gate/blob/main/THIRD_PARTY_NOTICES.md) e o [escopo e distribuição de código-fonte](https://github.com/iacstack/iac-policy-gate/blob/main/docs/licensing.md). Uma nova distribuição deve acompanhar os avisos e a fonte correspondente exata, incluindo os scripts necessários. Para versões modificadas com interação remota, observe a oferta de fonte prevista na seção 13. Não há mecanismo novo de enforcement no produto.
+Consulte [LICENSE](https://github.com/iacstack/iac-policy-gate/blob/main/LICENSE), [avisos de terceiros](https://github.com/iacstack/iac-policy-gate/blob/main/THIRD_PARTY_NOTICES.md) e o [escopo da licença](https://github.com/iacstack/iac-policy-gate/blob/main/docs/licensing.md). A publicação continua dependendo da revisão real dos direitos e avisos do artefato. Esta mudança no código atual não estabelece a licença dos binários antigos do Gate cujos termos originais não foram registrados.
 
-A análise técnica de proveniência e empacotamento não é uma auditoria jurídica completa. A publicação de novas distribuições permanece bloqueada enquanto a revisão específica do artefato tiver pendências. A licença desta revisão não deve ser atribuída automaticamente a binários ou exemplos antigos; veja o registro histórico no guia técnico.
+## Perguntas práticas sobre Apache-2.0 {#license-faq}
 
-## Perguntas práticas sobre a AGPL {#license-faq}
+**Minha empresa pode usar internamente ou comercialmente?**
 
-**Minha empresa pode usar a ferramenta internamente, inclusive para fins comerciais?**  
-Sim, a AGPL permite uso comercial. Executar um programa independente e sem modificações na CI ou no cluster não exige, por si só, publicar seus módulos de infraestrutura, playbooks Ansible, código de aplicações, segredos ou state. Confira a licença da revisão ou do artefato que vai usar e a política de open source da sua empresa.
+Sim. A Apache-2.0 permite uso comercial nos seus termos. Executar esta CLI separada não exige publicar seus módulos de Terraform, esteiras, segredos ou state. Confira a política da empresa e os avisos do artefato exato.
 
-**E se modificarmos a ferramenta ou distribuirmos um binário?**  
-A distribuição e redistribuição têm as obrigações das seções 4 a 6, inclusive disponibilizar o código-fonte correspondente ao código objeto coberto. Pela seção 13, uma versão modificada que permite interação remota em rede deve oferecer gratuitamente o código-fonte correspondente aos usuários que interagem com ela. A combinação ou integração de código precisa de avaliação caso a caso; rodar uma ferramenta separada não equivale a incorporar seu código.
+**E se modificarmos a ferramenta ou distribuirmos um binário?**
 
-**A AGPL impede um serviço pago ou um fork?**  
-Não. Ela preserva as liberdades de usar, modificar, redistribuir e vender o software nos termos aplicáveis. A cláusula de rede busca manter disponíveis aos usuários as melhorias das versões modificadas cobertas e acessadas por rede. A licença não é uma licença de marca nem proíbe serviços concorrentes.
+Siga a seção 4: forneça a licença, identifique os arquivos modificados e preserve os avisos aplicáveis e as atribuições de NOTICE. A Apache-2.0 não exige, de forma geral, publicar o código próprio deste projeto ao distribuir binários. O projeto mantém a fonte pareada para reprodução; as dependências conservam suas próprias condições.
 
-Esta é uma orientação prática, não um parecer jurídico nem uma garantia de aprovação pela empresa. Consulte o [texto oficial da AGPL](https://www.gnu.org/licenses/agpl-3.0.html) e os avisos da release que pretende utilizar.
+**Podemos oferecer um serviço pago ou um fork?**
+
+Sim, nos termos da licença. A Apache-2.0 não tem cláusula de disponibilização de fonte por uso em rede e não concede direitos de marca. Grants AGPL anteriores continuam válidos para as cópias recebidas nesses termos; binários antigos de tags sem licença registrada exigem análise separada.
+
+Estas são orientações práticas. Valem o [texto oficial da Apache](https://www.apache.org/licenses/LICENSE-2.0) e os avisos da fonte ou artefato exato utilizado.

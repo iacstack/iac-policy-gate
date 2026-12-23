@@ -1,6 +1,6 @@
 # Third-party licenses and distribution
 
-The AGPL-3.0-only choice covers IaC Policy Gate's own material in this source revision. It does not relicense dependencies, upstream adaptations, engines, OS packages or historical copies. Preserve their exact notices and terms. The complete AGPL text and project choice are separate from upstream licenses.
+The Apache-2.0 choice covers IaC Policy Gate's own material in this source revision. It does not relicense dependencies, upstream adaptations, engines, OS packages or historical copies. Preserve their exact notices and terms. The complete Apache text and project choice are separate from upstream licenses.
 
 | Component / distribution | Treatment |
 | --- | --- |
@@ -14,6 +14,6 @@ The AGPL-3.0-only choice covers IaC Policy Gate's own material in this source re
 
 The CLI embeds OPA; this is different from a pipeline invoking an independent CLI. The latter fact alone is not a blanket conclusion about every integration. The project source license does not automatically license pre-migration Gate binaries.
 
-Future binary/OCI/Helm distributions need the appropriate legal files and access to the exact Corresponding Source, including relevant build/install scripts and linked source. The source packager vendors the pinned Go dependency source and preserves nested notices. An SPDX label, SBOM, source URL or LICENSE file alone is not proof of complete compliance.
+Future distributions need the applicable license files and notices. Apache-2.0 does not require publishing the project-owned source for binary distribution; any upstream source-delivery obligations remain component-specific. The project retains its paired source archive as a reproducibility policy. The source packager vendors the pinned Go dependency source and preserves nested notices. An SPDX label, SBOM, source URL or LICENSE file alone is not proof of complete compliance.
 
-The licensing migration is under maintainer review. See licensing/release-review.json: release publication is blocked while rights, third-party redistribution, component notice coverage or public Corresponding Source availability is unresolved. The review is technical and bounded, not a complete legal audit.
+The licensing migration is under maintainer review. See licensing/release-review.json: release publication is blocked while rights, third-party redistribution, component notice coverage or applicable component obligations are unresolved. The review is technical and bounded, not a complete legal audit.

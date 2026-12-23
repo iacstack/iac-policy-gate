@@ -1,11 +1,10 @@
 {
   "schema": 1,
-  "projectLicense": "AGPL-3.0-only",
+  "projectLicense": "Apache-2.0",
   "status": "blocked",
   "unresolved": [
-    "Maintainer review of the recorded ownership/provenance and external-file exclusions",
-    "Artifact-specific full third-party/base-image/frontend notice and redistribution review",
-    "Public paired Corresponding Source availability for every future non-source distribution"
+    "Final Gate binary archive: verify actual linked-module and Go-runtime notices and applicable redistribution terms",
+    "Final generated site: review actual shipped theme, frontend and font notices and applicable redistribution terms"
   ],
   "preservedFiles": {
     "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",

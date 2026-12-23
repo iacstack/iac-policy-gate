@@ -111,4 +111,4 @@ Keep the policy pack at a pinned Git revision. CI prepares that checkout and poi
 
 ## License
 
-Project-authored source in this revision is licensed under [AGPL-3.0-only](LICENSE). This does not assign a license retroactively to earlier Gate tags/binaries. Upstream components and marked adaptations retain their licenses. See [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing scope/source distribution](docs/licensing.md).
+Project-authored source in this revision is licensed under [Apache-2.0](LICENSE). Earlier AGPL source grants remain valid. This does not assign a license retroactively to earlier Gate tags/binaries. Upstream components and marked adaptations retain their licenses. See [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and [licensing scope/source distribution](docs/licensing.md).
