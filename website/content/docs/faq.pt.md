@@ -28,3 +28,18 @@ A v1.1.0 oferece Linux amd64/arm64. No Windows, use WSL; no macOS, use um ambien
 ## Posso escrever minhas regras?
 
 Sim. Registre suas regras Rego e selecione-as em um perfil. Veja [Regras e perfis](../policies/) ou rode os [primeiros passos](../quickstart/).
+
+## Podemos usar o Gate internamente com a AGPL? {#license-faq}
+
+O código-fonte próprio atual usa AGPL-3.0-only. O uso comercial é permitido; executar uma CLI independente e sem modificações não exige, por si só, publicar os módulos de Terraform ou o código da esteira. Confira os termos da release utilizada, as obrigações de distribuição e a política da empresa. Veja as [perguntas práticas sobre a licença](../legal/#license-faq).
+
+## Compare as abordagens {#compare-approaches}
+
+| Abordagem | Quando considerar |
+| --- | --- |
+| [Checkov](https://www.checkov.io/7.Scan%20Examples/Terraform%20Plan%20Scanning.html) | Buscar configurações inadequadas no código IaC e nos plans de Terraform com seu conjunto de checagens. |
+| [Trivy](https://trivy.dev/docs/latest/guide/coverage/iac/terraform/) | Avaliar configurações e plans de Terraform dentro de uma esteira mais ampla de segurança. |
+| [OPA diretamente](https://www.openpolicyagent.org/docs/terraform) | Construir o contrato de avaliação e decisão com Rego e um motor de políticas de uso geral. |
+| **IaC Policy Gate** | Avaliar o plan com catálogo de regras Rego versionado e perfis, checar módulos homologados e devolver relatório estruturado e decisão de deploy opcional para a esteira. |
+
+Essas ferramentas podem coexistir. O Gate incorpora OPA, mas não substitui scanners gerais de segurança nem a conformidade dos recursos em execução na nuvem. Não executa o Terraform apply nem concede aprovação. A [integração com IaC Stack](../iacstack-integration/) é opcional.
