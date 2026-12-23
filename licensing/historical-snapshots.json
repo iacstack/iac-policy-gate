@@ -15,5 +15,13 @@
       "treatment": "Preserve original revision and terms; no tag or artifact relabeling",
       "observedRootLicense": "NOT_ESTABLISHED"
     }
+  ],
+  "sourceRevisions": [
+    {
+      "commit": "78d081edbec9d8fb5855cf6d307c714c4225139a",
+      "projectLicense": "AGPL-3.0-only",
+      "licenseSHA256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "treatment": "Earlier source grant remains valid; no published tag or binary is relabeled by the current Apache offer"
+    }
   ]
 }

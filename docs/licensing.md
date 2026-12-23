@@ -1,47 +1,39 @@
 # Licensing scope and future distribution
 
-## Project choice
+## Current project choice
 
-IaC Policy Gate's own source and documentation in this revision are offered under **GNU Affero General Public License version 3 only**, SPDX **AGPL-3.0-only**. [LICENSE](../LICENSE) is the complete, unmodified FSF text; [NOTICE](../NOTICE) states the project's version-only choice. No new restriction, exception or license clause is added. Marked upstream material keeps its original terms.
+Project-authored source and documentation in this revision use **Apache License 2.0**, SPDX **Apache-2.0**. [LICENSE](../LICENSE) is the complete, unmodified Apache text; [NOTICE](../NOTICE) identifies the project and scope. No extra restriction or license clause is added. Dependencies and identified upstream adaptations retain their actual terms.
 
-This is a prospective source change. Existing grants for third-party Apache-2.0 material are not revoked, and previously published tags, binaries, images, charts and release notes are not rewritten. Review the actual notices in each historical revision rather than inferring its license from today's repository. [Historical paths and refs](../licensing/historical-snapshots.json) record the audit scope.
+This is a prospective offer for the current revision. Earlier AGPL-3.0-only grants remain valid for copies received under those terms, and third-party Apache/MIT/BSD and other grants are preserved. No tags, old release notes, binaries or downloads are rewritten. The [historical record](../licensing/historical-snapshots.json) distinguishes earlier licensed source from tags whose project terms were not established.
 
-The audited Gate tags v1.0.0 and v1.1.0 and their visible history did not contain a project LICENSE/NOTICE or an explicit project license claim. This migration does not invent a prior Apache license, alter a tag, or label historical binaries AGPL. A future release needs explicit current legal files and Corresponding Source. The Docsy-derived `website/layouts/_partials/head.html` remains Apache-2.0 and is identified in its header.
+The audited Gate tags v1.0.0 and v1.1.0 did not contain a project LICENSE/NOTICE or explicit project license claim. Do not infer an Apache license for those binary archives from today's source. A maintainer can establish a new permission for material they own, but its exact artifact/source identity and scope must be recorded separately; this migration does not presume rights to third-party material. The Docsy-derived `website/layouts/_partials/head.html` remains Apache-2.0 under its existing upstream notice.
 
-## Ownership and technical audit
+## Ownership and third-party review
 
-Visible Git history identifies a single author account, but authorship metadata alone is not proof of every ownership right. The maintainer must review provenance before distribution.
+The maintainer selected Apache-2.0 for project-owned material. Visible Git authorship is provenance evidence, not proof of every right. Preserve external-file exclusions and obtain any permission needed for copied or adapted material. This is a bounded engineering record, not a complete legal audit or a guarantee about a particular distribution.
 
-The migration reviews tracked headers/notices, authors/coauthor trailers, source imports and upstream adaptations, pinned modules and packaging paths. It is a bounded technical/provenance review, not a complete legal audit or an assurance about an operator's business model. External source, benchmark prose, logos, fonts, base packages and dependencies are not relicensed merely by inclusion. Referenced facts or standards are not a certification.
+The [linked module inventory](../licensing/go-modules.json) identifies 22 linked Go modules and the hashes of their root and nested notices, including embedded OPA. `licenseConcluded: NOASSERTION` is not a legal conclusion. [Frontend metadata](../licensing/frontend-components.json) separates locked build inputs from shipped assets. Preserve the actual Go toolchain notices and all applicable module/theme/font/library notices. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-The [linked module evidence](../licensing/go-modules.json) contains **22 actual linked Go modules**, their versions and root/nested legal-file hashes. `licenseConcluded: NOASSERTION` deliberately does not convert that evidence into an unsupported legal conclusion. [Frontend metadata](../licensing/frontend-components.json) lists locked build inputs separately from actual shipped assets. The [third-party notice](../THIRD_PARTY_NOTICES.md) explains composition and remaining review items.
+## What Apache-2.0 requires and what this project packages
 
-## Corresponding Source and notices
+Apache-2.0 permits commercial use and distribution subject to its terms. Section 4 covers the license copy, prominent notices of modified files, relevant notices in distributed source, and applicable NOTICE attribution. It does not impose a general requirement to publish the project's own source when distributing its binary, and it has no AGPL-style network-source provision. Upstream components may have their own requirements; do not replace their licenses with the project SPDX identifier.
 
-For future covered binary/OCI distributions, provide the exact Corresponding Source through a license-compliant method. Include the preferred source form, relevant interface/build/install scripts and linked source needed to build or modify the work; retain third-party notices and rights. The standard's exact terms govern; a generic source URL or SBOM alone is insufficient.
+The project keeps a **paired source archive as a reproducibility and provenance policy**, rather than claiming it is an Apache-2.0 source-publication requirement. `scripts/collect-licenses.sh` preserves project, Go and nested module notices. The legacy-named `scripts/package-corresponding-source.sh OUTPUT_DIR [VERSION]` packages the exact committed project source, vendor, complete linked-module ZIPs, notices and SOURCE_REVISION/SOURCE_VERSION/SOURCE_TOOLCHAIN/SOURCE_BUILD_NOTES. The filename is retained for existing tooling. Follow the project-specific offline build instructions and verify the archive before claiming a successful rebuild. This archive does not relicense dependencies or establish complete artifact-specific compliance by itself.
 
-`scripts/collect-licenses.sh LEGAL_DIR MAIN_PACKAGE...` preserves own files, Go notices and **nested** legal files from actual linked modules, with module-relative paths. `scripts/package-corresponding-source.sh OUTPUT_DIR [VERSION]` requires Git, Python 3, Go and a clean committed snapshot and packages its source, vendored Go dependencies, legal files and build metadata. The source guard rejects tracked changes, normal untracked files and ignored files inside build/source input roots; generated output such as `dist/` and installed `website/node_modules/` may remain outside those roots. The version is recorded in `SOURCE_VERSION` (default `dev`); binary packaging passes its exact version. Use the recorded revision/toolchain and documented main packages with `go build -mod=vendor`; the recorded build commands disable automatic VCS stamping so an extracted tree cannot inherit an unrelated parent repository identity. Independently validate the extracted archive before making a source-availability claim. Unmodified general-purpose build tools and system libraries are treated according to the license, not relabeled.
+Future Gate binary archives preserve their top-level executable, LICENSE, NOTICE, THIRD_PARTY_NOTICES.md, LICENSES/, third-party notices and module/toolchain metadata. The source archive remains listed in SHA256SUMS. Existing binary names, CLI contracts and release controls are unchanged. No official Gate OCI image or chart publisher is introduced by this change.
 
-The publisher must make the paired source accessible when the corresponding non-source artifact is conveyed, with clear directions next to the download, and maintain that availability as required. Unpublished CI artifacts or a draft release do not automatically establish a suitable public source offer. Preserve upstream terms for separate engines and OS packages as well.
+## Review and publication controls
 
-## Modified network versions
+`python3 scripts/check-license.py` checks official Apache text, scope, inventory freshness and preserved notices. `--release` continues to refuse publication while real rights/attribution/redistribution review is blocked or unresolved; approval must bind current tracked inputs through `reviewedInputsSHA256`. Choosing Apache-2.0 does not approve an artifact. The AGPL-only blanket public Corresponding Source condition is removed from the review record because it no longer applies to current project-owned Apache source; component-specific obligations remain within the third-party review.
 
-AGPL section 13 governs a modified version supporting remote network interaction: the operator must prominently offer its Corresponding Source to those interacting users, at no charge. Document the actual deployed revision/modifications and provide that offer in the relevant user-facing surface. Merely invoking an independent CLI or publishing a label is not a blanket conclusion about a combined service. No runtime enforcement or new product behavior is introduced by this migration.
+CI can build and test on its ephemeral runner while publication is blocked. Its binary artifact upload uses `--artifact-upload-check`: only valid policy refusal returns reserved exit 3 and skips upload; malformed JSON, corrupt notices/source inputs or unexpected errors fail CI. Approval is checked with the same current-input binding as `--release`, which remains nonzero for blocked publication. The upload runs only on approval; this does not guarantee private retention after runner destruction. The release workflow still requires that check before packaging/publication. No permissions, security gates or release triggers are broadened.
 
-## Review before release
-
-`scripts/check-license.py` checks the text, scope and preserved files. `--release` refuses publication while `licensing/release-review.json` remains blocked or has unresolved items. Resolve ownership/exclusions, linked and aggregated component conditions, actual base/frontend notice coverage, and public paired-source availability before maintainer approval. Existing security, qualification and publication gates continue; do not bypass them or retrofit old release artifacts.
-
-Questions requiring a concrete maintainer/legal decision include the exact business/use case of a BUSL executable, whether a particular integration is an aggregate or combined work, complete sources/notices for the actual artifact, and any rights not established by provenance evidence. These are not resolved by choosing an SPDX string.
+Historical Gate archive permission remains separate from current-source licensing. Before redistributing an old archive, record the exact tag/commit, archive and binary hashes, the grant from the actual rightsholder for their material, and preserved third-party notices. A new current-source license, checksum match or successful functional test is not that historical permission.
 
 ## Primary references
 
-- [Official AGPLv3 text](https://www.gnu.org/licenses/agpl-3.0.html), especially sections 1, 4–6, 13–14.
-- [SPDX AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html): version 3 only versus or-later.
-- [Apache compatibility explanation](https://www.apache.org/licenses/GPL-compatibility.html): preserve upstream terms rather than claiming upstream ownership.
-- [Mozilla MPL 2.0 FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/): file-level obligations and relevant combination conditions.
-- [HashiCorp licensing FAQ](https://www.hashicorp.com/en/license-faq) and the exact pinned BUSL text when Terraform is aggregated.
+- [Official Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), especially sections 2-4 and 6.
+- [SPDX Apache-2.0](https://spdx.org/licenses/Apache-2.0.html).
+- [Apache license FAQ](https://www.apache.org/foundation/license-faq.html).
 
-Release approval must also record the current output of `python3 scripts/check-license.py --review-input-digest` in `reviewedInputsSHA256`. The digest covers tracked source, legal and build inputs, excluding the review record itself; later changes invalidate approval. This binds a human review to inputs, not a legal judgment by the tool.
-
-Future Gate binary archives retain the existing top-level executable and third-party/ layout, adding LICENSE, NOTICE, THIRD_PARTY_NOTICES.md, LICENSES/ and the module/toolchain records at archive root. The separately paired source archive is listed in SHA256SUMS.
+Use the actual license and notices of the source or artifact you deploy. No new runtime enforcement or product behavior is added.
