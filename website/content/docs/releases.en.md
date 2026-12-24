@@ -5,13 +5,15 @@ url: /releases/
 weight: 23
 ---
 
-## v1.2.0 · December 24, 2026
+## v1.2.1 · December 24, 2026
+
+Version 1.2.1 is the first published release in this series. The source check stopped packaging for the v1.2.0 tag before publication. The corrected workflow stages binaries outside the checkout.
 
 - Review deterministic feedback and export SARIF alongside schema 1 JSON. Plan findings retain their unmapped status.
 - Choose the [Common and AWS IAM packs](../feedback-packs/) or review standalone IAM JSON with statement locations. The existing decisions, exit codes and 54 FSBP checks are preserved.
 - Download the verified Linux amd64 or arm64 archive and matching source. Project-owned material uses Apache-2.0. See [third-party terms](../legal/).
 
-[Release and checksums](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) · [Changelog](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/CHANGELOG.md)
+[Release and checksums](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.1) · [Changelog](https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/CHANGELOG.md)
 
 ## v1.1.0 · December 18, 2026
 

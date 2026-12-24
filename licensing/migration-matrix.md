@@ -1,6 +1,6 @@
 # Apache-2.0 transition matrix
 
-> Historical record of the migration on 2026-12-23. For the subsequent artifact review, see [v1.2.0](v1.2.0.md) and [the bound status](release-review.json).
+> Historical record of the migration on 2026-12-23. For the subsequent artifact review, see [v1.2.1](v1.2.1.md) and [the bound status](release-review.json).
 
 Current project-owned source/documentation is offered under Apache-2.0. Prior AGPL grants and upstream terms remain valid. No tags, binaries or historical downloads are rewritten.
 

@@ -1,6 +1,6 @@
 # Reviewing a change with Policy Gate
 
-Use the [v1.2.0 binary](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) with this checkout. Neither new pack is enabled by default.
+Use the [v1.2.1 binary](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.1) with this checkout. Neither new pack is enabled by default.
 
 ## Run a review
 

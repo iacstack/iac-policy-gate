@@ -34,7 +34,7 @@ flowchart LR
 | **Reporter** | Produce terminal and machine-readable views from one result. Keep rule totals separate from finding totals. Record rule, resource, severity, explanation, policy provenance and plan digest. Include an advisory only when requested. | Re-evaluating rules or deciding whether findings are allowed. |
 | **Pipeline** | Generate the plan, choose profile and pinned policies, protect artifacts, optionally select a decision policy, and decide whether to monitor, block, open an approval, or apply the same saved plan. | Implementing Rego rule evaluation. |
 
-## Evidence and reporting in v1.2.0
+## Evidence and reporting in v1.2.1
 
 Policy metadata can name a versioned pack, supply a remediation hint, or bind rule-specific YAML parameters to an isolated OPA store. The original plan input remains unchanged for existing rules. The optional IAM adapter extracts rendered, unmasked documents once per evaluation. Go owns input boundaries, duplicate-key detection and source offsets. Rego owns applicability, statement checks and the interpretation of conditions.
 

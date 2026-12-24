@@ -53,7 +53,7 @@ decision := {"action": "Deny", "reason": "Required checks were inconclusive."} i
 
 To route the three decisions in CI, see the [complete GitHub Actions example](../pipelines/#github-actions).
 
-<aside>The optional YAML advisory (<code>pass</code>, <code>warn</code>, <code>deny</code>) is a separate feature. <a href="https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/decision-policy.md">Read the advisory contract</a>.</aside>
+<aside>The optional YAML advisory (<code>pass</code>, <code>warn</code>, <code>deny</code>) is a separate feature. <a href="https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/docs/decision-policy.md">Read the advisory contract</a>.</aside>
 
 <aside><strong>Before you move on:</strong> The same plan returns <code>Allow</code> in UAT and <code>RequireApproval</code> in production. A plan with a violation returns <code>Deny</code>.</aside>
 

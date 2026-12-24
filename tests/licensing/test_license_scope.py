@@ -152,6 +152,12 @@ class ScopeTests(unittest.TestCase):
         self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('bash scripts/package-release.sh'))
         self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('actions/upload-artifact@'))
 
+    def test_release_outputs_stay_outside_the_reviewed_checkout(self):
+        workflow = (ROOT / '.github/workflows/release-binaries.yml').read_text()
+        self.assertIn('bash scripts/package-release.sh "$VERSION" "$RUNNER_TEMP/dist-release"', workflow)
+        self.assertIn('cd "$RUNNER_TEMP/dist-release" && sha256sum -c SHA256SUMS', workflow)
+        self.assertIn('path: ${{ runner.temp }}/dist-release/', workflow)
+
 
 if __name__ == '__main__':
     unittest.main()

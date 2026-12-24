@@ -70,7 +70,7 @@ unknown_owner(change) if {
 
 ## 2. Register and select it {#step-2}
 
-Save this as `policy-gate.team.yaml` at the root of the v1.2.0 checkout. The query names the Rego package and exported rule. The file path is relative to the config. A policy module here is a reusable group of checks, not a Terraform module.
+Save this as `policy-gate.team.yaml` at the root of the v1.2.1 checkout. The query names the Rego package and exported rule. The file path is relative to the config. A policy module here is a reusable group of checks, not a Terraform module.
 
 ~~~bash
 (set -o noclobber; cat > policy-gate.team.yaml <<'YAML'

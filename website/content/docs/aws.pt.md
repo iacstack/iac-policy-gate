@@ -21,7 +21,7 @@ O Gate avalia o que pode ser confirmado no plano. Isso não substitui o monitora
 
 Controles de rede podem detectar portas sensíveis abertas pra qualquer origem quando a configuração está no plano. Já bloquear módulos de origem não homologada depende de regras e evidências da sua organização; não é um controle pronto do pacote AWS.
 
-[Catálogo de checagens](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/aws-fsbp-catalog.md) · [Cobertura e limites](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/aws-fsbp-controls.md)
+[Catálogo de checagens](https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/docs/aws-fsbp-catalog.md) · [Cobertura e limites](https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/docs/aws-fsbp-controls.md)
 
 Consulte o [padrão AWS FSBP](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) para a definição dos controles. O pacote do Gate é uma seleção pré-apply baseada nesse padrão, não a implementação completa do Security Hub.
 

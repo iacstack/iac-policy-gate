@@ -9,7 +9,7 @@ weight: 16
 
 **Antes de começar:** Depois de entender as três decisões, combine Rego, profile e política de deploy em um exemplo só.
 
-Na raiz do checkout, use o binário v1.2.0 e o jq. Se ainda não preparou o ambiente, comece pelos [primeiros passos](../quickstart/). Rode os blocos no mesmo terminal.
+Na raiz do checkout, use o binário v1.2.1 e o jq. Se ainda não preparou o ambiente, comece pelos [primeiros passos](../quickstart/). Rode os blocos no mesmo terminal.
 
 ## 1. Defina o que é homologado {#step-1}
 

@@ -5,7 +5,7 @@ url: /pt/feedback-packs/
 weight: 20
 ---
 
-Use o [binário verificado da v1.2.0](../quickstart/#step-2) e o checkout correspondente. Os dois pacotes são opcionais. Não é preciso ter conta na nuvem.
+Use o [binário verificado da v1.2.1](../quickstart/#step-2) e o checkout correspondente. Os dois pacotes são opcionais. Não é preciso ter conta na nuvem.
 
 ## Revise uma mudança sintética
 

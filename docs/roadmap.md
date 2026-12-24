@@ -1,6 +1,6 @@
 # MVP and policy-pack roadmap
 
-> **Status.** Version 1.2.0 adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md). Each optional pack declares its own version 1.0.0.
+> **Status.** Version 1.2.1 adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md). Each optional pack declares its own version 1.0.0.
 
 ## Review and qualification
 

@@ -1,6 +1,6 @@
 ---
 title: Referência da CLI
-description: Comandos, parâmetros e códigos de saída do IaC Policy Gate v1.2.0.
+description: Comandos, parâmetros e códigos de saída do IaC Policy Gate v1.2.1.
 url: /pt/cli/
 weight: 19
 ---

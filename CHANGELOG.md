@@ -1,6 +1,8 @@
 # Changelog
 
-## [v1.2.0](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) · 2026-12-24
+## [v1.2.1](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.1) · 2026-12-24
+
+Version 1.2.1 is the first published release in this minor series. The v1.2.0 tag was preserved after the source-integrity check stopped packaging before publication. Binary outputs now go to the runner's temporary directory. The integrity check and evaluated product code are unchanged.
 
 ### Added
 
@@ -12,7 +14,7 @@
 
 ### Upgrade from v1.1.0
 
-Use the matching checkout for these examples. Both packs are opt-in. Existing plans, v1 report fields, deployment decisions and exit codes retain their meaning. Consumers should tolerate additional properties. Treat incomplete evidence separately from a pass. The FSBP catalog remains at 54 controls. New pack metadata and CLI options require v1.2.0.
+Use the matching checkout for these examples. Both packs are opt-in. Existing plans, v1 report fields, deployment decisions and exit codes retain their meaning. Consumers should tolerate additional properties. Treat incomplete evidence separately from a pass. The FSBP catalog remains at 54 controls. New pack metadata and CLI options require v1.2.1.
 
 Linux amd64 and arm64 downloads include license notices. Verify `SHA256SUMS` before extraction. The matching source archive includes vendor sources, complete linked module ZIPs and offline build instructions. Project-authored material in this release uses Apache-2.0. [Upstream and historical terms](docs/licensing.md) remain distinct.
 

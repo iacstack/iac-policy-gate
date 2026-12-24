@@ -18,7 +18,7 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 | Return `Allow`, `RequireApproval` or `Deny` from my own rules | [Write a deployment policy](docs/deployment-policy.md) |
 | Use the result in CI | [Route the result in your pipeline](docs/pipeline-integration.md#path-c-route-by-a-versioned-rego-deployment-decision) |
 
-## New in v1.2.0
+## New in v1.2.1
 
 Export SARIF 2.1.0 alongside JSON with `--sarif NEW_PATH`. Review structured findings from the optional [Common](policies/common/policy-gate.yaml) and [AWS IAM](docs/iam-policy-pack.md) packs or check standalone IAM JSON with `evaluate-iam`. See the [worked examples](docs/feedback-and-packs.md), [combined profile](policy-gate.packs.yaml) and [changelog](CHANGELOG.md).
 
@@ -56,7 +56,7 @@ case "$(uname -m)" in
   *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
 esac
 
-version=v1.2.0
+version=v1.2.1
 archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
 base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
 

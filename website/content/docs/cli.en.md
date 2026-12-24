@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Commands, flags, and exit codes for IaC Policy Gate v1.2.0.
+description: Commands, flags, and exit codes for IaC Policy Gate v1.2.1.
 url: /cli/
 weight: 19
 ---

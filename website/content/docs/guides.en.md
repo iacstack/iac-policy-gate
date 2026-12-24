@@ -1,6 +1,6 @@
 ---
 title: Guides
-description: Use the same v1.2.0 binary and checkout throughout. The first four steps run locally with synthetic plans and no AWS credentials. The last step runs GitHub Actions in a test repository without provisioning cloud infrastructure.
+description: Use the same v1.2.1 binary and checkout throughout. The first four steps run locally with synthetic plans and no AWS credentials. The last step runs GitHub Actions in a test repository without provisioning cloud infrastructure.
 url: /guides/
 weight: 11
 ---
