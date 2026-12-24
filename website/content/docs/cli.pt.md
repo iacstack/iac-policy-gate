@@ -1,11 +1,13 @@
 ---
 title: Referência da CLI
-description: Comandos, parâmetros e códigos de saída do IaC Policy Gate v1.1.0.
+description: Comandos, parâmetros e códigos de saída do IaC Policy Gate v1.2.0.
 url: /pt/cli/
 weight: 19
 ---
 
 ## Comandos {#commands}
+
+Use `--sarif NOVO_CAMINHO` junto com texto ou JSON para gravar um arquivo SARIF 2.1.0 novo. Execute `iac-policy-gate evaluate-iam --policy ARQUIVO --kind identity|trust|resource --config CAMINHO` para um documento IAM avulso. Escolha um dos três tipos. A avaliação avulsa recusa parâmetros de deploy. Veja [exemplos e perfis](../feedback-packs/).
 
 <dl>
 <dt><code>iac-policy-gate evaluate --plan PATH</code></dt><dd>Avalia um plan com as políticas selecionadas.</dd>

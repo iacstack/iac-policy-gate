@@ -30,6 +30,10 @@ CI can build and test on its ephemeral runner while publication is blocked. Its 
 
 Historical Gate archive permission remains separate from current-source licensing. Before redistributing an old archive, record the exact tag/commit, archive and binary hashes, the grant from the actual rightsholder for their material, and preserved third-party notices. A new current-source license, checksum match or successful functional test is not that historical permission.
 
+## Final release check
+
+The release workflow stages a draft after the existing checks. Before publishing it as Latest, download the draft assets, verify every entry in `SHA256SUMS`, check source revision, version, toolchain, notices and module inventories, and run the packaged executables on both target architectures (native or emulated). Publish the verified assets unchanged. If a check fails, keep the draft unpublished.
+
 ## Primary references
 
 - [Official Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), especially sections 2-4 and 6.

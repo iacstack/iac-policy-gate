@@ -24,6 +24,8 @@ outcome(rc) := {
 } else := {
 	"resource_address": rc.address,
 	"status": "fail",
+	"attribute": "block_public_policy",
+	"remediation": "Enable block_public_policy on the bucket public access block and review the regenerated plan.",
 	"message": "Bucket-level block_public_policy is false in the plan; this does not establish live public exposure.",
 }
 

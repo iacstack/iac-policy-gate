@@ -21,7 +21,7 @@ The Gate checks what can be established from the plan. It does not replace runti
 
 Network checks can detect sensitive ports open to any source where the relevant configuration is represented in the plan. Restricting module provenance requires organization-specific rules and trusted evidence; it is not a stock AWS pack check.
 
-[Executable check catalog](https://github.com/iacstack/iac-policy-gate/blob/v1.1.0/docs/aws-fsbp-catalog.md) · [Scope and limitations](https://github.com/iacstack/iac-policy-gate/blob/v1.1.0/docs/aws-fsbp-controls.md)
+[Executable check catalog](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/aws-fsbp-catalog.md) · [Scope and limitations](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/aws-fsbp-controls.md)
 
 See the [AWS FSBP standard](https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html) for control definitions. The Gate pack is a pre-apply selection based on the standard, not the full Security Hub implementation.
 

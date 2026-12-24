@@ -5,6 +5,14 @@ url: /pt/releases/
 weight: 23
 ---
 
+## v1.2.0 · 24 de dezembro de 2026
+
+- Revise orientações determinísticas e exporte SARIF junto com o JSON de schema 1. Achados do plano sem localização continuam identificados.
+- Selecione os [pacotes Common e AWS IAM](../feedback-packs/) ou revise JSON IAM avulso com a linha do statement. As decisões, os códigos de saída e as 54 regras FSBP foram preservados.
+- Baixe o pacote Linux amd64 ou arm64 com checksums e o código-fonte correspondente. O material próprio usa Apache-2.0. Consulte as [licenças de terceiros](../legal/).
+
+[Release e checksums](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) · [Registro de mudanças](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/CHANGELOG.md)
+
 ## v1.1.0 · 18 de dezembro de 2026
 
 - Atualização do OPA embutido para v1.23.3.

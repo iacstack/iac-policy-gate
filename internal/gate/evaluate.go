@@ -13,6 +13,7 @@ import (
 
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
+	"github.com/open-policy-agent/opa/v1/storage/inmem"
 )
 
 var severities = []string{"critical", "high", "medium", "low", "info"}
@@ -27,13 +28,21 @@ func isSeverity(s string) bool {
 }
 
 type Observation struct {
-	ResourceAddress string `json:"resource_address"`
-	Status          string `json:"status"`
-	Message         string `json:"message,omitempty"`
+	ResourceAddress string    `json:"resource_address"`
+	Status          string    `json:"status"`
+	Message         string    `json:"message,omitempty"`
+	Attribute       string    `json:"attribute,omitempty"`
+	Evidence        *Evidence `json:"evidence,omitempty"`
+	Remediation     string    `json:"remediation,omitempty"`
 }
 type Finding struct {
-	RuleID   string `json:"rule_id"`
-	Severity string `json:"severity"`
+	ID       string    `json:"finding_id,omitempty"`
+	Profile  string    `json:"profile,omitempty"`
+	Reason   string    `json:"reason,omitempty"`
+	Location *Location `json:"location,omitempty"`
+	Mapping  string    `json:"source_mapping,omitempty"`
+	RuleID   string    `json:"rule_id"`
+	Severity string    `json:"severity"`
 	Observation
 }
 type Check struct {
@@ -52,10 +61,13 @@ type Summary struct {
 	BySeverity    map[string]int `json:"findings_by_severity"`
 }
 type PolicySource struct {
-	GitRevision   string `json:"git_revision,omitempty"`
-	ContentDigest string `json:"content_digest"`
+	Packs         map[string]string `json:"packs,omitempty"`
+	GitRevision   string            `json:"git_revision,omitempty"`
+	ContentDigest string            `json:"content_digest"`
 }
 type Report struct {
+	DocumentDigest     string              `json:"document_digest,omitempty"`
+	DocumentKind       string              `json:"document_kind,omitempty"`
 	SchemaVersion      string              `json:"schema_version"`
 	EvaluationStatus   string              `json:"evaluation_status"`
 	Profile            string              `json:"profile,omitempty"`
@@ -121,7 +133,7 @@ func clean(s string) string {
 		return c
 	}, s)
 }
-func (c *Check) readObservations(value any) error {
+func (c *Check) readObservations(value any, defaultAttribute string) error {
 	arr, ok := value.([]any)
 	if !ok {
 		return errors.New("policy must produce an array of observations")
@@ -135,7 +147,7 @@ func (c *Check) readObservations(value any) error {
 		addr, aok := o["resource_address"].(string)
 		status, sok := o["status"].(string)
 		msg, mok := o["message"].(string)
-		if !aok || addr == "" || len(addr) > 1024 || !sok || seen[addr] {
+		if !aok || addr == "" || len(addr) > 1024 || !sok {
 			return errors.New("invalid or duplicate observation identity")
 		}
 		if status != "pass" && status != "fail" && status != "indeterminate" {
@@ -144,8 +156,16 @@ func (c *Check) readObservations(value any) error {
 		if len(msg) > 2048 || (status != "pass" && (!mok || strings.TrimSpace(msg) == "")) {
 			return errors.New("failed or indeterminate check needs a short reason")
 		}
-		seen[addr] = true
-		c.Observations = append(c.Observations, Observation{clean(addr), status, clean(msg)})
+		obs := Observation{ResourceAddress: clean(addr), Status: status, Message: clean(msg), Attribute: defaultAttribute}
+		if err := obs.readDetails(o); err != nil {
+			return err
+		}
+		key := obs.identity(c.RuleID)
+		if seen[key] {
+			return errors.New("duplicate observation identity")
+		}
+		seen[key] = true
+		c.Observations = append(c.Observations, obs)
 		if status == "fail" {
 			c.FindingCount++
 		}
@@ -153,7 +173,19 @@ func (c *Check) readObservations(value any) error {
 			c.IndeterminateCount++
 		}
 	}
-	sort.Slice(c.Observations, func(i, j int) bool { return c.Observations[i].ResourceAddress < c.Observations[j].ResourceAddress })
+	sort.Slice(c.Observations, func(i, j int) bool {
+		a, b := c.Observations[i], c.Observations[j]
+		if a.ResourceAddress != b.ResourceAddress {
+			return a.ResourceAddress < b.ResourceAddress
+		}
+		if a.Attribute != b.Attribute {
+			return a.Attribute < b.Attribute
+		}
+		if a.index() != b.index() {
+			return a.index() < b.index()
+		}
+		return a.identity(c.RuleID) < b.identity(c.RuleID)
+	})
 	switch {
 	case c.FindingCount > 0:
 		c.Status = "fail"
@@ -180,14 +212,19 @@ func policyCapabilities() *ast.Capabilities {
 	return caps
 }
 
-func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, profile string) (Report, error) {
+func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, profile string, standalone *iamFile) (Report, error) {
 	out := Report{SchemaVersion: "1", EvaluationStatus: "completed", Profile: profile, PlanDigest: planDigest,
 		PolicySource: &PolicySource{GitRevision: x.Revision, ContentDigest: x.Digest},
 		Summary:      &Summary{BySeverity: map[string]int{}}, Checks: []Check{}, Findings: []Finding{}}
 	for _, s := range severities {
 		out.Summary.BySeverity[s] = 0
 	}
-	args := []func(*rego.Rego){rego.Input(plan), rego.StrictBuiltinErrors(true), rego.Capabilities(policyCapabilities())}
+	var documents []any
+	if standalone != nil {
+		out.DocumentDigest, out.DocumentKind, out.PlanDigest = planDigest, standalone.kind, ""
+		documents = []any{standalone.document}
+	}
+	args := []func(*rego.Rego){rego.StrictBuiltinErrors(true), rego.Capabilities(policyCapabilities())}
 	paths := make([]string, 0, len(x.Sources))
 	for p := range x.Sources {
 		paths = append(paths, p)
@@ -199,6 +236,33 @@ func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, 
 	for _, id := range x.Selected {
 		p := x.Config.Policies[id]
 		opts := append(append([]func(*rego.Rego){}, args...), rego.Query(p.Query))
+		if p.Pack != "" {
+			if out.PolicySource.Packs == nil {
+				out.PolicySource.Packs = map[string]string{}
+			}
+			out.PolicySource.Packs[p.Pack] = x.Config.Packs[p.Pack]
+		}
+		if p.Adapter == "aws-iam" {
+			if documents == nil {
+				documents = iamDocuments(plan)
+			}
+			opts = append(opts, rego.Input(map[string]any{"documents": documents}))
+		} else if standalone != nil {
+			return Report{}, errors.New("standalone IAM requires an IAM-only profile")
+		} else {
+			opts = append(opts, rego.Input(plan))
+		}
+		if p.Parameters != nil {
+			// Convert YAML scalars into JSON types understood by the OPA store.
+			raw, err := json.Marshal(p.Parameters)
+			var params map[string]any
+			d := json.NewDecoder(bytes.NewReader(raw))
+			d.UseNumber()
+			if err != nil || d.Decode(&params) != nil {
+				return Report{}, fmt.Errorf("invalid parameters for policy %s", id)
+			}
+			opts = append(opts, rego.Store(inmem.NewFromObject(map[string]any{"parameters": params})))
+		}
 		res, err := rego.New(opts...).Eval(ctx)
 		if err != nil {
 			return Report{}, fmt.Errorf("policy %s could not be evaluated", id)
@@ -207,7 +271,7 @@ func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, 
 			return Report{}, fmt.Errorf("policy %s returned an undefined or ambiguous result", id)
 		}
 		check := Check{RuleID: id, Observations: []Observation{}}
-		if err := check.readObservations(res[0].Expressions[0].Value); err != nil {
+		if err := check.readObservations(res[0].Expressions[0].Value, p.Attribute); err != nil {
 			return Report{}, fmt.Errorf("policy %s: %w", id, err)
 		}
 		out.Summary.Evaluated++
@@ -223,13 +287,18 @@ func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, 
 		if check.IndeterminateCount > 0 {
 			out.Summary.Indeterminate++
 		}
-		for _, o := range check.Observations {
+		for i, o := range check.Observations {
 			if o.Status == "fail" {
-				out.Findings = append(out.Findings, Finding{id, p.Severity, o})
+				f := feedback(id, profile, p, o, standalone)
+				check.Observations[i] = f.Observation
+				out.Findings = append(out.Findings, f)
 				out.Summary.BySeverity[p.Severity]++
 			}
 		}
 		out.Checks = append(out.Checks, check)
+	}
+	if standalone != nil && out.Summary.NotApplicable == out.Summary.Evaluated {
+		return Report{}, errors.New("selected profile does not cover this IAM document kind")
 	}
 	return out, nil
 }

@@ -23,3 +23,9 @@ Follow section 4: provide the license copy, identify modified files and preserve
 Yes, subject to the license. Apache-2.0 has no network-source clause. It does not grant trademark rights. Earlier AGPL grants remain valid for copies received under those terms; binaries from old tags without recorded project terms must be assessed separately.
 
 These are practical orientation points. The [official Apache text](https://www.apache.org/licenses/LICENSE-2.0) and the notices of your exact source or artifact govern.
+
+## Documentation assets
+
+Original notices for the generated site
+
+[Docsy](/licenses/docsy-0.14.3.txt) · [Bootstrap](/licenses/bootstrap-5.3.8.txt) · [Popper](/licenses/popper-2.11.8.txt) · [jQuery](/licenses/jquery-3.7.1.txt) · [Font Awesome Free](/licenses/font-awesome-6.7.2.txt)

@@ -78,6 +78,24 @@ style = 'github-dark'
 proxy = "https://proxy.golang.org,direct"
 [[module.imports]]
 path = 'github.com/google/docsy'
+# Keep Docsy's Go-module mounts for templates, i18n and Bootstrap RFS.
+[[module.imports.mounts]]
+source = 'layouts'
+target = 'layouts'
+[[module.imports.mounts]]
+source = 'i18n'
+target = 'i18n'
+[[module.imports.mounts]]
+source = 'assets'
+target = 'assets'
+[[module.imports.mounts]]
+source = 'assets/_vendor/bootstrap/scss'
+target = 'assets/vendor/bootstrap/scss/vendor'
+# Only publish the Docsy static assets used by this site.
+[[module.imports.mounts]]
+source = 'static'
+target = 'static'
+files = ['favicons/**', 'js/tabpane-persist.js']
 
 [languages.en.params]
 images = ['assets/social-en.jpg']

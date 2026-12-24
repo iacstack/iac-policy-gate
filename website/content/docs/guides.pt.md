@@ -1,6 +1,6 @@
 ---
 title: Guias
-description: Use o mesmo checkout e o mesmo binário v1.1.0 do começo ao fim. As quatro primeiras etapas rodam localmente, com planos sintéticos e sem credenciais AWS. Na última, o GitHub Actions executa o fluxo num repositório de teste, sem criar recursos na nuvem.
+description: Use o mesmo checkout e o mesmo binário v1.2.0 do começo ao fim. As quatro primeiras etapas rodam localmente, com planos sintéticos e sem credenciais AWS. Na última, o GitHub Actions executa o fluxo num repositório de teste, sem criar recursos na nuvem.
 url: /pt/guides/
 weight: 11
 ---

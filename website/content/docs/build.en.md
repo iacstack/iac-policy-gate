@@ -11,7 +11,7 @@ If you only want to use rules from your fork, **you do not need** a new executab
 
 ## Build at your fork root
 
-For v1.1.0, install **Go 1.26 or a compatible version** as specified by [`go.mod`](https://github.com/iacstack/iac-policy-gate/blob/v1.1.0/go.mod). The first build may download Go modules.
+For v1.2.0, install **Go 1.26 or a compatible version** as specified by [`go.mod`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/go.mod). The first build may download Go modules.
 
 ~~~bash
 go version
@@ -26,7 +26,7 @@ A local build without release metadata reports `dev` from `--version`. That is e
 
 The CLI reads `policy-gate.yaml` from the current working directory and defaults to the `basic` profile. Keep a team-owned `policy-gate.yaml` in your checkout and run from there, or specify the path on the runner.
 
-To build with a different default **local file**, change the second argument to `flags.String("config", ...)` in [`internal/gate/cli.go`](https://github.com/iacstack/iac-policy-gate/blob/v1.1.0/internal/gate/cli.go), for example:
+To build with a different default **local file**, change the second argument to `flags.String("config", ...)` in [`internal/gate/cli.go`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/internal/gate/cli.go), for example:
 
 ~~~text
 config := flags.String("config", "company/policy-gate.yaml", "local policy configuration")

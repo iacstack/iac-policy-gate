@@ -11,20 +11,29 @@ import (
 
 func Run(args []string, stdout, stderr io.Writer) int {
 	usage := func() {
-		fmt.Fprintln(stderr, "usage: iac-policy-gate evaluate --plan plan.json [--profile basic] [--config policy-gate.yaml] [--decision-policy PATH] [--deploy-policy PATH --deploy-context PATH] [--format text|json]")
+		fmt.Fprintln(stderr, "usage: iac-policy-gate evaluate --plan plan.json [--profile basic] [--config policy-gate.yaml] [--decision-policy PATH] [--deploy-policy PATH --deploy-context PATH] [--format text|json] [--sarif NEW_PATH]")
+		fmt.Fprintln(stderr, "       iac-policy-gate evaluate-iam --policy FILE --kind identity|trust|resource --config PATH [--profile basic] [--decision-policy PATH] [--format text|json] [--sarif NEW_PATH]")
 	}
 	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
 		usage()
 		return 0
 	}
-	if len(args) == 0 || args[0] != "evaluate" {
+	if len(args) == 0 || (args[0] != "evaluate" && args[0] != "evaluate-iam") {
 		usage()
 		return 2
 	}
-	flags := flag.NewFlagSet("evaluate", flag.ContinueOnError)
+	iam := args[0] == "evaluate-iam"
+	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	flags.Usage = usage
-	plan := flags.String("plan", "", "Terraform or OpenTofu JSON plan")
+	var path, kind string
+	if iam {
+		flags.StringVar(&path, "policy", "", "IAM JSON policy")
+		flags.StringVar(&kind, "kind", "", "IAM document kind")
+	} else {
+		flags.StringVar(&path, "plan", "", "Terraform or OpenTofu JSON plan")
+	}
+	export := flags.String("sarif", "", "additional SARIF 2.1.0 output file (must not exist)")
 	profile := flags.String("profile", "basic", "policy profile")
 	config := flags.String("config", "policy-gate.yaml", "local policy configuration")
 	mode := flags.String("format", "text", "text or json")
@@ -52,7 +61,11 @@ func Run(args []string, stdout, stderr io.Writer) int {
 			return err
 		}
 		s := r.Summary
-		if _, err := fmt.Fprintf(stdout, "Profile: %s\nPolicies: %s\nPlan: %s\n\n", clean(r.Profile), r.PolicySource.ContentDigest, r.PlanDigest); err != nil {
+		label, digest := "Plan", r.PlanDigest
+		if iam {
+			label, digest = "IAM "+kind, r.DocumentDigest
+		}
+		if _, err := fmt.Fprintf(stdout, "Profile: %s\nPolicies: %s\n%s: %s\n\n", clean(r.Profile), r.PolicySource.ContentDigest, label, digest); err != nil {
 			return err
 		}
 		if r.PolicySource.GitRevision != "" {
@@ -66,8 +79,20 @@ func Run(args []string, stdout, stderr io.Writer) int {
 			}
 			for _, o := range c.Observations {
 				if o.Status != "pass" {
-					if _, err := fmt.Fprintf(stdout, "  %s %s: %s\n", o.Status, o.ResourceAddress, o.Message); err != nil {
+					subject := o.ResourceAddress
+					if o.Attribute != "" && !iam {
+						subject += "." + o.Attribute
+					}
+					if o.index() >= 0 {
+						subject += fmt.Sprintf(" Statement[%d]", o.index())
+					}
+					if _, err := fmt.Fprintf(stdout, "  %s %s: %s\n", o.Status, subject, o.Message); err != nil {
 						return err
+					}
+					if o.Status == "fail" && o.Remediation != "" {
+						if _, err := fmt.Fprintf(stdout, "    %s\n", o.Remediation); err != nil {
+							return err
+						}
 					}
 				}
 			}
@@ -100,25 +125,49 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		}
 		return 2
 	}
-	seenDeployFlag := false
+	seenDeployFlag, seenExportFlag := false, false
 	flags.Visit(func(f *flag.Flag) {
+		if f.Name == "sarif" {
+			seenExportFlag = true
+		}
 		if f.Name == "deploy-policy" || f.Name == "deploy-context" {
 			seenDeployFlag = true
 		}
 	})
+	if iam && seenDeployFlag {
+		return fail("standalone IAM does not support deployment decisions")
+	}
+	if seenExportFlag && *export == "" {
+		return fail("--sarif requires a new output path")
+	}
 	if seenDeployFlag && (*deployPolicy == "" || *deployContext == "") {
 		return fail("--deploy-policy and --deploy-context must be supplied together with non-empty paths")
 	}
-	if *plan == "" {
+	if iam && (path == "" || !iamKind(kind)) {
+		return fail("--policy and --kind identity|trust|resource are required")
+	}
+	if path == "" {
 		return fail("--plan is required")
 	}
-	raw, err := read(*plan)
+	raw, err := read(path)
 	if err != nil {
+		if iam {
+			return fail("cannot read IAM document")
+		}
 		return fail("cannot read plan")
 	}
-	p, err := parsePlan(raw)
-	if err != nil {
-		return fail(err.Error())
+	var p map[string]any
+	var standalone *iamFile
+	if iam {
+		standalone = standaloneIAM(raw, path, kind)
+		if standalone == nil {
+			return fail("invalid or ambiguous IAM JSON document")
+		}
+	} else {
+		p, err = parsePlan(raw)
+		if err != nil {
+			return fail(err.Error())
+		}
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
@@ -126,7 +175,7 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return fail(err.Error())
 	}
-	r, err := evaluate(ctx, x, p, hash(raw), *profile)
+	r, err := evaluate(ctx, x, p, hash(raw), *profile, standalone)
 	if err != nil {
 		return fail(err.Error())
 	}
@@ -140,6 +189,11 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		r.DeploymentDecision, err = evaluateDeployment(ctx, *deployPolicy, *deployContext, p, r)
 		if err != nil {
 			return fail(err.Error())
+		}
+	}
+	if *export != "" {
+		if err := writeSARIF(*export, r); err != nil {
+			return fail("cannot write SARIF to a new output file")
 		}
 	}
 	if err := emit(r); err != nil {

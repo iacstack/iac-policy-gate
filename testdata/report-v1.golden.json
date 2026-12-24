@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "evaluation_status": "completed",
+  "profile": "basic",
+  "plan_digest": "sha256:8ff771ef3781f3a8814896b7dda9e04aa3a03b97bf640be13d597e572f8a6042",
+  "policy_source": {
+    "content_digest": "sha256:7bd0272dd3d2d43a0c99ad69a41012032270585a19b2c105368c2f407a28ff49"
+  },
+  "summary": {
+    "rules_evaluated": 1,
+    "rules_passed": 0,
+    "rules_failed": 1,
+    "rules_not_applicable": 0,
+    "rules_indeterminate": 1,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 1,
+      "info": 0,
+      "low": 0,
+      "medium": 0
+    }
+  },
+  "checks": [
+    {
+      "rule_id": "aws.s3.block-public-policy",
+      "status": "fail",
+      "finding_count": 1,
+      "indeterminate_count": 1,
+      "observations": [
+        {
+          "resource_address": "aws_s3_bucket_public_access_block.example",
+          "status": "fail",
+          "message": "Bucket-level block_public_policy is false in the plan; this does not establish live public exposure."
+        },
+        {
+          "resource_address": "aws_s3_bucket_public_access_block.other",
+          "status": "indeterminate",
+          "message": "The plan does not establish the bucket-level block_public_policy setting."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "aws.s3.block-public-policy",
+      "severity": "high",
+      "resource_address": "aws_s3_bucket_public_access_block.example",
+      "status": "fail",
+      "message": "Bucket-level block_public_policy is false in the plan; this does not establish live public exposure."
+    }
+  ]
+}

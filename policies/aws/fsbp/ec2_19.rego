@@ -53,7 +53,9 @@ protocol(rc, path) := plan.value(rc, array.concat(path, ["ip_protocol"])) if {
 	rc.type == "aws_vpc_security_group_ingress_rule"
 } else := plan.value(rc, array.concat(path, ["protocol"]))
 
-result(rc, sources) := plan.obs(rc, "fail", "A planned unrestricted ingress rule includes at least one AWS-designated high-risk TCP port.") if {
+result(rc, sources) := object.union(plan.obs(rc, "fail", "A planned unrestricted ingress rule includes at least one AWS-designated high-risk TCP port."), {
+	"remediation": "Restrict inbound sources and ports to the required clients and services, then review the new plan.",
+}) if {
 	some path in sources
 	unrestricted(rc, path)
 	disallowed(rc, path)

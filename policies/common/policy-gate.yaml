@@ -1,0 +1,53 @@
+schema_version: "1"
+packs: {common: "1.0.0"}
+policies:
+  common.name:
+    pack: common
+    file: attributes.rego
+    query: data.common.attributes.names
+    severity: medium
+    remediation: Use the configured prefix on the selected name and review any planned replacement.
+    parameters:
+      targets:
+        aws_s3_bucket: {attribute: bucket, prefix: "app-"}
+        example_service: {attribute: name, prefix: "svc-"}
+  common.ownership:
+    pack: common
+    file: attributes.rego
+    query: data.common.attributes.tags
+    severity: high
+    remediation: Supply each missing or empty ownership tag on the configured resource.
+    parameters:
+      targets:
+        aws_s3_bucket: {attribute: tags, keys: [owner, environment]}
+        example_service: {attribute: labels, keys: [owner]}
+  common.input:
+    pack: common
+    file: attributes.rego
+    query: data.common.attributes.inputs
+    severity: medium
+    remediation: Set the planned attribute to an approved value of the configured type.
+    parameters:
+      targets:
+        terraform_data: {attribute: input, type: string, allow: ["safe local fixture", "dev", "prod"], pattern: "^[a-z ]+$"}
+        example_service: {attribute: replicas, type: number, allow: [1, 2]}
+  common.module:
+    pack: common
+    file: modules.rego
+    query: data.common.modules.check
+    severity: high
+    remediation: Select an approved module source and declared constraint or Git ref from the pinned configuration.
+    parameters:
+      approved:
+        - {kind: registry, host: registry.example.org, org: platform, repo: network, provider: aws, constraint: "1.2.3"}
+        - {kind: git, host: git.example.org, org: platform, repo: storage, ref: v2}
+modules:
+  attributes: [common.name, common.ownership, common.input]
+profiles:
+  basic:
+    include_modules: [attributes]
+    include_rules: [common.module]
+  modules:
+    include_rules: [common.module]
+  inputs:
+    include_rules: [common.input]
