@@ -30,6 +30,6 @@ Version 1.2.1 is the first published release in this series. The source check st
 
 [Release v1.0.0](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.0.0)
 
-Pin the binary and policy-pack revision independently. Review release notes and test policies and decision routing on representative plans before upgrading.
+Pin the binary and policy-pack revision independently. Review release notes and test policies and decision routing on representative plans before upgrading. Retain the verified previous binary and its compatible policy/config checkout. If a rollout fails, restore both pins and re-run the policy/decision smoke before allowing apply. The Gate has no cluster or state migration.
 
 [All releases](https://github.com/iacstack/iac-policy-gate/releases)

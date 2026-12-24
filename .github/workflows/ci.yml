@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
         with:
-          go-version-file: go.mod
+          go-version-file: .go-version
       - name: Unit tests and static checks
         run: |
           test -z "$(gofmt -l cmd internal)"
@@ -28,6 +28,12 @@ jobs:
           go test -mod=readonly -cover ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
+          python3 scripts/check-markdown-links.py
+          [[ $(go env GOVERSION) == "go$(cat .go-version)" ]]
+      - name: Investigate input and Rego contract hypotheses (diagnostic only)
+        run: |
+          IAC_POLICY_GATE_CONTRACT_PROBE=1 go test -mod=readonly -run '^TestContractProbes$' -count=1 -v ./internal/gate | tee "$RUNNER_TEMP/contract-probes.log"
+          { echo "### Contract probes (observations, not acceptance)"; echo '```'; cat "$RUNNER_TEMP/contract-probes.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Build and smoke-test the Linux binary
         env:
           CGO_ENABLED: '0'
@@ -37,12 +43,9 @@ jobs:
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/smoke.sh
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/aws-fsbp-smoke.sh
           IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/deployment-smoke.sh
-          export SARIF_SCHEMA="$RUNNER_TEMP/sarif-schema.json"
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json -o "$SARIF_SCHEMA"
-          echo "c3b4bb2d6093897483348925aaa73af03b3e3f4bd4ca38cef26dcb4212a2682e  $SARIF_SCHEMA" | sha256sum -c -
-          python3 -m venv "$RUNNER_TEMP/sarif-check"
-          "$RUNNER_TEMP/sarif-check/bin/pip" install --disable-pip-version-check jsonschema==4.25.1
-          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" "$RUNNER_TEMP/sarif-check/bin/python" tests/packs-smoke.py
+          bash scripts/setup-sarif-check.sh "$RUNNER_TEMP/sarif-check"
+          export SARIF_SCHEMA="$RUNNER_TEMP/sarif-check/schema.json"
+          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" "$RUNNER_TEMP/sarif-check/venv/bin/python" tests/packs-smoke.py
           bash scripts/collect-licenses.sh dist/legal ./cmd/iac-policy-gate
           source_archive=$(bash scripts/package-corresponding-source.sh "$PWD/dist" | tail -n 1)
           test "$(tar -xOf "$source_archive" source/SOURCE_VERSION)" = dev
@@ -73,3 +76,32 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 14
+
+  qualify-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        with:
+          go-version-file: .go-version
+      - name: Prepare userspace ARM emulation and SARIF verifier
+        run: |
+          [[ $(go env GOVERSION) == "go$(cat .go-version)" ]]
+          sudo apt-get update
+          qemu_version=$(apt-cache policy qemu-user | awk '$1 == "Candidate:" {print $2}')
+          [[ -n "$qemu_version" && "$qemu_version" != "(none)" ]]
+          sudo apt-get install -y --no-install-recommends "qemu-user=$qemu_version"
+          [[ "$(dpkg-query -W -f='${Version}' qemu-user)" == "$qemu_version" ]]
+          printf 'Pinned QEMU package for this run: %s\n' "$qemu_version"
+          qemu-aarch64 --version
+          bash scripts/setup-sarif-check.sh "$RUNNER_TEMP/sarif-check"
+      - name: Build and qualify extracted test packages without distribution
+        env:
+          SARIF_SCHEMA: ${{ runner.temp }}/sarif-check/schema.json
+          SARIF_PYTHON: ${{ runner.temp }}/sarif-check/venv/bin/python
+        run: |
+          bash scripts/package-release.sh v0.0.0 "$RUNNER_TEMP/dist-qualification"
+          bash scripts/verify-release-artifacts.sh v0.0.0 "$RUNNER_TEMP/dist-qualification"

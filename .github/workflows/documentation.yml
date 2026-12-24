@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - "website/**"
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
+      - "scripts/check-markdown-links.py"
       - ".github/workflows/documentation.yml"
   workflow_dispatch:
     inputs:
@@ -54,6 +60,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         id: pages
         uses: actions/configure-pages@v5
+      - name: Check repository Markdown links
+        run: python3 scripts/check-markdown-links.py
       - name: Build documentation
         working-directory: website
         env:

@@ -108,7 +108,8 @@ Keep the policy pack at a pinned Git revision. CI prepares that checkout and poi
 
 ## More details
 
-- [Architecture and responsibilities](docs/architecture.md)
+- [Architecture and responsibilities](docs/architecture.md) · [Architecture decision records](docs/adr/README.md)
+- [Development, CI/CD and release qualification](docs/ci-cd.md)
 - [Optional YAML advisory](docs/decision-policy.md)
 - [Roadmap and coverage boundaries](docs/roadmap.md). The Common pack checks declared module origins against your own allowlist.
 - [CI validation](.github/workflows/ci.yml): `go test ./...` plus local smoke scripts for the evaluator, AWS pack and deployment routing.
