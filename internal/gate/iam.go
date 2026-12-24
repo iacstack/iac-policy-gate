@@ -157,7 +157,7 @@ func iamDocuments(plan map[string]any) []any {
 		}
 		c := rc["change"].(map[string]any)
 		actions := c["actions"].([]any)
-		if len(actions) == 1 && actions[0] == "delete" || slices.Contains(actions, any("forget")) {
+		if (len(actions) == 1 && actions[0] == "delete") || slices.Contains(actions, "forget") {
 			continue
 		}
 		after, _ := c["after"].(map[string]any)

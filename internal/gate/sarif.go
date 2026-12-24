@@ -33,10 +33,17 @@ func sarif(r Report) sarifObject {
 		}
 		results = append(results, result)
 	}
+	properties := sarifObject{"mapped": mapped, "unmapped": len(results) - mapped, "summary": r.Summary, "policy_source": r.PolicySource, "profile": r.Profile}
+	if r.DocumentDigest != "" {
+		properties["document_digest"] = r.DocumentDigest
+		properties["document_kind"] = r.DocumentKind
+	} else {
+		properties["plan_digest"] = r.PlanDigest
+	}
 	run := sarifObject{
 		"tool":       sarifObject{"driver": sarifObject{"name": "IaC Policy Gate", "informationUri": "https://github.com/iacstack/iac-policy-gate", "rules": rules}},
 		"results":    results,
-		"properties": sarifObject{"mapped": mapped, "unmapped": len(results) - mapped, "summary": r.Summary, "policy_source": r.PolicySource, "profile": r.Profile},
+		"properties": properties,
 	}
 	return sarifObject{"version": "2.1.0", "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json", "runs": []sarifObject{run}}
 }

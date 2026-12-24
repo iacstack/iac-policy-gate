@@ -112,12 +112,16 @@ func TestObservationDetails(t *testing.T) {
 		for k, v := range base {
 			field[k] = v
 		}
-		if new(Check).readObservations([]any{field}) == nil {
+		if new(Check).readObservations([]any{field}, "") == nil {
 			t.Fatal("invalid observation accepted")
 		}
 	}
-	if new(Check).readObservations([]any{base, base}) == nil {
+	if new(Check).readObservations([]any{base, base}, "") == nil {
 		t.Fatal("duplicate identity accepted")
+	}
+	explicit := map[string]any{"resource_address": "a", "status": "fail", "message": "reason", "attribute": "name"}
+	if new(Check).readObservations([]any{base, explicit}, "name") == nil {
+		t.Fatal("default and explicit attributes produced the same finding twice")
 	}
 }
 

@@ -1,0 +1,25 @@
+# Example owned by the consumer. Select only the two checks needed here.
+schema_version: "1"
+packs: {common: "1.0.0", aws-iam: "1.0.0"}
+support_files: [policies/aws/iam/documents.rego]
+policies:
+  common.input:
+    pack: common
+    file: policies/common/attributes.rego
+    query: data.common.attributes.inputs
+    severity: medium
+    remediation: Use an approved lowercase environment name.
+    parameters:
+      targets:
+        terraform_data: {attribute: input, type: string, pattern: "^(dev|prod)$"}
+  iam.restricted:
+    pack: aws-iam
+    adapter: aws-iam
+    file: policies/aws/iam/grants.rego
+    query: data.iam.grants.restricted
+    severity: high
+    remediation: Remove the organization-restricted operation or review an exception.
+    parameters: {blocked: ["organizations:*"]}
+profiles:
+  review:
+    include_rules: [common.input, iam.restricted]

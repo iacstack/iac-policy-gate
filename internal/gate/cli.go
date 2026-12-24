@@ -80,7 +80,7 @@ func Run(args []string, stdout, stderr io.Writer) int {
 			for _, o := range c.Observations {
 				if o.Status != "pass" {
 					subject := o.ResourceAddress
-					if o.Attribute != "" {
+					if o.Attribute != "" && !iam {
 						subject += "." + o.Attribute
 					}
 					if o.index() >= 0 {

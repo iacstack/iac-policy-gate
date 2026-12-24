@@ -73,9 +73,6 @@ func (o Observation) identity(rule string) string {
 }
 
 func feedback(id, profile string, p Policy, o Observation, doc *iamFile) Finding {
-	if o.Attribute == "" {
-		o.Attribute = p.Attribute
-	}
 	if p.Remediation != "" {
 		o.Remediation = p.Remediation
 	}

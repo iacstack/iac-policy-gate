@@ -232,3 +232,23 @@ func TestInvalidPackConfiguration(t *testing.T) {
 		t.Fatal("invalid pattern silently accepted", r)
 	}
 }
+
+func TestCombinedProfile(t *testing.T) {
+	config := rootPath("policy-gate.packs.yaml")
+	code, r, _ := runJSON(t, config, rootPath("examples/packs/review.plan.json"), "--profile", "review", "--deploy-policy", rootPath("examples/deployment/deploy.rego"), "--deploy-context", rootPath("examples/deployment/uat-apply.json"))
+	if code != 0 || r.Summary.Evaluated != 2 || r.PolicySource.Packs["common"] != "1.0.0" || r.PolicySource.Packs["aws-iam"] != "1.0.0" || r.DeploymentDecision.Action != "Deny" {
+		t.Fatalf("combined profile: %+v", r)
+	}
+	expectStatuses(t, r, "common.input", "pass")
+	if len(r.Findings) != 1 || r.Findings[0].RuleID != "iam.restricted" || r.Findings[0].Evidence.Action != "organizations:*" || r.Summary.Indeterminate != 1 {
+		t.Fatal("wrong policy parameters or adapter input", r)
+	}
+	// Only the consumer's pattern applies here. The full Common example
+	// allows this fixture string, so changing packs must change the result.
+	code, r, _ = runJSON(t, config, rootPath("testdata/real/opentofu-1.13.11.json"), "--profile", "review")
+	if code != 0 {
+		t.Fatal(r)
+	}
+	expectStatuses(t, r, "common.input", "fail")
+	expectStatuses(t, r, "iam.restricted")
+}

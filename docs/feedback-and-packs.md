@@ -78,6 +78,15 @@ Only listed managed resource types with a planned state are checked. Deletion-on
 
 ## Combine or pin packs
 
+Try the [combined review profile](../policy-gate.packs.yaml) from the repository root. Its input pattern accepts `dev` and `prod`. Its IAM allow-statement restriction checks `organizations:*`. The sample returns one finding plus one unresolved rule. The two queries receive separate parameters and share the same deployment decision.
+
+```sh
+./bin/iac-policy-gate evaluate --config policy-gate.packs.yaml --profile review \
+  --plan examples/packs/review.plan.json --format json \
+  --deploy-policy examples/deployment/deploy.rego \
+  --deploy-context examples/deployment/uat-apply.json
+```
+
 Each directory contains a self-contained config and Rego files. Pin the source revision for each pack independently in your own checkout. Copy both trees below one trusted config root to compose them. Merge their `packs`, `policies`, `support_files` and `modules`, prefixing Rego paths with the appropriate subdirectories. Define an explicit profile such as `include_rules: [common.ownership, iam.pass-role]`. Keep the IAM document helper in `support_files`. Test the resulting content digest before promotion. No automatic fetch, registry or default policy selection is added.
 
 The evaluator exposes only the selected rule's YAML `parameters` as OPA `data.parameters`. Existing checks still receive the unmodified plan as `input`. The optional `adapter: aws-iam` provides a typed document list to IAM Rego. The deployment policy always receives the original plan and report. The content digest covers the raw config, selected rules and support files. Treat all policy sources as trusted code. See the [IAM rule guide and technical comparison](iam-policy-pack.md).

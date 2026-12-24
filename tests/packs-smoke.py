@@ -37,6 +37,8 @@ def validate(path, report):
     assert [r["id"] for r in driver["rules"]] == sorted({f["rule_id"] for f in report["findings"]})
     assert len(run["results"]) == len(report["findings"])
     assert run["properties"]["summary"] == report["summary"]
+    for key in ("plan_digest", "document_digest", "document_kind"):
+        assert run["properties"].get(key) == report.get(key)
     for result, finding in zip(run["results"], report["findings"]):
         assert result["ruleId"] == finding["rule_id"] and result["message"]["text"]
         assert result["level"] in ("warning", "error", "note")

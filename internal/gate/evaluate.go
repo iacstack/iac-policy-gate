@@ -133,7 +133,7 @@ func clean(s string) string {
 		return c
 	}, s)
 }
-func (c *Check) readObservations(value any) error {
+func (c *Check) readObservations(value any, defaultAttribute string) error {
 	arr, ok := value.([]any)
 	if !ok {
 		return errors.New("policy must produce an array of observations")
@@ -156,7 +156,7 @@ func (c *Check) readObservations(value any) error {
 		if len(msg) > 2048 || (status != "pass" && (!mok || strings.TrimSpace(msg) == "")) {
 			return errors.New("failed or indeterminate check needs a short reason")
 		}
-		obs := Observation{ResourceAddress: clean(addr), Status: status, Message: clean(msg)}
+		obs := Observation{ResourceAddress: clean(addr), Status: status, Message: clean(msg), Attribute: defaultAttribute}
 		if err := obs.readDetails(o); err != nil {
 			return err
 		}
@@ -181,7 +181,10 @@ func (c *Check) readObservations(value any) error {
 		if a.Attribute != b.Attribute {
 			return a.Attribute < b.Attribute
 		}
-		return a.index() < b.index()
+		if a.index() != b.index() {
+			return a.index() < b.index()
+		}
+		return a.identity(c.RuleID) < b.identity(c.RuleID)
 	})
 	switch {
 	case c.FindingCount > 0:
@@ -268,7 +271,7 @@ func evaluate(ctx context.Context, x Resolved, plan map[string]any, planDigest, 
 			return Report{}, fmt.Errorf("policy %s returned an undefined or ambiguous result", id)
 		}
 		check := Check{RuleID: id, Observations: []Observation{}}
-		if err := check.readObservations(res[0].Expressions[0].Value); err != nil {
+		if err := check.readObservations(res[0].Expressions[0].Value, p.Attribute); err != nil {
 			return Report{}, fmt.Errorf("policy %s: %w", id, err)
 		}
 		out.Summary.Evaluated++
