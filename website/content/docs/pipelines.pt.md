@@ -21,7 +21,7 @@ case "$(uname -m)" in
   *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
 esac
 
-version=v1.2.0
+version=v1.2.1
 archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
 base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
 bin_dir="$PWD/bin"
@@ -315,7 +315,7 @@ permissions:
   contents: read
 
 env:
-  GATE_VERSION: v1.2.0
+  GATE_VERSION: v1.2.1
   TERRAFORM_VERSION: "1.17.2"
   TF_IN_AUTOMATION: "true"
 

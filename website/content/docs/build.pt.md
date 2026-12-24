@@ -11,7 +11,7 @@ Se você só quer usar regras do seu fork, **não precisa** de outro binário. F
 
 ## Build na raiz do fork
 
-Para o código da v1.2.0, instale **Go 1.26 ou compatível** conforme o [`go.mod`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/go.mod). O primeiro build pode baixar as dependências Go.
+Para o código da v1.2.1, instale **Go 1.26 ou compatível** conforme o [`go.mod`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/go.mod). O primeiro build pode baixar as dependências Go.
 
 ~~~bash
 go version
@@ -26,7 +26,7 @@ O binário local sem metadados de release responde `dev` em `--version`. Isso é
 
 A CLI lê `policy-gate.yaml` na pasta de onde é chamada; o perfil padrão é `basic`. Você pode manter um `policy-gate.yaml` do seu time no checkout e rodar dali. No runner, prefira o caminho explícito pra não depender do diretório atual.
 
-Se quiser outro **arquivo local** por padrão no seu build, altere o segundo argumento de `flags.String("config", ...)` em [`internal/gate/cli.go`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/internal/gate/cli.go), por exemplo:
+Se quiser outro **arquivo local** por padrão no seu build, altere o segundo argumento de `flags.String("config", ...)` em [`internal/gate/cli.go`](https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/internal/gate/cli.go), por exemplo:
 
 ~~~text
 config := flags.String("config", "company/policy-gate.yaml", "local policy configuration")

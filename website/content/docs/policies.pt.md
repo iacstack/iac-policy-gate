@@ -70,7 +70,7 @@ unknown_owner(change) if {
 
 ## 2. Registre e selecione {#step-2}
 
-Salve como `policy-gate.team.yaml` na raiz do checkout da v1.2.0. A consulta liga o pacote Rego à regra exportada e o caminho do arquivo é relativo à configuração. O módulo abaixo é só um grupo reutilizável de checagens; não é um módulo Terraform.
+Salve como `policy-gate.team.yaml` na raiz do checkout da v1.2.1. A consulta liga o pacote Rego à regra exportada e o caminho do arquivo é relativo à configuração. O módulo abaixo é só um grupo reutilizável de checagens; não é um módulo Terraform.
 
 ~~~bash
 (set -o noclobber; cat > policy-gate.team.yaml <<'YAML'

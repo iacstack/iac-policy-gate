@@ -23,7 +23,7 @@ No. Check out the policy pack at an approved Git revision and pass a local confi
 
 ## What platforms can run the published binary?
 
-The v1.2.0 downloads are Linux amd64/arm64. Windows can use WSL; on macOS use a Linux environment or [build from source](../build/).
+The v1.2.1 downloads are Linux amd64/arm64. Windows can use WSL; on macOS use a Linux environment or [build from source](../build/).
 
 ## Can I use my own rules?
 

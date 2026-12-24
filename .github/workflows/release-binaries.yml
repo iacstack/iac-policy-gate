@@ -54,12 +54,13 @@ jobs:
           go test -mod=readonly ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
-          bash scripts/package-release.sh "$VERSION" dist-release
-          (cd dist-release && sha256sum -c SHA256SUMS)
+          # The source packager rechecks the checkout after building both binaries.
+          bash scripts/package-release.sh "$VERSION" "$RUNNER_TEMP/dist-release"
+          (cd "$RUNNER_TEMP/dist-release" && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: versioned-linux-binaries
-          path: dist-release/
+          path: ${{ runner.temp }}/dist-release/
           if-no-files-found: error
           retention-days: 14
   publish:

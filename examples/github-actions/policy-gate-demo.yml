@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  GATE_VERSION: v1.2.0
+  GATE_VERSION: v1.2.1
   TERRAFORM_VERSION: "1.17.2"
   TF_IN_AUTOMATION: "true"
 

@@ -5,7 +5,7 @@ url: /feedback-packs/
 weight: 20
 ---
 
-Use the [verified v1.2.0 binary](../quickstart/#step-2) and matching checkout. Neither pack runs by default. No cloud account is required.
+Use the [verified v1.2.1 binary](../quickstart/#step-2) and matching checkout. Neither pack runs by default. No cloud account is required.
 
 ## Review a synthetic change
 

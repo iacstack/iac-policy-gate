@@ -53,7 +53,7 @@ decision := {"action": "Deny", "reason": "Required checks were inconclusive."} i
 
 Na esteira, use as três rotas no [exemplo completo de GitHub Actions](../pipelines/#github-actions).
 
-<aside>O parecer YAML opcional (<code>pass</code>, <code>warn</code>, <code>deny</code>) é outro recurso e não substitui a decisão de deploy. <a href="https://github.com/iacstack/iac-policy-gate/blob/v1.2.0/docs/decision-policy.md">Ver o contrato do parecer</a>.</aside>
+<aside>O parecer YAML opcional (<code>pass</code>, <code>warn</code>, <code>deny</code>) é outro recurso e não substitui a decisão de deploy. <a href="https://github.com/iacstack/iac-policy-gate/blob/v1.2.1/docs/decision-policy.md">Ver o contrato do parecer</a>.</aside>
 
 <aside><strong>Antes de avançar:</strong> O mesmo plan dá <code>Allow</code> em UAT e <code>RequireApproval</code> em produção. Um plan com violação dá <code>Deny</code>.</aside>
 
