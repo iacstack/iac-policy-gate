@@ -4,7 +4,7 @@ This is the repository's operational entry point. See [architecture](architectur
 
 ## Development and regression
 
-Work in an isolated feature branch based on the intended source SHA; keep the working tree clean for package/provenance tests. The minimum Go version is declared in [go.mod](../go.mod). Both official validation and release build use the same pinned toolchain in [.go-version](../.go-version); record `go version` and actual SHA. Build dependencies may be downloaded on a first run. The application evaluates offline.
+Work in an isolated feature branch based on the intended source SHA; keep the working tree clean for package/provenance tests. The minimum Go version is declared in [go.mod](../go.mod). Both package qualification and the official release build use the same pinned toolchain in [.go-version](../.go-version); record `go version` and actual SHA. Build dependencies may be downloaded on a first run. The application evaluates offline.
 
 Prerequisites: Linux, Bash, Go, Python 3 with venv, jq, curl, GNU tar/coreutils and Git. For cross-architecture execution on x86-64, install `qemu-user` (provides `qemu-aarch64`); use a native ARM runner when available, or QEMU on ARM to exercise x86-64. Prefer isolated runners, no production credentials.
 
@@ -13,20 +13,15 @@ test -z "$(gofmt -l cmd internal)"
 python3 scripts/check-license.py
 python3 tests/licensing/test_source_inputs.py
 python3 tests/licensing/test_license_scope.py
+python3 tests/licensing/test_release_packet.py
 go test -mod=readonly -cover ./...
 go vet -mod=readonly ./...
 python3 tests/check_aws_fsbp_catalog.py
 python3 scripts/check-markdown-links.py
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
-CGO_ENABLED=0 go build -buildvcs=false -mod=readonly -trimpath -o "$work/iac-policy-gate" ./cmd/iac-policy-gate
-export IAC_POLICY_GATE_BIN="$work/iac-policy-gate"
-for smoke in smoke aws-fsbp-smoke deployment-smoke; do
-  bash "tests/$smoke.sh"
-done
-bash scripts/setup-sarif-check.sh "$work/sarif-check"
-SARIF_SCHEMA="$work/sarif-check/schema.json" "$work/sarif-check/venv/bin/python" tests/packs-smoke.py
+
 ```
+
+Do not compile a separate development binary merely to repeat package smoke. For a local diagnostic build, clearly label it as non-release; use package acceptance below for release-like tests.
 
 Use `go test -mod=readonly -run 'TestName' -v ./internal/gate` for targeted diagnosis; never replace full regression with a selective success unless the release scope explicitly permits it. Re-run the original failure and affected regression. For exploratory contract investigations (not acceptance tests), run `IAC_POLICY_GATE_CONTRACT_PROBE=1 go test -mod=readonly -run '^TestContractProbes$' -count=1 -v ./internal/gate`: log behavior for ambiguous JSON and nondeterministic policy built-ins. A probe completing does not establish a safety guarantee; report observed output, classify the gap and obtain design approval before changing contract semantics.
 
@@ -36,9 +31,9 @@ Existing coverage includes valid/invalid profiles, observations, advisory, deplo
 
 | Workflow | Trigger and scope |
 | --- | --- |
-| [Validation](../.github/workflows/ci.yml) | Pull requests, configured pushes and manual runs. Go/static/licensing/catalog checks; actual Linux binary smoke; offline source rebuild; separate package acceptance exercises extracted archives on both advertised architectures (native or emulated) on runtime/build/test/release-affecting changes or explicit manual validation. Editorial-only changes skip package acceptance and report that skip; baseline CI still runs on every eligible SHA, and a release always qualifies its exact packages. Technical validation does not confer distribution approval. Existing public binary upload remains guarded by the artifact-specific review; without it, upload is skipped. |
+| [Validation](../.github/workflows/ci.yml) | Pull requests, main pushes and manual runs. Go/static/licensing/catalog checks on each SHA. One extracted test-only package qualification on runtime/build/test/release-affecting changes or explicit manual validation; includes all CLI smoke, both advertised architectures and the offline source rebuild. Editorial-only changes skip package qualification and report it explicitly. The diagnostic contract probe is manual; it is not acceptance. No public binary artifacts, tags or releases. |
 | [Documentation](../.github/workflows/documentation.yml) | Pull requests affecting site or repository docs; manual build. Hugo preview/link validation plus repo Markdown links. Production Pages deployment is a separate explicitly requested dispatch on main; never set publish merely to test docs. |
-| [Release binaries](../.github/workflows/release-binaries.yml) | Stable version tag or explicitly requested manual dispatch from main. Verify commit/tag and current distribution approval first, build exact reviewed source, verify archives and run extracted artifact acceptance before upload and draft staging. This workflow does not promote Latest. Do not trigger during ordinary validation. |
+| [Release binaries](../.github/workflows/release-binaries.yml) | Single manual workflow on main, with `prepare` and `promote` phases. Prepare requires explicit source SHA, green main validation for that SHA and exact distribution approval, builds once, tests both extracted packages and offline source, stages private draft and verifies downloaded bytes. Promote requires version, same source SHA, draft ID and approved SHA-256 of SHA256SUMS. No build or full regression in promote. Only official promotion publishes Latest and validates anonymous downloads. No PAT or local upload. |
 
 For site changes use [website/README.md](../website/README.md): from `website/`, `npm ci --ignore-scripts` then `hugo --gc --minify --panicOnWarning`; from root, `python3 website/scripts/check_links.py website/public`. Review EN and PT-BR content and all changed examples. Do not commit generated output.
 
@@ -56,7 +51,13 @@ SARIF_SCHEMA="$work/sarif-check/schema.json" \
   bash scripts/verify-release-artifacts.sh v0.0.0 "$work/dist"
 ```
 
-The verifier checks the hashes/files, source version and revision, notices, GOARCH, toolchain and version of each extracted CLI. It executes text/JSON, deployment, AWS FSBP, Common, IAM and SARIF smoke for every supported architecture. The CI job resolves the Ubuntu QEMU package version once, installs that exact version, checks the installed package and logs the emulator version (the package pin is per run, so security updates are not frozen indefinitely). The wrapper explicitly reports native vs QEMU execution; missing emulator/unsupported architecture fails, never counts as passed. A source archive is also rebuilt offline by PR CI; check `SOURCE_BUILD_NOTES` for matching release toolchain and instructions. Use a clean checkout at the exact candidate SHA to verify actual release packages and their matching policy/example fixtures.
+The verifier checks the hashes/files, source version and revision, notices, GOARCH, toolchain and version of each extracted CLI. It executes text/JSON, deployment, AWS FSBP, Common, IAM and SARIF smoke for every supported architecture. The CI job resolves the Ubuntu QEMU package version once, installs that exact version, checks the installed package and logs the emulator version (the package pin is per run, so security updates are not frozen indefinitely). The wrapper explicitly reports native vs QEMU execution; missing emulator/unsupported architecture fails, never counts as passed. The paired source archive is rebuilt offline once by the same verifier; check `SOURCE_BUILD_NOTES` for matching release toolchain and instructions. Use a clean checkout at the exact candidate SHA to verify actual release packages and their matching policy/example fixtures.
+
+## Change scope and evidence reuse
+
+The stable baseline always runs Go unit/static/licensing/catalog/link checks. On runtime, contract, policy/pack, dependency, test fixture, workflow/build or unclassified changes, package acceptance runs once against the selected committed candidate. It tests each architecture's exact extracted binary; an additional pre-tar or separately compiled amd64 smoke proves no additional guarantee. For editorial-only changes the packaging suite is SKIPPED, not passed. Diagnostic probes remain manually available. Consumer integrations involving Kubernetes or cloud are separate and must be explicitly authorized; do not launch Kind/EKS for this standalone CLI.
+
+Record the exact source SHA, toolchain, policy/fixture revision, workflow ID, case and environment. Reuse a successful same-SHA main validation in release preparation, not an earlier branch, altered fixture, or failed/skipped test. The versioned release packet has different bytes from test-only v0.0.0, so the exact packet always receives acceptance. If a case fails, preserve the failed receipt, classify product vs harness/environment versus unknown, retest the affected case and dependent coverage. A product fix creates a new candidate. Unknown changes fail closed; do not reduce scope simply to pass.
 
 ## Upgrade / rollback and release promotion
 
@@ -64,13 +65,30 @@ The deployment unit is a binary plus independently pinned policy checkout, not a
 
 For rollback, switch the caller back to the verified previous binary **and** previously approved compatible policy/config revision, rerun local policy/decision checks, and ensure authorized pipeline routing is intact. Do not modify state/apply anything during this acceptance. Never relabel or rebuild a historical release. [Historical licensing restrictions](licensing.md) apply to prior archives; use only permissible artifacts.
 
-For a release:
+For a release, use one path: `release-binaries.yml` on `main`. Do not manually tag to trigger a build, build locally to ship, or upload through a personal session.
 
-1. Freeze the candidate commit, complete qualification and documentation/change review. Check the precise release version, no tag collision, and source/notice inventory. Record exact SHA, product and test inputs, workflow results, native/emulated evidence, failures and retests.
-2. Obtain current artifact-specific rights/distribution approval; `python3 scripts/check-license.py --release` must pass on the reviewed revision, including the tracked-input digest. A documentation-only change can invalidate that digest. Do not rewrite the approval for CI convenience.
-3. With authorization to prepare a release, run the official workflow on that exact main revision. It stages a **draft**, not Latest. Verify the draft assets downloaded unchanged: SHA256SUMS, source revision/version/toolchain and notices, actual extracted CLI on both supported architectures and the previous-version/rollback rehearsal. Keep evidence for exact assets; if anything changes, requalify.
-4. Obtain explicit maintainer signoff for the version, SHA, artifacts/digests and qualified limitations before promotion (release approval). Then publish the verified draft unchanged, check downloads and Latest, and verify the corresponding docs only when authorized. Never overwrite a published tag/release. If the evidence no longer matches, do not publish.
+1. **Qualify and document.** Freeze the candidate at main, verify green main CI and record exact SHA/tree, coverage, failures and retests, clean-install and previous-version comparison/rollback evidence, changelog and bilingual docs. Changes to source, pack, fixtures, build inputs or reviewed documentation invalidate the corresponding evidence as described above.
+2. **Distribution review.** Obtain current artifact-specific rights/distribution approval; `python3 scripts/check-license.py --release` must pass on the reviewed revision, including the full tracked-input digest. A documentation-only change can invalidate that digest. Do not rewrite the approval for CI convenience; record the maintainer's real decision. This step is separate from final release approval.
+3. **Prepare one draft (no publication).** In GitHub Actions, choose Release binaries → Run workflow (main), phase `prepare`, version `vX.Y.Z`, source_sha = the exact frozen main SHA. Equivalent command for an authenticated authorized maintainer:
 
+   ```bash
+   gh workflow run release-binaries.yml --ref main \
+     -f phase=prepare -f version=vX.Y.Z -f source_sha=FULL_40_CHARACTER_SHA
+   ```
+
+   The workflow checks the exact successful main validation, prepares amd64/arm64 binaries, notices and source once, runs full extracted CLI and offline source acceptance, stages the draft using the scoped GitHub Actions token and verifies draft readback. No package is uploaded to the public CI artifact store. Record the run, draft database ID, SHA-256 of SHA256SUMS and individual archive digests from its summary. The draft is the release storage; no separate locally generated package may replace it.
+4. **Review exact draft and G2.** Download from the authorized draft and verify the recorded manifest and assets; compare previous binary/policy and rehearse rollback as above, record limitations and accepted documentation. If checks fail or inputs change, stop. Obtain explicit human signoff binding version, full SHA, draft ID and manifest SHA-256 with the evidence and limitations. A green prepare alone is not G2.
+5. **Promote the same draft.** Dispatch the same workflow on main, phase `promote`, with the reviewed version, source_sha, draft_id and manifest_sha256:
+
+   ```bash
+   gh workflow run release-binaries.yml --ref main \
+     -f phase=promote -f version=vX.Y.Z -f source_sha=FULL_40_CHARACTER_SHA \
+     -f draft_id=REVIEWED_DRAFT_ID -f manifest_sha256=REVIEWED_64_CHARACTER_SHA256
+   ```
+
+   It revalidates distribution rights on the source revision, tag/draft ID and the four downloaded files against the approved manifest before publishing the exact draft by ID. It does not rebuild, re-upload, or repeat functional tests. Verify Latest, tag source SHA and anonymous downloads; CI reports the readback. Never overwrite a published tag/release.
+
+**Failure handling:** if prepare fails before staging, investigate the failure and only rerun the affected qualification/build when needed; a newly built packet requires fresh G2. If a draft already exists, prepare refuses to rebuild or replace it. Inspect the existing draft and take a fresh decision if incomplete, never delete/replace it routinely. If promotion fails before publication, validate the same draft, exact approved hashes, permissions and prior complete prepare evidence before retrying the promote phase. If publication already happened but verification failed, check the released ID/tag and public downloads, do not rerun prepare or overwrite it; report discrepancies. Never alter the version's bytes to make checks pass.
 ### Evidence
 
 Record: exact SHA/tree and Go version; workflow run/job URL; case ID, command, input and pack revision/hash; expected vs actual outcome (PASS, FAIL, BLOCKED, SKIPPED, NOT_RUN); architecture and execution mode; checksum/source identity; original failure and retest. Record scope and unresolved gaps; no raw plan/state/credential or private log in public artifacts. Release review records distribution approval and artifact/evidence identity separately from validation success.

@@ -1,12 +1,16 @@
-name: MVP validation
+name: Policy Gate validation
 on:
   pull_request:
   push:
-    branches: [main, mvp/local-policy-gate, feat/aws-fsbp-pack]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
@@ -25,59 +29,19 @@ jobs:
           python3 scripts/check-license.py
           python3 tests/licensing/test_source_inputs.py
           python3 tests/licensing/test_license_scope.py
+          python3 tests/licensing/test_release_packet.py
           go test -mod=readonly -cover ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
           python3 scripts/check-markdown-links.py
           [[ $(go env GOVERSION) == "go$(cat .go-version)" ]]
       - name: Investigate input and Rego contract hypotheses (diagnostic only)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           IAC_POLICY_GATE_CONTRACT_PROBE=1 go test -mod=readonly -run '^TestContractProbes$' -count=1 -v ./internal/gate | tee "$RUNNER_TEMP/contract-probes.log"
           { echo "### Contract probes (observations, not acceptance)"; echo '```'; cat "$RUNNER_TEMP/contract-probes.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Build and smoke-test the Linux binary
-        env:
-          CGO_ENABLED: '0'
-        run: |
-          mkdir -p dist
-          go build -buildvcs=false -mod=readonly -trimpath -o dist/iac-policy-gate ./cmd/iac-policy-gate
-          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/smoke.sh
-          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/aws-fsbp-smoke.sh
-          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" bash tests/deployment-smoke.sh
-          bash scripts/setup-sarif-check.sh "$RUNNER_TEMP/sarif-check"
-          export SARIF_SCHEMA="$RUNNER_TEMP/sarif-check/schema.json"
-          IAC_POLICY_GATE_BIN="$PWD/dist/iac-policy-gate" "$RUNNER_TEMP/sarif-check/venv/bin/python" tests/packs-smoke.py
-          bash scripts/collect-licenses.sh dist/legal ./cmd/iac-policy-gate
-          source_archive=$(bash scripts/package-corresponding-source.sh "$PWD/dist" | tail -n 1)
-          test "$(tar -xOf "$source_archive" source/SOURCE_VERSION)" = dev
-          test "$(tar -xOf "$source_archive" source/SOURCE_REVISION)" = "$GITHUB_SHA"
-          mkdir "$RUNNER_TEMP/source-rebuild"
-          tar -xzf "$source_archive" -C "$RUNNER_TEMP/source-rebuild"
-          (cd "$RUNNER_TEMP/source-rebuild/source"; GOPROXY=off go build -buildvcs=false -mod=vendor -trimpath -ldflags='-X main.version=dev' -o "$RUNNER_TEMP/gate-source-rebuild" ./cmd/iac-policy-gate)
-          test "$("$RUNNER_TEMP/gate-source-rebuild" --version)" = dev
-          cd dist
-          sha256sum iac-policy-gate *_source.tar.gz > SHA256SUMS
-      - name: Check approval before public binary artifact upload
-        id: distribution
-        run: |
-          artifact_exit=0
-          python3 scripts/check-license.py --artifact-upload-check || artifact_exit=$?
-          case "$artifact_exit" in
-            0) printf 'allowed=true\n' >> "$GITHUB_OUTPUT" ;;
-            3)
-              printf 'allowed=false\n' >> "$GITHUB_OUTPUT"
-              echo 'Public binary artifact skipped: distribution review is not approved for these inputs.'
-              ;;
-            *) exit "$artifact_exit" ;;
-          esac
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        if: steps.distribution.outputs.allowed == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        with:
-          name: iac-policy-gate-linux-amd64
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-
   qualify-packages:
+    needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

@@ -11,6 +11,7 @@ These records capture durable product decisions and their rationale, not a relea
 | [0005](0005-opt-in-packs-and-evidence-limits.md) | Accepted | Opt-in policy packs and evidence-bounded coverage |
 | [0006](0006-offline-iam-analysis.md) | Accepted | Analyze rendered IAM documents offline without claiming effective permissions |
 | [0007](0007-apache-2-and-release-provenance.md) | Accepted | Apache-2.0 project source and artifact-specific distribution review |
+| [0008](0008-single-release-pipeline.md) | Accepted | One release workflow, evidence-based qualification and unchanged promotion |
 
 Consult existing records when qualifying a requirement or designing a change. Use sequential numbers and the status Proposed, Accepted, Rejected or Superseded. Record context, actual alternatives, decision, consequences, validation and references. A material new decision requires maintainer acceptance before being marked Accepted. Preserve previous records; when superseding one, link the successor and mark the prior record Superseded instead of silently rewriting history. Do not record private credentials, internal discussions or sensitive plan data.
 

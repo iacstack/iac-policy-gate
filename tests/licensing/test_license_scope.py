@@ -4,10 +4,8 @@
 from pathlib import Path
 import hashlib
 import json
-import os
 import subprocess
 import tempfile
-import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,28 +102,15 @@ class ScopeTests(unittest.TestCase):
             (root / 'LICENSE').write_text('Wrong license')
             self.assertNotEqual(self.check(root).returncode, 0)
 
-    def test_public_ci_upload_only_after_authoritative_check_success(self):
+    def test_validation_has_no_distribution_route(self):
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
-        shell = textwrap.dedent(workflow.split('        id: distribution\n', 1)[1]
-                               .split('        run: |\n', 1)[1].split('      - uses:', 1)[0])
-        self.assertIn('python3 scripts/check-license.py --artifact-upload-check || artifact_exit=$?', shell)
-        self.assertIn("steps.distribution.outputs.allowed == 'true'", workflow)
+        self.assertNotIn('actions/upload-artifact@', workflow)
+        self.assertNotIn('gh release', workflow)
+        self.assertNotIn('contents: write', workflow)
+        self.assertEqual(workflow.count('bash scripts/package-release.sh'), 1)
+        self.assertEqual(workflow.count('bash scripts/verify-release-artifacts.sh'), 1)
+        self.assertNotIn('go build', workflow)
         self.assertNotIn('continue-on-error', workflow)
-        for exit_code in (0, 3, 1, 17):
-            with self.subTest(exit_code=exit_code), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                stub = root / 'python3'
-                stub.write_text('#!/bin/sh\nexit ' + str(exit_code) + '\n')
-                stub.chmod(0o755)
-                output = root / 'output'
-                env = dict(os.environ, PATH=str(root) + ':' + os.environ['PATH'], GITHUB_OUTPUT=str(output))
-                result = subprocess.run(['bash', '-euc', shell], cwd=root, env=env, capture_output=True, text=True)
-                if exit_code in (0, 3):
-                    self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertEqual(output.read_text(), 'allowed=' + ('true' if exit_code == 0 else 'false') + '\n')
-                else:
-                    self.assertEqual(result.returncode, exit_code)
-                    self.assertFalse(output.exists())
 
     def test_artifact_mode_rejects_real_validation_errors_instead_of_policy_skip(self):
         for failure in ('license', 'json', 'source', 'schema'):
@@ -147,16 +132,24 @@ class ScopeTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertNotEqual(result.returncode, 3)
 
-    def test_release_workflow_still_blocks_before_packaging_and_upload(self):
+    def test_release_workflow_still_blocks_before_packaging_and_staging(self):
         workflow = (ROOT / '.github/workflows/release-binaries.yml').read_text()
         self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('bash scripts/package-release.sh'))
-        self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('actions/upload-artifact@'))
+        self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('gh release create'))
+        self.assertNotIn('actions/upload-artifact@', workflow)
+        self.assertNotIn('push:', workflow)
+        self.assertEqual(workflow.count('bash scripts/package-release.sh'), 1)
+        promote = workflow.split('  promote:', 1)[1]
+        self.assertNotIn('go build', promote)
+        self.assertNotIn('scripts/package-release.sh', promote)
+        self.assertLess(promote.index('scripts/check-release-packet.py'), promote.index('gh api --method PATCH'))
 
     def test_release_outputs_stay_outside_the_reviewed_checkout(self):
         workflow = (ROOT / '.github/workflows/release-binaries.yml').read_text()
         self.assertIn('bash scripts/package-release.sh "$VERSION" "$RUNNER_TEMP/dist-release"', workflow)
-        self.assertIn('cd "$RUNNER_TEMP/dist-release" && sha256sum -c SHA256SUMS', workflow)
-        self.assertIn('path: ${{ runner.temp }}/dist-release/', workflow)
+        self.assertIn('bash scripts/verify-release-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist-release"', workflow)
+        self.assertIn('"$RUNNER_TEMP/dist-release"', workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
 
 
 if __name__ == '__main__':
