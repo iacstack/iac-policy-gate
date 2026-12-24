@@ -9,7 +9,7 @@ weight: 13
 
 **Before you start:** Use Bash and jq. Install the binary once in this step.
 
-**macOS:** the published archives are Linux amd64/arm64 only. Use a Linux container/VM or follow [Build from source](../build/) on a Mac with the Go version in the release’s `go.mod`; there is no official macOS binary in v1.1.0.
+**macOS:** the published archives are Linux amd64/arm64 only. Use a Linux container/VM or follow [Build from source](../build/) on a Mac with the Go version in the release’s `go.mod`; there is no official macOS binary in v1.2.0.
 
 ## 1. Fork the repository {#step-1}
 
@@ -17,7 +17,7 @@ Fork [IaC Policy Gate](https://github.com/iacstack/iac-policy-gate) on your Git 
 
 ## 2. Put the binary in your checkout {#step-2}
 
-A fork copies the Git files. Do not rely on upstream release downloads appearing in the fork. Use the [official v1.1.0 binary](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.1.0) and install it in `bin/` in the checkout without committing the executable. On Linux or WSL, with curl, tar, sha256sum and jq:
+A fork copies the Git files. Do not rely on upstream release downloads appearing in the fork. Use the [official v1.2.0 binary](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) and install it in `bin/` in the checkout without committing the executable. On Linux or WSL, with curl, tar, sha256sum and jq:
 
 ~~~bash
 set -e
@@ -27,7 +27,7 @@ case "$(uname -m)" in
   *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
 esac
 
-version=v1.1.0
+version=v1.2.0
 archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
 base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
 bin_dir="$PWD/bin"

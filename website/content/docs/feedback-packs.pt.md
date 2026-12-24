@@ -5,7 +5,7 @@ url: /pt/feedback-packs/
 weight: 20
 ---
 
-**Em desenvolvimento.** Use um [binário compilado](../build/) a partir do mesmo checkout. Estes exemplos exigem recursos posteriores à v1.1.0. Não é preciso ter conta na nuvem.
+Use o [binário verificado da v1.2.0](../quickstart/#step-2) e o checkout correspondente. Os dois pacotes são opcionais. Não é preciso ter conta na nuvem.
 
 ## Revise uma mudança sintética
 

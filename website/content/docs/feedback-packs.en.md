@@ -5,7 +5,7 @@ url: /feedback-packs/
 weight: 20
 ---
 
-**Development preview.** Use a [source build](../build/) from the same checkout. These examples require features beyond v1.1.0. They need no cloud account.
+Use the [verified v1.2.0 binary](../quickstart/#step-2) and matching checkout. Neither pack runs by default. No cloud account is required.
 
 ## Review a synthetic change
 

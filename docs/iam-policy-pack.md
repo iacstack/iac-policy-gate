@@ -1,6 +1,6 @@
 # AWS IAM Policy Pack 1.0.0
 
-This optional development pack evaluates rendered policy documents offline. Start with the [CLI examples](feedback-and-packs.md) and [configuration](../policies/aws/iam/policy-gate.yaml). Use profile `basic` for all six rules, `permissions` for grants or `trust` for role trust only. No AWS API, credentials, account inventory or access to Terraform state is required.
+This optional pack evaluates rendered policy documents offline. Start with the [CLI examples](feedback-and-packs.md) and [configuration](../policies/aws/iam/policy-gate.yaml). Use profile `basic` for all six rules, `permissions` for grants or `trust` for role trust only. No AWS API, credentials, account inventory or access to Terraform state is required.
 
 ## What the plan proves
 

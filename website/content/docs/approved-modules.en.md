@@ -9,7 +9,7 @@ weight: 16
 
 **Before you start:** After you understand the three outcomes, combine Rego, a profile, and a deployment policy in one exercise.
 
-From the checkout root, use the v1.1.0 binary and jq. See the [quickstart](../quickstart/) for setup and run both blocks in the same terminal.
+From the checkout root, use the v1.2.0 binary and jq. See the [quickstart](../quickstart/) for setup and run both blocks in the same terminal.
 
 ## 1. Define what is approved {#step-1}
 

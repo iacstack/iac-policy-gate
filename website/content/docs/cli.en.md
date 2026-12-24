@@ -1,13 +1,13 @@
 ---
 title: CLI reference
-description: Commands, flags, and exit codes for IaC Policy Gate v1.1.0.
+description: Commands, flags, and exit codes for IaC Policy Gate v1.2.0.
 url: /cli/
 weight: 19
 ---
 
 ## Commands {#commands}
 
-**Development preview.** See [structured feedback and optional packs](../feedback-packs/) for SARIF and standalone IAM commands built from source. The reference below covers v1.1.0.
+Use `--sarif NEW_PATH` alongside text or JSON to write a new SARIF 2.1.0 file. Run `iac-policy-gate evaluate-iam --policy FILE --kind identity|trust|resource --config PATH` for a standalone IAM document. Choose one kind. Standalone evaluation rejects deployment flags. See [examples and profiles](../feedback-packs/).
 
 <dl>
 <dt><code>iac-policy-gate evaluate --plan PATH</code></dt><dd>Evaluate a plan with the selected policy pack.</dd>

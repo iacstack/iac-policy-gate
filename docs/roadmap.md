@@ -1,13 +1,13 @@
 # MVP and policy-pack roadmap
 
-> **Status.** The published CLI baseline is v1.1.0. This development checkout adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md) for review. Both optional packs declare their own version 1.0.0. No pack or CLI release is implied.
+> **Status.** Version 1.2.0 adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md). Each optional pack declares its own version 1.0.0.
 
 ## Review and qualification
 
 - [x] Preserve schema 1, independent deployment decisions and unresolved evidence. Add deterministic guidance and optional SARIF output with explicit mapping status.
 - [x] Test a source-backed standalone JSON statement and unmapped plans against the SARIF schema and GitHub location requirements. Keep counts for CI.
 - [x] Supply configurable Common and IAM rules, plan fixtures and a standalone IAM review path.
-- [ ] Verify a displayed code-scanning alert in an authorized GitHub test environment. The validation workflow performs no upload.
+- [x] Confirm the synthetic iam.pass-role alert in GitHub code scanning on the development branch at examples/packs/identity.json, line 4. The validation workflow performs no upload.
 - [ ] Collect external feedback on remediation, onboarding and policy configuration. Consider richer source provenance and a future read-only MCP consumer separately.
 
 ## Milestone 0 · Prove the five-minute experience

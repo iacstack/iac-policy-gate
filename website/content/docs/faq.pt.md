@@ -23,7 +23,7 @@ Não. Faça checkout de uma revisão aprovada do pacote de políticas e informe 
 
 ## Em quais plataformas o binário é publicado?
 
-A v1.1.0 oferece Linux amd64/arm64. No Windows, use WSL; no macOS, use um ambiente Linux ou [compile do código-fonte](../build/).
+A v1.2.0 oferece Linux amd64/arm64. No Windows, use WSL; no macOS, use um ambiente Linux ou [compile do código-fonte](../build/).
 
 ## Posso escrever minhas regras?
 

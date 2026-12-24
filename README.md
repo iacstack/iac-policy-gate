@@ -18,9 +18,9 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 | Return `Allow`, `RequireApproval` or `Deny` from my own rules | [Write a deployment policy](docs/deployment-policy.md) |
 | Use the result in CI | [Route the result in your pipeline](docs/pipeline-integration.md#path-c-route-by-a-versioned-rego-deployment-decision) |
 
-## Development preview
+## New in v1.2.0
 
-The [feedback and pack guide](docs/feedback-and-packs.md) uses a binary built from this checkout. Try the optional [Common](policies/common/policy-gate.yaml) or [AWS IAM](docs/iam-policy-pack.md) pack, export SARIF alongside JSON and review a standalone IAM file with a source location. These additions are outside the v1.1.0 release. The existing quickstart below still uses that release.
+Export SARIF 2.1.0 alongside JSON with `--sarif NEW_PATH`. Review structured findings from the optional [Common](policies/common/policy-gate.yaml) and [AWS IAM](docs/iam-policy-pack.md) packs or check standalone IAM JSON with `evaluate-iam`. See the [worked examples](docs/feedback-and-packs.md), [combined profile](policy-gate.packs.yaml) and [changelog](CHANGELOG.md).
 
 ## Quickstart (no AWS account or Kubernetes required)
 
@@ -56,7 +56,7 @@ case "$(uname -m)" in
   *) echo "Unsupported Linux architecture" >&2; exit 1 ;;
 esac
 
-version=v1.1.0
+version=v1.2.0
 archive="iac-policy-gate_${version}_linux_${arch}.tar.gz"
 base="https://github.com/iacstack/iac-policy-gate/releases/download/$version"
 
@@ -110,7 +110,7 @@ Keep the policy pack at a pinned Git revision. CI prepares that checkout and poi
 
 - [Architecture and responsibilities](docs/architecture.md)
 - [Optional YAML advisory](docs/decision-policy.md)
-- [Roadmap and coverage boundaries](docs/roadmap.md). The AWS Foundations pack is available; an approved-module allowlist is a team-owned use case, not a stock rule in this release.
+- [Roadmap and coverage boundaries](docs/roadmap.md). The Common pack checks declared module origins against your own allowlist.
 - [CI validation](.github/workflows/ci.yml): `go test ./...` plus local smoke scripts for the evaluator, AWS pack and deployment routing.
 
 ## License

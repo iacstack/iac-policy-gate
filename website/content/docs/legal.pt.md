@@ -23,3 +23,9 @@ Siga a seção 4: forneça a licença, identifique os arquivos modificados e pre
 Sim, nos termos da licença. A Apache-2.0 não tem cláusula de disponibilização de fonte por uso em rede e não concede direitos de marca. Grants AGPL anteriores continuam válidos para as cópias recebidas nesses termos; binários antigos de tags sem licença registrada exigem análise separada.
 
 Estas são orientações práticas. Valem o [texto oficial da Apache](https://www.apache.org/licenses/LICENSE-2.0) e os avisos da fonte ou artefato exato utilizado.
+
+## Componentes da documentação
+
+Avisos originais do site gerado
+
+[Docsy](/licenses/docsy-0.14.3.txt) · [Bootstrap](/licenses/bootstrap-5.3.8.txt) · [Popper](/licenses/popper-2.11.8.txt) · [jQuery](/licenses/jquery-3.7.1.txt) · [Font Awesome Free](/licenses/font-awesome-6.7.2.txt)

@@ -1,10 +1,10 @@
 # Reviewing a change with Policy Gate
 
-**Development checkout.** These commands use a binary built from this revision. The v1.1.0 release remains the baseline for the original quickstart. Neither new pack is enabled by default.
+Use the [v1.2.0 binary](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.0) with this checkout. Neither new pack is enabled by default.
 
 ## Run a review
 
-Run from the checkout root with the [source build](../README.md#build-from-source-optional). The examples use synthetic data. Each SARIF destination must be new. Keep reports in a private directory outside the checkout.
+Run from the checkout root with the [verified binary](../README.md#download-a-release). The examples use synthetic data. Each SARIF destination must be new. Keep reports in a private directory outside the checkout.
 
 ```sh
 out=$(mktemp -d)
@@ -42,7 +42,7 @@ Schema `"1"` retains the original names, types, statuses, message and summary. A
 
 `--sarif NEW_PATH` writes a [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json) sidecar in addition to stdout. It refuses existing files. Export failure is a technical error. Keep stdout JSON as the authoritative evaluation artifact. The run includes aggregate counts and the rule registry. Results carry rule IDs, severity, remediation and evidence. Critical/high map to error, medium to warning, low/info to note. An empty result array alone cannot establish a pass.
 
-[GitHub code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support) requires a location to display a result. A plan provides no reliable HCL source line. Preserve all unlocated findings in SARIF without `locations`, and keep the full JSON and CI summary. Only submit mapped results from files in the analyzed commit through an authorized integration. This repo's validation checks the schema, paths and actual lines locally and never uploads analysis. A hosted alert display still needs qualification.
+[GitHub code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support) requires a location to display a result. A plan provides no reliable HCL source line. Preserve all unlocated findings in SARIF without `locations`, and keep the full JSON and CI summary. Only submit mapped results from files in the analyzed commit through an authorized integration. This repo's validation checks the schema, paths and actual lines locally and never uploads analysis. A separate GitHub code scanning upload on the development branch displayed the synthetic `iam.pass-role` alert at `examples/packs/identity.json:4`.
 
 Example for a protected GitHub Actions step after successful evaluation. This limits the public summary to counts. Restrict access to full JSON, SARIF and plans, including addresses and any messages supplied by private packs.
 
