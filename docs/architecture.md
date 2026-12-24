@@ -1,6 +1,6 @@
 # Architecture and responsibility boundaries
 
-> **MVP architecture.** The first local evaluator implements these boundaries. Remote pack resolution and a stable release are not part of the MVP. See the [pipeline walkthrough](pipeline-integration.md) for the proposed user experience.
+> **Architecture boundaries.** The published local evaluator implements these boundaries. Remote pack resolution remains out of scope. See the [pipeline walkthrough](pipeline-integration.md) for integration and the [release notes](../CHANGELOG.md) for version-specific availability. [Architecture decision records](adr/README.md) explain the durable trade-offs.
 
 The product is **one Go binary in the runner**, not a hosted service or a controller. The public policy model is **modules → profiles → evaluation**. Inside the binary, separate resolution, evaluation, optional advisory and reporting so a change to Git or output formatting does not change rule semantics.
 
@@ -40,9 +40,9 @@ Policy metadata can name a versioned pack, supply a remediation hint, or bind ru
 
 The evaluator distinguishes observations by address, attribute, document kind and statement index. It orders the results before computing the summary. The CLI renders the same completed report as text or JSON and optionally writes SARIF. Standalone IAM has a distinct input digest and no deployment path. See [the report contract](feedback-and-packs.md) and [IAM analysis](iam-policy-pack.md).
 
-## First implementation boundaries
+## Product boundaries
 
-- Start with a local policy checkout, one named profile and one evaluation command. The official pack can become a known default release when available; private and custom checkouts remain first-class. No remote registry, backend or credential abstraction is required to ship the first CLI.
+- Use a local policy checkout, a named profile and one evaluation command. Official packs are opt-in as documented; private and custom checkouts remain first-class. No remote registry, backend or credential abstraction is required.
 - Keep a single typed result contract, with a schema version independent of the binary and policy-pack versions. Missing policies, malformed input, and OPA failures are execution errors, not passes or ordinary findings.
 - Give a failed check enough context to act: stable rule ID, affected address, severity, and a short reason. Keep raw plan JSON and secret values out of logs and reports.
 - Exercise the boundaries separately: resolver tests for pinned revisions and invalid profiles; policy fixtures for applicable, unknown and failing inputs; report fixtures for schema and counts; advisor tests for severity, overrides and inconclusive checks; pipeline examples consuming results with and without an advisory.

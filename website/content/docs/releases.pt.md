@@ -30,6 +30,6 @@ A v1.2.1 é a primeira release publicada desta série. A verificação de integr
 
 [Release v1.0.0](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.0.0)
 
-Fixe separadamente a versão do binário e a revisão do pacote de políticas. Leia as notas da release e valide regras e decisões com plans representativos antes do upgrade.
+Fixe separadamente a versão do binário e a revisão do pacote de políticas. Leia as notas da release e valide regras e decisões com plans representativos antes do upgrade. Guarde o binário anterior verificado e a revisão compatível de políticas/configuração. Em caso de falha, restaure os dois e repita os testes de política e decisão antes de permitir o apply. O Gate não tem migração de cluster ou de state.
 
 [Todas as releases](https://github.com/iacstack/iac-policy-gate/releases)

@@ -1,10 +1,10 @@
 # Optional decision policy
 
-> **Experimental MVP.** The flag and the basic rules below are implemented. The report and policy schemas are still experimental.
+> The optional advisory described here is part of the versioned CLI contract. Consult the [changelog](../CHANGELOG.md) for release availability and the [ADR on enforcement separation](adr/0003-pipeline-owned-enforcement.md) for the decision boundary.
 
 The evaluation report is the contract for every consumer. A team can stop there and use its own pipeline, script or tool to decide. If it wants a shared interpretation, it can ask the same CLI to compute an advisory from a separately versioned decision policy. Do not put these rules into profiles: profiles select checks; decision policies interpret results; pipelines enforce actions.
 
-## First version
+## Contract
 
 - `--decision-policy PATH` is optional. If omitted, evaluation produces the normal report and **omits** `advisory`.
 - Supported recommendations are `pass`, `warn` and `deny`. They are not approvals or actions. The pipeline can consume them, handle manual review, or apply its own logic to the facts instead.

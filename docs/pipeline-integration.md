@@ -2,7 +2,7 @@
 
 For a complete, local-only GitHub Actions example, see the [governed workflow template](../examples/github-actions/README.md). It uses official GitHub Actions for checkout and artifacts, HashiCorp’s setup action, a pinned governance checkout, and three separate deployment routes.
 
-> **Experimental MVP.** The CLI and local fixture examples run now. The production integration below is illustrative; it must be adapted to your runner, cloud credentials for plan/apply, and approval system. The [monitor](../examples/ci/monitor.sh) and [enforce](../examples/ci/enforce.sh) smoke examples use fixtures and never apply.
+> The CLI and local fixture examples are available; consult the [changelog](../CHANGELOG.md) for version-specific support. The production integration below is illustrative; it must be adapted to your runner, cloud credentials for plan/apply, and approval system. The [monitor](../examples/ci/monitor.sh) and [enforce](../examples/ci/enforce.sh) smoke examples use fixtures and never apply.
 
 ```text
 checkout source and pinned policies
@@ -46,7 +46,7 @@ A reliable evaluation with findings produces a report. A technical failure (bad 
 
 ## 2. Validate the report before acting
 
-The shape below is the MVP README contract. Reject missing or incompatible fields instead of assuming zero findings. A completed evaluation can still contain indeterminate rules; the examples handle those explicitly.
+The shape below is the version 1 JSON report contract. Reject missing or incompatible fields instead of assuming zero findings. A completed evaluation can still contain indeterminate rules; the examples handle those explicitly.
 
 ```bash
 jq -e '

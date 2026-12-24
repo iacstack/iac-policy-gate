@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -45,18 +45,30 @@ jobs:
           printf 'version=%s\n' "$VERSION_INPUT" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
         with:
-          go-version: '1.27.5'
+          go-version-file: .go-version
       - name: Validate product and package binaries
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          SARIF_SCHEMA: ${{ runner.temp }}/sarif-check/schema.json
+          SARIF_PYTHON: ${{ runner.temp }}/sarif-check/venv/bin/python
         run: |
           python3 scripts/check-license.py --release
+          [[ $(go env GOVERSION) == "go$(cat .go-version)" ]]
+          sudo apt-get update
+          qemu_version=$(apt-cache policy qemu-user | awk '$1 == "Candidate:" {print $2}')
+          [[ -n "$qemu_version" && "$qemu_version" != "(none)" ]]
+          sudo apt-get install -y --no-install-recommends "qemu-user=$qemu_version"
+          [[ "$(dpkg-query -W -f='${Version}' qemu-user)" == "$qemu_version" ]]
+          printf 'Pinned QEMU package for this run: %s\n' "$qemu_version"
+          qemu-aarch64 --version
+          bash scripts/setup-sarif-check.sh "$RUNNER_TEMP/sarif-check"
           go test -mod=readonly ./...
           go vet -mod=readonly ./...
           python3 tests/check_aws_fsbp_catalog.py
           # The source packager rechecks the checkout after building both binaries.
           bash scripts/package-release.sh "$VERSION" "$RUNNER_TEMP/dist-release"
           (cd "$RUNNER_TEMP/dist-release" && sha256sum -c SHA256SUMS)
+          bash scripts/verify-release-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist-release"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: versioned-linux-binaries
