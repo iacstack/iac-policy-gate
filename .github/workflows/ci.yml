@@ -84,10 +84,35 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Select package qualification scope
+        id: package_scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        shell: bash
+        run: |
+          required=true
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            # Only explicitly editorial paths may skip; unknown inputs qualify by default.
+            changed=$(git diff --name-only --no-renames "$BASE_SHA" HEAD)
+            required=false
+            while IFS= read -r path; do
+              case "$path" in
+                ''|AGENTS.md|README.md|CONTRIBUTING.md|CHANGELOG.md|docs/*.md|website/content/*.md) ;;
+                *) required=true; break ;;
+              esac
+            done <<< "$changed"
+          fi
+          printf 'required=%s\n' "$required" >> "$GITHUB_OUTPUT"
+          if [[ "$required" == false ]]; then
+            echo "Package qualification SKIPPED: editorial-only changes. Release qualification remains mandatory." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        if: steps.package_scope.outputs.required == 'true'
         with:
           go-version-file: .go-version
       - name: Prepare userspace ARM emulation and SARIF verifier
+        if: steps.package_scope.outputs.required == 'true'
         run: |
           [[ $(go env GOVERSION) == "go$(cat .go-version)" ]]
           sudo apt-get update
@@ -99,6 +124,7 @@ jobs:
           qemu-aarch64 --version
           bash scripts/setup-sarif-check.sh "$RUNNER_TEMP/sarif-check"
       - name: Build and qualify extracted test packages without distribution
+        if: steps.package_scope.outputs.required == 'true'
         env:
           SARIF_SCHEMA: ${{ runner.temp }}/sarif-check/schema.json
           SARIF_PYTHON: ${{ runner.temp }}/sarif-check/venv/bin/python
