@@ -13,13 +13,8 @@ SARIF_PYTHON="$(cd "$(dirname "$SARIF_PYTHON")" && pwd)/$(basename "$SARIF_PYTHO
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-(cd "$dist" && sha256sum -c SHA256SUMS)
-mapfile -t sources < <(find "$dist" -maxdepth 1 -type f -name '*_source.tar.gz')
-[[ ${#sources[@]} == 1 ]]
-source_archive=${sources[0]}
-[[ $(tar -xOf "$source_archive" source/SOURCE_VERSION) == "$version" ]]
-[[ $(tar -xOf "$source_archive" source/SOURCE_REVISION) == "$(git rev-parse HEAD)" ]]
-grep -Fx "$(basename "$source_archive")" < <(awk '{print $2}' "$dist/SHA256SUMS") >/dev/null
+python3 scripts/check-release-packet.py "$version" "$(git rev-parse HEAD)" "$(sha256sum "$dist/SHA256SUMS" | cut -d' ' -f1)" "$dist"
+source_archive="$dist/iac-policy-gate_$(git rev-parse HEAD)_source.tar.gz"
 toolchain=$(tr -d '[:space:]' < .go-version)
 if [[ $(uname -m) == x86_64 ]]; then
   host=amd64
@@ -31,7 +26,6 @@ else
 fi
 for arch in amd64 arm64; do
   filename="iac-policy-gate_${version}_linux_${arch}.tar.gz"
-  grep -Fx "$filename" < <(awk '{print $2}' "$dist/SHA256SUMS") >/dev/null
   target="$work/$arch"
   mkdir "$target"
   tar -xzf "$dist/$filename" -C "$target"
@@ -69,3 +63,16 @@ for arch in amd64 arm64; do
   "$SARIF_PYTHON" tests/packs-smoke.py
   printf 'PASS: extracted %s (%s) version %s, all CLI/pack/SARIF smoke.\n' "$arch" "$mode" "$version"
 done
+
+# Rebuild from the paired source offline once; this is a source-portability
+# check, never a substitute for the qualified extracted executable.
+mkdir "$work/source-rebuild"
+tar -xzf "$source_archive" -C "$work/source-rebuild"
+(
+  cd "$work/source-rebuild/source"
+  CGO_ENABLED=0 GOOS=linux GOARCH="$host" GOPROXY=off go build \
+    -buildvcs=false -mod=vendor -trimpath -ldflags="-X main.version=$version" \
+    -o "$work/source-rebuild/gate" ./cmd/iac-policy-gate
+)
+[[ $("$work/source-rebuild/gate" --version) == "$version" ]]
+printf 'PASS: corresponding source rebuilt offline on %s.\n' "$host"

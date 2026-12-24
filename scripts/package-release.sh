@@ -19,12 +19,6 @@ for arch in amd64 arm64; do
   bash scripts/collect-licenses.sh "$pkg" ./cmd/iac-policy-gate
   go build -buildvcs=false -mod=readonly -trimpath -ldflags "-X main.version=$version" -o "$pkg/iac-policy-gate" ./cmd/iac-policy-gate
 
-  if [[ "$arch" == amd64 ]]; then
-    [[ $("$pkg/iac-policy-gate" --version) == "$version" ]]
-    IAC_POLICY_GATE_BIN="$pkg/iac-policy-gate" bash tests/smoke.sh
-    IAC_POLICY_GATE_BIN="$pkg/iac-policy-gate" bash tests/aws-fsbp-smoke.sh
-    IAC_POLICY_GATE_BIN="$pkg/iac-policy-gate" bash tests/deployment-smoke.sh
-  fi
   go version -m "$pkg/iac-policy-gate" | grep -Eq "^[[:space:]]*build[[:space:]]+GOARCH=$arch$"
   tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C "$pkg" \
     -czf "$dist/iac-policy-gate_${version}_linux_${arch}.tar.gz" iac-policy-gate LICENSE NOTICE THIRD_PARTY_NOTICES.md LICENSES third-party go-modules.tsv toolchain.txt
