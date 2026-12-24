@@ -136,13 +136,20 @@ class ScopeTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/release-binaries.yml').read_text()
         self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('bash scripts/package-release.sh'))
         self.assertLess(workflow.index('python3 scripts/check-license.py --release'), workflow.index('gh release create'))
-        self.assertNotIn('actions/upload-artifact@', workflow)
+        # Only the sanitized provenance receipt may be uploaded to Actions.
+        self.assertEqual(workflow.count('actions/upload-artifact@'), 1)
+        self.assertIn('path: ${{ runner.temp }}/release-proof/receipt.json', workflow)
         self.assertNotIn('push:', workflow)
         self.assertEqual(workflow.count('bash scripts/package-release.sh'), 1)
         promote = workflow.split('  promote:', 1)[1]
         self.assertNotIn('go build', promote)
         self.assertNotIn('scripts/package-release.sh', promote)
+        self.assertLess(promote.index('scripts/check-release-receipt.py'), promote.index('gh api --method PATCH'))
         self.assertLess(promote.index('scripts/check-release-packet.py'), promote.index('gh api --method PATCH'))
+        self.assertIn('actions/runs/$PREPARE_RUN_ID/attempts/$attempt/jobs', promote)
+        self.assertIn('.name == "prepare" and .conclusion == "success"', promote)
+        self.assertIn('.head_sha == $sha', promote)
+        self.assertIn('.workflow_id == $workflow', promote)
 
     def test_release_outputs_stay_outside_the_reviewed_checkout(self):
         workflow = (ROOT / '.github/workflows/release-binaries.yml').read_text()
@@ -150,6 +157,31 @@ class ScopeTests(unittest.TestCase):
         self.assertIn('bash scripts/verify-release-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist-release"', workflow)
         self.assertIn('"$RUNNER_TEMP/dist-release"', workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)
+
+    def test_prepare_receipt_requires_exact_packet_and_run(self):
+        expected = {'schema': 1, 'version': 'v0.0.0', 'source_sha': 'a' * 40,
+                    'manifest_sha256': 'b' * 64, 'draft_id': 100,
+                    'prepare_run_id': 200, 'prepare_attempt': 1}
+        command = ['python3', str(ROOT / 'scripts/check-release-receipt.py')]
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = Path(directory) / 'receipt.json'
+            def check(value):
+                receipt.write_text(json.dumps(value))
+                return subprocess.run(command + [str(receipt), 'v0.0.0', 'a' * 40,
+                                               'b' * 64, '100', '200', '1'],
+                                      capture_output=True, text=True)
+            self.assertEqual(check(expected).returncode, 0)
+            for key, value in (('version', 'v0.0.1'), ('source_sha', 'c' * 40),
+                               ('manifest_sha256', 'd' * 64), ('draft_id', 101),
+                               ('prepare_run_id', 201), ('prepare_attempt', 2), ('schema', True),
+                               ('unexpected', 'extra')):
+                with self.subTest(key=key):
+                    result = check({**expected, key: value})
+                    self.assertNotEqual(result.returncode, 0, f'Accepted changed {key}')
+            receipt.unlink()
+            self.assertNotEqual(subprocess.run(command + [str(receipt), 'v0.0.0', 'a' * 40,
+                                                          'b' * 64, '100', '200', '1'],
+                                                 capture_output=True).returncode, 0)
 
 
 if __name__ == '__main__':
