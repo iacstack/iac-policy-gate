@@ -1,13 +1,17 @@
 {
   "schema": 1,
   "projectLicense": "Apache-2.0",
-  "status": "blocked",
-  "unresolved": [
-    "Final Gate binary archive: verify actual linked-module and Go-runtime notices and applicable redistribution terms",
-    "Final generated site: review actual shipped theme, frontend and font notices and applicable redistribution terms"
-  ],
+  "status": "approved",
+  "unresolved": [],
+  "review": "licensing/v1.2.0.md",
+  "reviewedInputsSHA256": "88a27bf182ad66bed064f5879bd9c12cc57692d2308fc372b82522f6f92e5f08",
   "preservedFiles": {
     "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "LICENSES/docsy-v0.14.3.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    "LICENSES/docsy-v0.14.3.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "website/static/licenses/docsy-0.14.3.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "website/static/licenses/bootstrap-5.3.8.txt": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51",
+    "website/static/licenses/font-awesome-6.7.2.txt": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc",
+    "website/static/licenses/jquery-3.7.1.txt": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d",
+    "website/static/licenses/popper-2.11.8.txt": "bf67e2c9b7974543bb18ced3a0b37f53729aaff953b442dd89a3adaf90fd93e8"
   }
 }
