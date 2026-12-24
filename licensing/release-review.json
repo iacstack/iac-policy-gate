@@ -3,8 +3,8 @@
   "projectLicense": "Apache-2.0",
   "status": "approved",
   "unresolved": [],
-  "review": "licensing/v1.2.0.md",
-  "reviewedInputsSHA256": "88a27bf182ad66bed064f5879bd9c12cc57692d2308fc372b82522f6f92e5f08",
+  "review": "licensing/v1.2.1.md",
+  "reviewedInputsSHA256": "bfd8d6ce75fff5b1ef9b5c8401754725d6b62c5ed21f101dd3f5efc39600dc66",
   "preservedFiles": {
     "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "LICENSES/docsy-v0.14.3.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
