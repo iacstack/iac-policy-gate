@@ -18,6 +18,10 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 | Return `Allow`, `RequireApproval` or `Deny` from my own rules | [Write a deployment policy](docs/deployment-policy.md) |
 | Use the result in CI | [Route the result in your pipeline](docs/pipeline-integration.md#path-c-route-by-a-versioned-rego-deployment-decision) |
 
+## Development preview
+
+The [feedback and pack guide](docs/feedback-and-packs.md) uses a binary built from this checkout. Try the optional [Common](policies/common/policy-gate.yaml) or [AWS IAM](docs/iam-policy-pack.md) pack, export SARIF alongside JSON and review a standalone IAM file with a source location. These additions are outside the v1.1.0 release. The existing quickstart below still uses that release.
+
 ## Quickstart (no AWS account or Kubernetes required)
 
 1. **Fork or import this repository** on your Git host. Check out your copy and open a terminal at its root.

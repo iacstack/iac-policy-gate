@@ -7,6 +7,7 @@ import rego.v1
 check := [{
     "resource_address": rc.address,
     "status": "fail",
+    "remediation": "Move the security group declaration into an approved module and inspect the replacement plan.",
     "message": "Declare this security group through the organization's approved module, not as a root resource.",
 } |
     some rc in input.resource_changes

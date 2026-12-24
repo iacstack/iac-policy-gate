@@ -7,6 +7,8 @@ weight: 19
 
 ## Commands {#commands}
 
+**Development preview.** See [structured feedback and optional packs](../feedback-packs/) for SARIF and standalone IAM commands built from source. The reference below covers v1.1.0.
+
 <dl>
 <dt><code>iac-policy-gate evaluate --plan PATH</code></dt><dd>Evaluate a plan with the selected policy pack.</dd>
 <dt><code>iac-policy-gate --version</code> / <code>iac-policy-gate version</code></dt><dd>Print the binary version.</dd>

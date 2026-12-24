@@ -1,6 +1,14 @@
 # MVP and policy-pack roadmap
 
-> **Status.** The local MVP and the AWS Foundations plan pack are on `main`. AWS IAM Policy and Common are planned, not implemented.
+> **Status.** The published CLI baseline is v1.1.0. This development checkout adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md) for review. Both optional packs declare their own version 1.0.0. No pack or CLI release is implied.
+
+## Review and qualification
+
+- [x] Preserve schema 1, independent deployment decisions and unresolved evidence. Add deterministic guidance and optional SARIF output with explicit mapping status.
+- [x] Test a source-backed standalone JSON statement and unmapped plans against the SARIF schema and GitHub location requirements. Keep counts for CI.
+- [x] Supply configurable Common and IAM rules, plan fixtures and a standalone IAM review path.
+- [ ] Verify a displayed code-scanning alert in an authorized GitHub test environment. The validation workflow performs no upload.
+- [ ] Collect external feedback on remediation, onboarding and policy configuration. Consider richer source provenance and a future read-only MCP consumer separately.
 
 ## Milestone 0 · Prove the five-minute experience
 
@@ -26,19 +34,19 @@ Start where an IaC plan can provide solid evidence: S3 Block Public Access setti
 
 Use those references to **map**, not duplicate, rules. One check can map to multiple standards, and a mapping can be partial. For example, a planned S3 bucket setting is not evidence of account-wide controls or the effective exposure of a live bucket. We do not reproduce benchmark text, claim certification, or count unsupported controls as passes.
 
-### AWS IAM Policy (planned)
+### AWS IAM Policy
 
-A separate Rego pack for pre-apply checks on AWS policy JSON, not just IAM roles. Start with identity policies attached to roles (inline and managed), then cover role trust policies and resource-based policies as distinct document types. Evaluate rendered documents visible in the Terraform/OpenTofu plan; support evaluating standalone AWS policy JSON as an input to design and validate.
+The [six-rule pack](iam-policy-pack.md) supports selected identity, trust and resource policy documents in Terraform/OpenTofu plans and an opt-in standalone JSON command. Keep the following scope when reviewing extensions.
 
 - **Action wildcards:** flag broad grants such as `*`, `iam:*`, `dynamodb:*`, or `ec2:*` for services selected by the organization. Keep action wildcards distinct from resource wildcards and account for policy statements where a resource wildcard is required.
 - **Organization-defined restrictions:** allow teams to configure disallowed actions or service patterns, for example actions under `organizations:`. Consider rule-specific constraints on conditions in trust or permission policies; do not ban all `Condition` clauses or treat them all as equivalent.
 - **Evidence and scope:** test allow versus deny, wildcard and case handling, `NotAction`, trust principals, and JSON that is malformed, unknown, or only partly available. Missing evidence must not pass. Report the rule, policy or resource, statement (where available), and the matching action or condition without printing the full policy. This is a preventive check, not an effective-permissions analysis or a substitute for permission boundaries or SCPs.
 
-Start with reusable checks and team-owned configuration rather than copying a rule per service. Choose the configuration format when designing the pack; profiles continue to select checks. The report and optional decision policy use the existing pipeline contract.
+The pack uses shared Rego helpers and team-owned YAML parameters. Profiles continue to select checks. The report and optional plan decision policy use the existing pipeline contract.
 
-### Common (planned, provider-agnostic)
+### Common (provider-agnostic)
 
-Start with recurring IaC governance problems outside any specific cloud provider or benchmark:
+The [four Common rules](feedback-and-packs.md#configure-the-common-pack) cover selected resource attributes and module declarations. Keep these evidence boundaries when reviewing additional targets.
 
 - **Approved modules:** allowlist approved Git organizations, repositories or registries supplied by the consuming team. Compare normalized host and organization boundaries, not substring matches. Decide separately whether to require a particular revision. A plan or configuration may not prove the exact provenance required; cases without evidence are indeterminate or use explicit supplemental metadata. See the [Terraform JSON format](https://developer.hashicorp.com/terraform/internals/json-format).
 - **Required ownership tags:** validate configurable keys on selected resource types; do not assume every resource is taggable or every value is known before apply.

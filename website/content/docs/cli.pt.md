@@ -7,6 +7,8 @@ weight: 19
 
 ## Comandos {#commands}
 
+**Em desenvolvimento.** Veja [feedback estruturado e pacotes opcionais](../feedback-packs/) para usar SARIF e IAM avulso com a compilação do código-fonte. A referência abaixo cobre a v1.1.0.
+
 <dl>
 <dt><code>iac-policy-gate evaluate --plan PATH</code></dt><dd>Avalia um plan com as políticas selecionadas.</dd>
 <dt><code>iac-policy-gate --version</code> / <code>iac-policy-gate version</code></dt><dd>Mostra a versão do binário.</dd>

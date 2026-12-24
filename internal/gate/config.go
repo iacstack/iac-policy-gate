@@ -27,15 +27,21 @@ var queryName = regexp.MustCompile(`^data(?:\.[A-Za-z_][A-Za-z_0-9]*){2,}$`)
 var revisionPattern = regexp.MustCompile(`^(?:[0-9a-f]{40}|[0-9a-f]{64})$`)
 
 type Policy struct {
-	File     string `yaml:"file"`
-	Query    string `yaml:"query"`
-	Severity string `yaml:"severity"`
+	File        string         `yaml:"file"`
+	Query       string         `yaml:"query"`
+	Severity    string         `yaml:"severity"`
+	Pack        string         `yaml:"pack,omitempty"`
+	Adapter     string         `yaml:"adapter,omitempty"`
+	Parameters  map[string]any `yaml:"parameters,omitempty"`
+	Remediation string         `yaml:"remediation,omitempty"`
+	Attribute   string         `yaml:"attribute,omitempty"`
 }
 type Profile struct {
 	IncludeModules []string `yaml:"include_modules"`
 	IncludeRules   []string `yaml:"include_rules"`
 }
 type Config struct {
+	Packs         map[string]string   `yaml:"packs,omitempty"`
 	SchemaVersion string              `yaml:"schema_version"`
 	SupportFiles  []string            `yaml:"support_files,omitempty"`
 	Policies      map[string]Policy   `yaml:"policies"`
@@ -125,6 +131,12 @@ func resolve(ctx context.Context, path, name string) (Resolved, error) {
 		return x, fmt.Errorf("profile %q was not found", name)
 	}
 	for id, rule := range x.Config.Policies {
+		if rule.Pack != "" && (!ruleID.MatchString(rule.Pack) || !packVersion.MatchString(x.Config.Packs[rule.Pack])) {
+			return x, fmt.Errorf("invalid or missing pack version for policy %q", id)
+		}
+		if (rule.Adapter != "" && rule.Adapter != "aws-iam") || len(rule.Remediation) > 1024 || len(rule.Attribute) > 256 || clean(rule.Remediation) != rule.Remediation || clean(rule.Attribute) != rule.Attribute {
+			return x, fmt.Errorf("invalid policy options for %q", id)
+		}
 		if (!ruleID.MatchString(id) && !frameworkRuleID.MatchString(id)) || !queryName.MatchString(rule.Query) || !isSeverity(rule.Severity) {
 			return x, fmt.Errorf("invalid metadata for policy %q", id)
 		}
@@ -198,3 +210,5 @@ func resolve(ctx context.Context, path, name string) (Resolved, error) {
 	}
 	return x, nil
 }
+
+var packVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+$`)

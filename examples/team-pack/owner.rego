@@ -31,6 +31,8 @@ outcome(rc) := {
 } else := {
 	"resource_address": rc.address,
 	"status": "fail",
+	"attribute": "tags.owner",
+	"remediation": "Supply a non-empty owner tag and re-evaluate the plan.",
 	"message": "Add a non-empty owner tag to the planned bucket.",
 }
 

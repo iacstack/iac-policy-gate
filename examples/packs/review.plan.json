@@ -1,0 +1,103 @@
+{
+  "format_version": "1.2",
+  "planned_values": {},
+  "configuration": {
+    "root_module": {
+      "module_calls": {
+        "network": {
+          "source": "registry.example.org/platform/network/aws",
+          "version_constraint": "1.2.3",
+          "module": {
+            "module_calls": {
+              "storage": {
+                "source": "git::https://git.example.org/platform/storage.git?ref=v2",
+                "module": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "bucket": "logs",
+          "tags": {
+            "environment": "dev"
+          }
+        }
+      }
+    },
+    {
+      "address": "terraform_data.size",
+      "mode": "managed",
+      "type": "terraform_data",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "input": "dev"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.review",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"iam:PassRole\"],\"Resource\":\"*\"},{\"Effect\":\"Deny\",\"Action\":\"*\",\"Resource\":\"*\"},{\"Effect\":\"Allow\",\"Action\":\"Organizations:*\",\"Resource\":\"*\"}]}"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.example",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sts:AssumeRole\"}}",
+          "inline_policy": [
+            {
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":{\"Effect\":\"Allow\",\"Action\":\"iam:*\",\"Resource\":\"*\"}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy_attachment.external",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {},
+        "after_unknown": {
+          "policy_arn": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+schema_version: "1"
+packs: {aws-iam: "1.0.0"}
+support_files: [documents.rego]
+policies:
+  iam.wildcard:
+    pack: aws-iam
+    adapter: aws-iam
+    file: grants.rego
+    query: data.iam.grants.wildcards
+    severity: high
+    remediation: Replace the wildcard with the specific service operations needed by the workload.
+    parameters: {services: [iam, s3, ec2, dynamodb]}
+  iam.resource:
+    pack: aws-iam
+    adapter: aws-iam
+    file: grants.rego
+    query: data.iam.grants.resources
+    severity: medium
+    remediation: Split out actions that require a wildcard and scope the matching action to its supported resource ARNs.
+    parameters: {scopable: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]}
+  iam.pass-role:
+    pack: aws-iam
+    adapter: aws-iam
+    file: grants.rego
+    query: data.iam.grants.pass_role
+    severity: high
+    remediation: Limit PassRole to approved role ARNs and review the destination service constraint.
+  iam.negative:
+    pack: aws-iam
+    adapter: aws-iam
+    file: grants.rego
+    query: data.iam.grants.negative
+    severity: high
+    remediation: Enumerate the intended actions and resources explicitly and review exceptions separately.
+  iam.restricted:
+    pack: aws-iam
+    adapter: aws-iam
+    file: grants.rego
+    query: data.iam.grants.restricted
+    severity: high
+    remediation: Remove the organization-restricted action or obtain a reviewed exception in the policy pack.
+    parameters: {blocked: ["organizations:*", "iam:CreateAccessKey"]}
+  iam.trust:
+    pack: aws-iam
+    adapter: aws-iam
+    file: trust.rego
+    query: data.iam.trust.check
+    severity: high
+    remediation: Name the trusted principals explicitly or constrain them to the intended organization or principal ARN.
+modules:
+  grants: [iam.wildcard, iam.resource, iam.pass-role, iam.negative, iam.restricted]
+profiles:
+  basic:
+    include_modules: [grants]
+    include_rules: [iam.trust]
+  trust:
+    include_rules: [iam.trust]
+  permissions:
+    include_modules: [grants]
