@@ -35,3 +35,7 @@ out=$(mktemp -d)
 Use `finding_id`, `rule_id`, `resource_address`, `attribute` when present, `reason`, `remediation` and `profile` to guide review. IAM evidence identifies a zero-based statement index. No policy is automatically changed.
 
 Plan findings stay in JSON and SARIF with `source_mapping: unmapped`. Only verifiable locations can appear as GitHub alerts. Preserve the CI summary and review `summary.rules_indeterminate` even when there are no alerts. A technical error returns 2. Exit 0 still requires reading the [deployment decision](../decisions/) and following [pipeline controls](../pipelines/).
+
+## Candidate source provenance
+
+The next candidate adds optional, operator-supplied plan source locations with exact plan/file digest checks and mapped, partial and unknown outcomes. It does not infer HCL or change policy decisions. Not available in v1.2.1. See the [candidate guide](https://github.com/iacstack/iac-policy-gate/blob/main/docs/source-provenance.md) when integrated.

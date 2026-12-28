@@ -1,0 +1,8 @@
+[
+  {
+    "resource_address": "aws_s3_bucket_public_access_block.example",
+    "attribute": "block_public_policy",
+    "uri": "examples/source-map/main.tf",
+    "start_line": 4
+  }
+]

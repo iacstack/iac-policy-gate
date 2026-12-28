@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
+import hashlib
 
 os.chdir(Path(__file__).resolve().parents[1])
 binary = os.environ["IAC_POLICY_GATE_BIN"]
@@ -37,13 +39,14 @@ def validate(path, report):
     assert [r["id"] for r in driver["rules"]] == sorted({f["rule_id"] for f in report["findings"]})
     assert len(run["results"]) == len(report["findings"])
     assert run["properties"]["summary"] == report["summary"]
-    for key in ("plan_digest", "document_digest", "document_kind"):
+    for key in ("plan_digest", "document_digest", "document_kind", "source_map_digest"):
         assert run["properties"].get(key) == report.get(key)
     for result, finding in zip(run["results"], report["findings"]):
         assert result["ruleId"] == finding["rule_id"] and result["message"]["text"]
         assert result["level"] in ("warning", "error", "note")
         assert result["properties"]["finding_id"] == finding["finding_id"]
         assert result["properties"].get("evidence") == finding.get("evidence")
+        assert result["properties"].get("source_provenance") == finding.get("source_provenance")
     return run
 
 
@@ -87,4 +90,24 @@ with tempfile.TemporaryDirectory() as tmp:
         assert report["summary"]["rules_passed"] == 1
         assert validate(output, report)["results"] == []
 
-print("8 CLI invocations passed, including 5 SARIF exports.")
+    mapping = dest / "source-map.json"
+    output = dest / "mapped-plan.sarif"
+    example_plan = "testdata/plan-fail.json"
+    subprocess.run([sys.executable, "examples/source-map/create-map.py",
+                    "--plan", example_plan, "--source-root", ".",
+                    "--locations", "examples/source-map/locations.json",
+                    "--output", str(mapping)], check=True)
+    report = run("evaluate", "--plan", example_plan, "--config", "policy-gate.yaml",
+                 "--source-map", str(mapping), "--source-root", ".", "--sarif", str(output))
+    assert report["source_map_digest"] == "sha256:" + hashlib.sha256(mapping.read_bytes()).hexdigest()
+    finding, = report["findings"]
+    assert finding["source_mapping"] == "mapped"
+    assert finding["source_provenance"] == {"status": "mapped", "kind": "operator_supplied_attribute",
+                                             "reason": "exact_metadata"}
+    assert finding["location"] == {"uri": "examples/source-map/main.tf", "start_line": 4}
+    result, = validate(output, report)["results"]
+    location, = result["locations"]
+    assert location["physicalLocation"]["artifactLocation"]["uri"] == finding["location"]["uri"]
+    assert location["physicalLocation"]["region"]["startLine"] == 4
+
+print("9 CLI invocations passed, including 6 SARIF exports.")

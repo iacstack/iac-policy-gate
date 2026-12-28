@@ -8,7 +8,8 @@
 - [x] Test a source-backed standalone JSON statement and unmapped plans against the SARIF schema and GitHub location requirements. Keep counts for CI.
 - [x] Supply configurable Common and IAM rules, plan fixtures and a standalone IAM review path.
 - [x] Confirm the synthetic iam.pass-role alert in GitHub code scanning on the development branch at examples/packs/identity.json, line 4. The validation workflow performs no upload.
-- [ ] Collect external feedback on remediation, onboarding and policy configuration. Consider richer source provenance and a future read-only MCP consumer separately.
+- [ ] Qualify the [opt-in plan source provenance candidate](source-provenance.md) and keep operator-supplied associations distinct from future automatic HCL mapping. Coordinate a separately reviewed MCP consumer.
+- [ ] Collect external feedback on remediation, onboarding and policy configuration before expanding the policy packs.
 
 ## Milestone 0 · Prove the five-minute experience
 

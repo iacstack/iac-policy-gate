@@ -36,13 +36,14 @@ type Observation struct {
 	Remediation     string    `json:"remediation,omitempty"`
 }
 type Finding struct {
-	ID       string    `json:"finding_id,omitempty"`
-	Profile  string    `json:"profile,omitempty"`
-	Reason   string    `json:"reason,omitempty"`
-	Location *Location `json:"location,omitempty"`
-	Mapping  string    `json:"source_mapping,omitempty"`
-	RuleID   string    `json:"rule_id"`
-	Severity string    `json:"severity"`
+	ID         string            `json:"finding_id,omitempty"`
+	Profile    string            `json:"profile,omitempty"`
+	Reason     string            `json:"reason,omitempty"`
+	Location   *Location         `json:"location,omitempty"`
+	Mapping    string            `json:"source_mapping,omitempty"`
+	Provenance *SourceProvenance `json:"source_provenance,omitempty"`
+	RuleID     string            `json:"rule_id"`
+	Severity   string            `json:"severity"`
 	Observation
 }
 type Check struct {
@@ -72,6 +73,7 @@ type Report struct {
 	EvaluationStatus   string              `json:"evaluation_status"`
 	Profile            string              `json:"profile,omitempty"`
 	PlanDigest         string              `json:"plan_digest,omitempty"`
+	SourceMapDigest    string              `json:"source_map_digest,omitempty"`
 	PolicySource       *PolicySource       `json:"policy_source,omitempty"`
 	Summary            *Summary            `json:"summary,omitempty"`
 	Checks             []Check             `json:"checks"`

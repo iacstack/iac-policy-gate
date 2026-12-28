@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · candidate 1.3.0
+
+- Opt-in plan source provenance with `--source-map` and `--source-root`: operator-reviewed exact locations, plan/source digests, explicit partial and unknown results, and SARIF/text/JSON reporting. The association is operator-supplied, not inferred. Existing schema 1, standalone IAM mapping, decisions, policy checks and pack versions are unchanged. See the [candidate guide](docs/source-provenance.md).
+
 ## [v1.2.1](https://github.com/iacstack/iac-policy-gate/releases/tag/v1.2.1) · 2026-12-24
 
 Version 1.2.1 is the first published release in this minor series. The v1.2.0 tag was preserved after the source-integrity check stopped packaging before publication. Binary outputs now go to the runner's temporary directory. The integrity check and evaluated product code are unchanged.

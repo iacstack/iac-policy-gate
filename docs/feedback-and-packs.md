@@ -33,16 +33,16 @@ Schema `"1"` retains the original names, types, statuses, message and summary. A
 
 | Optional field | Interpretation |
 | --- | --- |
-| `finding_id` | SHA-256 over the rule, address, attribute, document kind and zero-based statement index when present. A mapped file also contributes its relative URI. Reordering statements or renaming resources can change identity. Profile, message and severity changes alone do not. |
+| `finding_id` | SHA-256 over the rule, address, attribute, document kind and zero-based statement index when present. A mapped standalone IAM JSON statement also contributes its relative URI. Reordering statements or renaming resources can change identity. Profile, message and severity changes alone do not. |
 | `reason`, `remediation`, `profile` | Reason mirrors the legacy message. A configured hint takes precedence over a Rego hint. Without one the CLI directs the reader to the pinned rule and resource. |
 | `attribute`, `evidence` | Optional affected attribute and, for IAM, document type, statement index, a representative normalized match and condition classification. No inferred SID, original policy or condition value. |
-| `source_mapping`, `location` | `unmapped` for plans. A mapped standalone JSON statement has a relative URI and one-based start line. Run at repository root. Paths outside that directory, symlinks or ambiguous offsets are left unmapped. |
+| `source_mapping`, `location` | `unmapped` for plans by default. A mapped standalone JSON statement has a relative URI and one-based start line. Run at repository root. Paths outside that directory, symlinks or ambiguous offsets are left unmapped. |
 | `policy_source.packs` | Selected pack names and declared versions. Verify Git revision and content digest separately. |
 | `document_digest`, `document_kind` | Standalone-only input identity in place of `plan_digest`. Kinds are `identity`, `trust` and `resource`. Use a matching IAM profile. Invalid JSON, duplicate keys or a non-object are technical errors. Unsupported statement shapes are indeterminate. |
 
 `--sarif NEW_PATH` writes a [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json) sidecar in addition to stdout. It refuses existing files. Export failure is a technical error. Keep stdout JSON as the authoritative evaluation artifact. The run includes aggregate counts and the rule registry. Results carry rule IDs, severity, remediation and evidence. Critical/high map to error, medium to warning, low/info to note. An empty result array alone cannot establish a pass.
 
-[GitHub code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support) requires a location to display a result. A plan provides no reliable HCL source line. Preserve all unlocated findings in SARIF without `locations`, and keep the full JSON and CI summary. Only submit mapped results from files in the analyzed commit through an authorized integration. This repo's validation checks the schema, paths and actual lines locally and never uploads analysis. A separate GitHub code scanning upload on the development branch displayed the synthetic `iam.pass-role` alert at `examples/packs/identity.json:4`.
+[GitHub code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support) requires a location to display a result. A plan alone provides no reliable HCL source line. Preserve all unlocated findings in SARIF without `locations`, and keep the full JSON and CI summary. Only submit mapped results from files in the analyzed commit through an authorized integration. This repo's validation checks the schema, paths and actual lines locally and never uploads analysis. A separate GitHub code scanning upload on the development branch displayed the synthetic `iam.pass-role` alert at `examples/packs/identity.json:4`.
 
 Example for a protected GitHub Actions step after successful evaluation. This limits the public summary to counts. Restrict access to full JSON, SARIF and plans, including addresses and any messages supplied by private packs.
 
@@ -52,6 +52,10 @@ jq -r '"Policy Gate — \(.findings | length) findings, " +
   "\(.summary.rules_indeterminate) rules with unresolved evidence"' \
   "$out/iam.json" >> "$GITHUB_STEP_SUMMARY"
 ```
+
+## Candidate plan source provenance
+
+The additive [source-map candidate](source-provenance.md) accepts explicit operator-reviewed locations alongside a plan, verifies file digests and distinguishes mapped, partial and unknown. It never infers HCL associations. This feature is not available in the published v1.2.1 binary used above.
 
 ## Configure the Common pack
 
