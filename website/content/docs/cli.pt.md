@@ -34,6 +34,6 @@ No JSON, `.findings[].message` explica o achado e `.deployment_decision.reason` 
 
 Veja os [primeiros passos](../quickstart/) ou como [consumir a saída na esteira](../pipelines/).
 
-## Parâmetros da versão candidata
+## Parâmetros que requerem v1.3.0
 
-`evaluate --source-map PATH --source-root DIR` recebe um mapa de origem fornecido pelo operador e um checkout protegido. As duas flags devem ser usadas juntas. Sem inferência HCL nem novas políticas; não disponível na v1.2.1. Veja a [rastreabilidade da candidata](../feedback-packs/).
+`evaluate --source-map PATH --source-root DIR` recebe um mapa de origem fornecido pelo operador e um checkout protegido. As duas flags devem ser usadas juntas. Sem inferência HCL nem novas políticas; não disponível na v1.2.1. Veja a [rastreabilidade](../feedback-packs/).

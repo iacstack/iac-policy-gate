@@ -34,6 +34,6 @@ In JSON, `.findings[].message` explains a finding, and `.deployment_decision.rea
 
 See the [quickstart](../quickstart/) or [how to consume output in CI](../pipelines/).
 
-## Candidate-only flags
+## Flags requiring v1.3.0
 
-`evaluate --source-map PATH --source-root DIR` accepts a trusted operator-supplied plan source map and a protected checkout. Both flags are required together. No automatic HCL inference, no new policies; not available in v1.2.1. See [candidate source provenance](../feedback-packs/#candidate-source-provenance).
+`evaluate --source-map PATH --source-root DIR` accepts a trusted operator-supplied plan source map and a protected checkout. Both flags are required together. No automatic HCL inference, no new policies; not available in v1.2.1. See [source provenance](../feedback-packs/#source-provenance-v130).

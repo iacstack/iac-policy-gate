@@ -53,9 +53,9 @@ jq -r '"Policy Gate — \(.findings | length) findings, " +
   "$out/iam.json" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-## Candidate plan source provenance
+## Plan source provenance (v1.3.0)
 
-The additive [source-map candidate](source-provenance.md) accepts explicit operator-reviewed locations alongside a plan, verifies file digests and distinguishes mapped, partial and unknown. It never infers HCL associations. This feature is not available in the published v1.2.1 binary used above.
+The additive [source-map guide](source-provenance.md) accepts explicit operator-reviewed locations alongside a plan, verifies file digests and distinguishes mapped, partial and unknown. It never infers HCL associations. This feature is not available in the published v1.2.1 binary used above.
 
 ## Configure the Common pack
 

@@ -5,6 +5,10 @@ url: /pt/releases/
 weight: 23
 ---
 
+## v1.3.0
+
+Rastreabilidade opcional de achados do plan com localizações revisadas pelo operador, hashes dos bytes do plan e do arquivo, e estados mapeado, parcial e desconhecido em JSON schema 1 e SARIF. Sem novas regras ou pacotes; decisões e códigos de saída são preservados. Veja [rastreabilidade](../feedback-packs/) e confirme a disponibilidade na [página oficial de releases](https://github.com/iacstack/iac-policy-gate/releases) antes de baixar.
+
 ## v1.2.1 · 24 de dezembro de 2026
 
 A v1.2.1 é a primeira release publicada desta série. A verificação de integridade interrompeu o empacotamento da tag v1.2.0 antes da publicação. O fluxo corrigido prepara os binários fora do checkout.

@@ -22,6 +22,10 @@ IaC Policy Gate is a public Go CLI with OPA embedded. It runs on your runner, wi
 
 Export SARIF 2.1.0 alongside JSON with `--sarif NEW_PATH`. Review structured findings from the optional [Common](policies/common/policy-gate.yaml) and [AWS IAM](docs/iam-policy-pack.md) packs or check standalone IAM JSON with `evaluate-iam`. See the [worked examples](docs/feedback-and-packs.md), [combined profile](policy-gate.packs.yaml) and [changelog](CHANGELOG.md).
 
+## Plan source provenance (v1.3.0)
+
+The [worked source-map example](docs/source-provenance.md) adds exact operator-supplied location metadata to findings without changing policy outcomes. It requires a verified v1.3.0 binary and matching checkout; choose that version in the download steps once the [official release](https://github.com/iacstack/iac-policy-gate/releases) is published. The v1.2.1 Quickstart below remains valid.
+
 ## Quickstart (no AWS account or Kubernetes required)
 
 1. **Fork or import this repository** on your Git host. Check out your copy and open a terminal at its root.

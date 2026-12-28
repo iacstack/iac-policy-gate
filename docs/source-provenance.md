@@ -2,13 +2,13 @@
 
 [Português](#português) · [Feedback and packs](feedback-and-packs.md)
 
-**Candidate feature, not in published v1.2.1.** Use the candidate binary and the matching source checkout for this exercise. No infrastructure is created.
+**Requires v1.3.0; not available in v1.2.1.** Use the verified v1.3.0 binary once published and the matching checkout for this exercise. No infrastructure is created.
 
 Terraform and OpenTofu plan JSON identify resource instances and planned values, but do not provide reliable HCL line numbers. This feature adds a separate, **operator-supplied source map**, bound to the exact plan bytes and source file bytes. A reviewer or trusted source-mapping tool—not the Gate or an untrusted plan—asserts the address-to-line association. A matching checksum verifies bytes, not the truth of that association. The Gate does not parse HCL or infer variable, expression, module-source or statement provenance.
 
 ## First review in five minutes
 
-Run in the repository root, with the candidate binary at `./bin/iac-policy-gate`. Inspect the [reviewed locations](../examples/source-map/locations.json), [HCL source](../examples/source-map/main.tf#L4) and [synthetic plan](../testdata/plan-fail.json). This is a sanitized local illustration, not a live AWS plan or an invitation to apply the HCL.
+Run in the repository root, with the v1.3.0 binary at `./bin/iac-policy-gate`. Inspect the [reviewed locations](../examples/source-map/locations.json), [HCL source](../examples/source-map/main.tf#L4) and [synthetic plan](../testdata/plan-fail.json). This is a sanitized local illustration, not a live AWS plan or an invitation to apply the HCL.
 
 1. Read the plan address and rule attribute. Confirm the exact file/line in the analyzed checkout. The example supplies the exact attribute line for `aws_s3_bucket_public_access_block.example`.
 2. Bind the reviewed locations to the plan and source bytes with the included offline helper (Linux, Python 3). It writes a new private JSON file; it does not discover locations.
@@ -58,7 +58,7 @@ Malformed/duplicate metadata or a plan digest mismatch is error 2, not a policy 
 
 ## Português
 
-**Funcionalidade candidata, ainda não publicada na v1.2.1.** O exemplo usa o binário candidato e o checkout correspondente, sem criar infraestrutura.
+**Requer v1.3.0; não disponível na v1.2.1.** Use o binário verificado da v1.3.0 após a publicação e o checkout correspondente, sem criar infraestrutura.
 
 O JSON do plan não informa linhas HCL confiáveis. O novo mapa é **fornecido pelo operador ou ferramenta de mapeamento de confiança**. Os hashes vinculam o mapa aos bytes exatos do plan e dos arquivos, mas não comprovam a associação endereço–linha por si só. O Gate não interpreta HCL.
 

@@ -36,6 +36,6 @@ Use `finding_id`, `rule_id`, `resource_address`, `attribute` quando disponível,
 
 Achados do plano permanecem no JSON e no SARIF com `source_mapping: unmapped`. Só localizações comprovadas podem aparecer como alertas no GitHub. Preserve o resumo da CI e consulte `summary.rules_indeterminate` mesmo sem alertas. Um erro técnico retorna 2. Com saída 0, ainda é necessário ler a [decisão de deploy](../decisions/) e seguir os [controles da esteira](../pipelines/).
 
-## Rastreabilidade na versão candidata
+## Rastreabilidade (v1.3.0)
 
-A próxima candidata adiciona localizações fornecidas pelo operador, vinculadas pelos hashes do plan e do arquivo. O resultado diferencia associação mapeada, parcial e desconhecida; não infere HCL nem altera decisões. Não disponível na v1.2.1. Veja o [guia da candidata](https://github.com/iacstack/iac-policy-gate/blob/main/docs/source-provenance.md) após a integração.
+A v1.3.0 suporta localizações fornecidas pelo operador, vinculadas pelos hashes do plan e do arquivo. O resultado diferencia associação mapeada, parcial e desconhecida; não infere HCL nem altera decisões. Não disponível na v1.2.1. Use o binário verificado da v1.3.0 após a publicação. Veja o [guia de rastreabilidade](https://github.com/iacstack/iac-policy-gate/blob/main/docs/source-provenance.md).
