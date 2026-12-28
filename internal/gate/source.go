@@ -48,10 +48,11 @@ type sourceManifest struct {
 }
 
 type sourceMap struct {
-	root          *os.Root
-	digest        string
-	entries       map[sourceKey]sourceEntry
-	planAddresses map[string]int
+	root             *os.Root
+	digest           string
+	entries          map[sourceKey]sourceEntry
+	planAddresses    map[string]int
+	deposedAddresses map[string]bool
 }
 
 func validSourceURI(uri string) bool {
@@ -140,7 +141,7 @@ func openSourceMap(path, sourceRoot, planDigest string, plan map[string]any) (*s
 		!sourceDigestPattern.MatchString(manifest.PlanDigest) || manifest.PlanDigest != planDigest {
 		return nil, errors.New("invalid source map schema or plan digest mismatch")
 	}
-	m := &sourceMap{digest: hash(data), entries: map[sourceKey]sourceEntry{}, planAddresses: map[string]int{}}
+	m := &sourceMap{digest: hash(data), entries: map[sourceKey]sourceEntry{}, planAddresses: map[string]int{}, deposedAddresses: map[string]bool{}}
 	for _, e := range manifest.Locations {
 		key := sourceKey{e.ResourceAddress, e.Attribute}
 		if _, duplicate := m.entries[key]; duplicate || e.ResourceAddress == "" || len(e.ResourceAddress) > 1024 ||
@@ -156,6 +157,11 @@ func openSourceMap(path, sourceRoot, planDigest string, plan map[string]any) (*s
 		address, ok := rc["address"].(string)
 		if ok && clean(address) == address {
 			m.planAddresses[address]++
+			// An explicitly deposed object has no current configuration identity,
+			// even when this is the only entry with its display address.
+			if _, deposed := rc["deposed"]; deposed {
+				m.deposedAddresses[address] = true
+			}
 		}
 	}
 	abs, err := filepath.Abs(sourceRoot)
@@ -231,9 +237,10 @@ func (m *sourceMap) enrich(r *Report) {
 		f := &r.Findings[i]
 		provenance := &SourceProvenance{Status: "unknown", Reason: "missing_metadata"}
 		f.Provenance = provenance
-		// Exact instance addresses only. A deposed duplicate or a custom
-		// observation not rooted in resource_changes has no unique identity.
-		if m.planAddresses[f.ResourceAddress] != 1 {
+		// Exact instance addresses only. Cleaning must not confuse an unsafe
+		// source address with a different valid display address. A deposed
+		// instance or duplicate also has no unique current source identity.
+		if f.addressSanitized || m.deposedAddresses[f.ResourceAddress] || m.planAddresses[f.ResourceAddress] != 1 {
 			provenance.Reason = "not_plan_resource"
 			continue
 		}

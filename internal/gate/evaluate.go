@@ -34,6 +34,9 @@ type Observation struct {
 	Attribute       string    `json:"attribute,omitempty"`
 	Evidence        *Evidence `json:"evidence,omitempty"`
 	Remediation     string    `json:"remediation,omitempty"`
+	// Display-safe addresses retain the legacy JSON/identity. Remember whether
+	// cleaning changed the observation so it cannot select an unrelated source map.
+	addressSanitized bool
 }
 type Finding struct {
 	ID         string            `json:"finding_id,omitempty"`
@@ -158,7 +161,8 @@ func (c *Check) readObservations(value any, defaultAttribute string) error {
 		if len(msg) > 2048 || (status != "pass" && (!mok || strings.TrimSpace(msg) == "")) {
 			return errors.New("failed or indeterminate check needs a short reason")
 		}
-		obs := Observation{ResourceAddress: clean(addr), Status: status, Message: clean(msg), Attribute: defaultAttribute}
+		safeAddress := clean(addr)
+		obs := Observation{ResourceAddress: safeAddress, Status: status, Message: clean(msg), Attribute: defaultAttribute, addressSanitized: safeAddress != addr}
 		if err := obs.readDetails(o); err != nil {
 			return err
 		}

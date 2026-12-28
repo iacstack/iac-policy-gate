@@ -70,7 +70,9 @@ def clean_text(value):
 def create(plan_path, source_root, locations_path):
     raw = read_bounded(plan_path, MAX_PLAN)
     plan = json.loads(raw, object_pairs_hook=unique_object)
-    addresses = Counter(item["address"] for item in plan.get("resource_changes", []))
+    changes = plan.get("resource_changes", [])
+    addresses = Counter(item["address"] for item in changes)
+    deposed = {item["address"] for item in changes if "deposed" in item}
     locations = json.loads(read_bounded(locations_path, MAX_MAP), object_pairs_hook=unique_object)
     if not isinstance(locations, list) or len(locations) > MAX_ENTRIES:
         raise ValueError("invalid locations")
@@ -89,7 +91,7 @@ def create(plan_path, source_root, locations_path):
                 raise ValueError("invalid location entry")
             address, uri, line = row["resource_address"], row["uri"], row["start_line"]
             attribute = row.get("attribute", "")
-            if not isinstance(address, str) or not address or len(address.encode()) > 1024 or not clean_text(address) or addresses[address] != 1:
+            if not isinstance(address, str) or not address or len(address.encode()) > 1024 or not clean_text(address) or addresses[address] != 1 or address in deposed:
                 raise ValueError("location must match exactly one plan resource instance")
             if not isinstance(attribute, str) or len(attribute.encode()) > 256 or not clean_text(attribute):
                 raise ValueError("invalid attribute")
