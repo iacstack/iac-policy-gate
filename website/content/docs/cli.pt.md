@@ -33,3 +33,7 @@ O Gate não usa o código de saída `1` para `Deny`. Um script da sua esteira po
 No JSON, `.findings[].message` explica o achado e `.deployment_decision.reason` explica a decisão. Em erros devolvidos pelo relatório, leia `.error`. Erros de uso da CLI podem sair em stderr.
 
 Veja os [primeiros passos](../quickstart/) ou como [consumir a saída na esteira](../pipelines/).
+
+## Parâmetros que requerem v1.3.0
+
+`evaluate --source-map PATH --source-root DIR` recebe um mapa de origem fornecido pelo operador e um checkout protegido. As duas flags devem ser usadas juntas. Sem inferência HCL nem novas políticas; não disponível na v1.2.1. Veja a [rastreabilidade](../feedback-packs/).

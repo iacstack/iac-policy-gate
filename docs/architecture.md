@@ -40,6 +40,10 @@ Policy metadata can name a versioned pack, supply a remediation hint, or bind ru
 
 The evaluator distinguishes observations by address, attribute, document kind and statement index. It orders the results before computing the summary. The CLI renders the same completed report as text or JSON and optionally writes SARIF. Standalone IAM has a distinct input digest and no deployment path. See [the report contract](feedback-and-packs.md) and [IAM analysis](iam-policy-pack.md).
 
+## Source provenance (v1.3.0)
+
+[ADR 0009](adr/0009-operator-supplied-plan-provenance.md) defines a report-only extension: a trusted operator or tool supplies the plan-bound source association, and the reporter checks local bytes and marks mapped, partial or unknown. It does not interpret HCL or change the evaluator or decision policy.
+
 ## Product boundaries
 
 - Use a local policy checkout, a named profile and one evaluation command. Official packs are opt-in as documented; private and custom checkouts remain first-class. No remote registry, backend or credential abstraction is required.

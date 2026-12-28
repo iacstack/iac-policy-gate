@@ -23,6 +23,9 @@ func sarif(r Report) sarifObject {
 		if f.Attribute != "" {
 			props["attribute"] = f.Attribute
 		}
+		if f.Provenance != nil {
+			props["source_provenance"] = f.Provenance
+		}
 		if f.Evidence != nil {
 			props["evidence"] = f.Evidence
 		}
@@ -34,6 +37,9 @@ func sarif(r Report) sarifObject {
 		results = append(results, result)
 	}
 	properties := sarifObject{"mapped": mapped, "unmapped": len(results) - mapped, "summary": r.Summary, "policy_source": r.PolicySource, "profile": r.Profile}
+	if r.SourceMapDigest != "" {
+		properties["source_map_digest"] = r.SourceMapDigest
+	}
 	if r.DocumentDigest != "" {
 		properties["document_digest"] = r.DocumentDigest
 		properties["document_kind"] = r.DocumentKind

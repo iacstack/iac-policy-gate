@@ -33,3 +33,7 @@ The Gate does not return exit code `1` for `Deny`. A pipeline wrapper can return
 In JSON, `.findings[].message` explains a finding, and `.deployment_decision.reason` explains a deployment decision. For errors included in the report, read `.error`. CLI usage errors may go to stderr.
 
 See the [quickstart](../quickstart/) or [how to consume output in CI](../pipelines/).
+
+## Flags requiring v1.3.0
+
+`evaluate --source-map PATH --source-root DIR` accepts a trusted operator-supplied plan source map and a protected checkout. Both flags are required together. No automatic HCL inference, no new policies; not available in v1.2.1. See [source provenance](../feedback-packs/#source-provenance-v130).

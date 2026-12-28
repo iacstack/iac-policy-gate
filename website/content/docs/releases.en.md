@@ -5,6 +5,10 @@ url: /releases/
 weight: 23
 ---
 
+## v1.3.0
+
+Opt-in plan source provenance with operator-reviewed locations, byte-level plan/source digests, and mapped, partial and unknown results in schema 1 JSON and SARIF. No new policy checks or packs; existing decisions and exit codes are unchanged. See [source provenance](../feedback-packs/#source-provenance-v130) and confirm availability at the [official Releases page](https://github.com/iacstack/iac-policy-gate/releases) before downloading.
+
 ## v1.2.1 · December 24, 2026
 
 Version 1.2.1 is the first published release in this series. The source check stopped packaging for the v1.2.0 tag before publication. The corrected workflow stages binaries outside the checkout.
