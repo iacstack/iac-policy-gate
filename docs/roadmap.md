@@ -1,6 +1,12 @@
-# MVP and policy-pack roadmap
+# IaC Policy Gate roadmap
 
-> **Status.** Version 1.2.1 adds [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md). Each optional pack declares its own version 1.0.0.
+> **Status.** Published v1.3.0 adds [operator-supplied plan source provenance](source-provenance.md), building on v1.2.1 [structured feedback, SARIF and Common](feedback-and-packs.md) and [AWS IAM Policy](iam-policy-pack.md). Each optional pack declares its own version. Publication does not establish integration compatibility or runtime qualification.
+
+## Next evolution — contextual, evidence-driven governance
+
+**Proposed v1.4.0:** trusted extensible Policy Context; machine-readable capability/profile and catalog discovery; actionable safe feedback; coordinated Controller, Backstage, CLI and verified Policy Gate MCP integration, preserving the standalone evaluator and existing contracts. Design the next Policy Contract V2 input adapter model. Later milestones may evaluate Kubernetes manifests and platform intent, Ansible Check Mode, Helm and authorized Day-2/drift evidence, with explicit applicability and support boundaries. Do not expand unrelated active product releases or claim every input kind is already supported.
+
+See the [detailed roadmap: contextual and evidence-driven governance](roadmap-contextual-governance.md) for priorities, responsibilities, acceptance and future candidates. The earlier roadmap below remains relevant as design history and pack-expansion backlog.
 
 ## Review and qualification
 
